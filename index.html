@@ -1,114 +1,901 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f7fc">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#063d35">
 <title>Yeasin HMS — Hospital Management</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23059669'/%3E%3Cstop offset='55%25' stop-color='%230d9488'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='4' y='4' width='56' height='56' rx='13' fill='none' stroke='%23ffffff' stroke-opacity='0.24' stroke-width='1.5'/%3E%3Cpath d='M27 15h10v12h12v10H37v12H27V37H15V27h12z' fill='%23fff'/%3E%3Cpath d='M18 32h7l3-6 4 12 3-6h11' fill='none' stroke='%230d9488' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#14243d;--navy2:#1b3151;--blue:#4779e8;--blue2:#eaf1ff;--cyan:#40bfd0;--ink:#1d2b42;--muted:#8794a8;--line:#e8edf5;--bg:#f4f7fc;--white:#fff;--green:#19a979;--orange:#f2a64a;--red:#e46d76;--shadow:0 12px 35px #1a35500c}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}.auth{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;background:white}.auth-art{background:linear-gradient(145deg,#14243d,#254b77);color:white;padding:8vw;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}.auth-art:after{content:'+';font-size:460px;line-height:1;color:#ffffff0b;position:absolute;right:-30px;bottom:-150px}.brand{font:800 23px Manrope,sans-serif;letter-spacing:-.7px}.brand span{color:#4ec7d3}.auth-art h1{font:800 clamp(34px,4vw,56px) Manrope;line-height:1.12;max-width:600px;margin:60px 0 18px}.auth-art p{color:#c5d5e9;line-height:1.8;max-width:490px}.auth-box{width:min(420px,88%);margin:auto}.auth-box h2{font:800 30px Manrope;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 28px}.field{margin:0 0 16px}.field label{display:block;font-size:12px;font-weight:700;color:#526178;margin-bottom:7px}.field input,.field select,.field textarea,.search{width:100%;padding:12px 13px;border:1px solid #dfe6f0;border-radius:10px;background:#fff;outline:none;color:var(--ink)}.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px #4779e81a}.btn{background:var(--blue);color:white;padding:11px 16px;border-radius:10px;font-weight:700;box-shadow:0 5px 12px #4779e82b}.btn:hover{filter:brightness(1.05)}.btn.light{background:var(--blue2);color:var(--blue);box-shadow:none}.btn.ghost{background:white;border:1px solid var(--line);color:#526178;box-shadow:none}.btn.danger{background:#fff0f0;color:#c84d58;box-shadow:none}.full{width:100%}.note{font-size:13px;margin-top:12px;min-height:18px}.good{color:var(--green)}.bad{color:var(--red)}
-.app{min-height:100vh;display:grid;grid-template-columns:258px minmax(0,1fr)}.sidebar{background:var(--navy);color:#dce6f5;padding:25px 16px;min-height:100vh;position:sticky;top:0;height:100vh;overflow:auto}.side-brand{padding:4px 12px 28px;color:white}.side-brand small{display:block;color:#91a8c6;font-size:10px;letter-spacing:2px;margin-top:5px}.nav-label{font-size:10px;color:#7f95b3;letter-spacing:1.6px;padding:15px 12px 8px;font-weight:800}.nav-btn{width:100%;display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;color:#b7c7dc;background:transparent;text-align:left;font-weight:600;font-size:13px;margin:2px 0}.nav-btn .ico{width:21px;text-align:center;font-size:16px}.nav-btn:hover,.nav-btn.active{background:#294366;color:white}.side-bottom{margin-top:30px;border-top:1px solid #ffffff18;padding-top:15px}.main{min-width:0;padding:27px 34px 50px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:23px}.top-left h1{font:800 25px Manrope;margin:0}.top-left p{font-size:12px;color:var(--muted);margin:5px 0 0}.top-right{display:flex;align-items:center;gap:12px}.search{width:min(260px,30vw);background:white}.icon-btn{width:40px;height:40px;border-radius:12px;background:white;border:1px solid var(--line);color:#5b6b82}.avatar{width:38px;height:38px;border-radius:50%;background:#dce8ff;color:#3569d1;display:grid;place-items:center;font-weight:800}.user-chip{display:flex;align-items:center;gap:9px}.user-chip b{font-size:12px;display:block}.user-chip small{font-size:10px;color:var(--muted)}.welcome{border-radius:18px;padding:26px 30px;color:white;background:linear-gradient(105deg,#244b79,#477fe2);display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative;min-height:155px;box-shadow:0 12px 25px #326bc32a}.welcome:after{content:'✚';position:absolute;right:9%;font-size:145px;color:#ffffff12;transform:rotate(12deg)}.welcome h2{font:800 24px Manrope;margin:0 0 8px;position:relative;z-index:1}.welcome p{color:#dbe8ff;font-size:13px;margin:0;position:relative;z-index:1}.welcome .date{font-size:12px;color:#e4edff;background:#ffffff20;padding:9px 12px;border-radius:9px;position:relative;z-index:1}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:20px 0}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:17px 18px;box-shadow:var(--shadow)}.stat-head{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px;font-weight:700}.stat-icon{width:34px;height:34px;border-radius:10px;background:var(--blue2);display:grid;place-items:center;color:var(--blue);font-size:16px}.stat strong{display:block;font:800 27px Manrope;margin-top:10px}.stat small{color:var(--muted);font-size:10px}.content-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.85fr);gap:17px}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:19px;margin-bottom:17px;box-shadow:var(--shadow);min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.panel h3{font:800 14px Manrope;margin:0}.panel-sub{font-size:11px;color:var(--muted);margin-top:5px}.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff;text-align:left;color:var(--ink)}.quick:hover{border-color:#b8cdfb;background:#f8faff}.quick span{display:block;font-size:20px;margin-bottom:7px}.quick b{font-size:11px}.quick small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.bars{height:165px;display:flex;align-items:end;gap:13px;padding:12px 4px 0;border-bottom:1px solid var(--line)}.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:end}.bar{width:min(28px,70%);background:linear-gradient(#72a0fa,#4779e8);border-radius:7px 7px 2px 2px;min-height:5px}.bar-col small{font-size:9px;color:var(--muted)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf1f6;font-size:11px}th{font-size:10px;color:#8290a5;letter-spacing:.4px;text-transform:uppercase}td{color:#43536a}.pill{display:inline-block;border-radius:30px;padding:5px 8px;background:#e9f7f1;color:#15966b;font-size:9px;font-weight:800}.pill.warn{background:#fff4e4;color:#c78325}.pill.red{background:#fff0f0;color:#d35b65}.section-title{display:flex;justify-content:space-between;align-items:center;margin:5px 0 18px;gap:12px}.section-title h2{font:800 21px Manrope;margin:0}.section-title p{font-size:11px;color:var(--muted);margin:5px 0 0}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.toolbar .search{width:220px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}.form-grid .wide{grid-column:1/-1}.form-grid textarea{min-height:75px;resize:vertical}.empty{text-align:center;padding:30px;color:var(--muted);font-size:12px}.mobile-head{display:none}.toast{position:fixed;right:22px;bottom:22px;background:#172b48;color:white;padding:13px 17px;border-radius:11px;box-shadow:0 12px 35px #0002;z-index:20;font-size:12px;max-width:360px}.toast.error{background:#9c3541}
-@media(max-width:1050px){.app{grid-template-columns:220px 1fr}.main{padding:22px}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:760px){.auth{grid-template-columns:1fr}.auth-art{display:none}.app{display:block}.sidebar{position:fixed;z-index:10;left:-270px;top:0;width:258px;transition:.2s;box-shadow:10px 0 30px #0002}.sidebar.open{left:0}.mobile-head{display:block}.main{padding:17px 14px 35px}.topbar{align-items:flex-start}.top-right .search,.user-chip .meta{display:none}.welcome{padding:20px;min-height:140px}.welcome h2{font-size:19px}.welcome .date{display:none}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.content-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.section-title{align-items:flex-start;flex-direction:column}.toolbar{width:100%}.toolbar .search{width:100%}}
-</style></head>
+:root{
+  --side-bg:linear-gradient(180deg,#05352e 0%,#08473d 55%,#0b584b 100%);
+  --side-border:rgba(255,255,255,.08);
+  --accent:#059669;
+  --accent2:#0d9488;
+  --accent-soft:#ecfdf5;
+  --accent-text:#047857;
+  --cyan:#0ea5e9;
+  --bg:#f2f6f5;
+  --surface:#ffffff;
+  --surface2:#f8fbfa;
+  --ink:#0f2420;
+  --ink2:#334e48;
+  --muted:#647c76;
+  --line:#e1ebe7;
+  --line-soft:#edf3f1;
+  --green:#10b981;
+  --orange:#f59e0b;
+  --red:#ef4444;
+  --shadow-sm:0 1px 2px rgba(5,53,46,.04),0 4px 12px rgba(5,53,46,.03);
+  --shadow:0 10px 28px -6px rgba(5,53,46,.07),0 4px 10px -2px rgba(5,53,46,.03);
+  --shadow-lg:0 22px 48px -12px rgba(5,53,46,.16);
+  --radius:18px;
+}
+html[data-theme="dark"]{
+  --side-bg:linear-gradient(180deg,#080d10 0%,#0c1419 100%);
+  --side-border:#1b262d;
+  --accent:#10b981;
+  --accent2:#14b8a6;
+  --accent-soft:rgba(16,185,129,.14);
+  --accent-text:#34d399;
+  --bg:#090d10;
+  --surface:#11171b;
+  --surface2:#161e24;
+  --ink:#eef5f3;
+  --ink2:#cbd9d5;
+  --muted:#859b95;
+  --line:#1e2a31;
+  --line-soft:#192329;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.25);
+  --shadow:0 10px 28px -6px rgba(0,0,0,.45);
+  --shadow-lg:0 22px 48px -12px rgba(0,0,0,.65);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+  -webkit-font-smoothing:antialiased;transition:background .2s,color .2s;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;transition:all .18s cubic-bezier(.4,0,.2,1)}
+.hidden{display:none!important}
+
+/* Custom Brand Logo */
+.brand{display:inline-flex;align-items:center;gap:12px;font:800 20px Manrope,sans-serif;letter-spacing:-.6px;user-select:none}
+.brand-logo{
+  width:42px;height:42px;border-radius:13px;flex-shrink:0;position:relative;display:grid;place-items:center;
+  background:linear-gradient(135deg,#059669 0%,#0d9488 55%,#0ea5e9 100%);
+  box-shadow:0 8px 20px -4px rgba(5,150,105,.45),inset 0 1px 1px rgba(255,255,255,.35);
+}
+.brand-logo:after{content:'';position:absolute;inset:2px;border-radius:11px;border:1px solid rgba(255,255,255,.22);pointer-events:none}
+.brand-logo svg{width:24px;height:24px;display:block}
+.brand-text{display:flex;align-items:center;gap:6px;line-height:1}
+.brand-text span{background:linear-gradient(135deg,#34d399,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-light .brand-text span{background:linear-gradient(135deg,#059669,#0ea5e9);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Auth Screen */
+.auth{min-height:100vh;display:grid;grid-template-columns:1.08fr .92fr;background:var(--surface)}
+.auth-art{
+  background:
+    radial-gradient(circle at 18% 20%,rgba(16,185,129,.28),transparent 42%),
+    radial-gradient(circle at 85% 82%,rgba(14,165,233,.22),transparent 45%),
+    linear-gradient(150deg,#03231e 0%,#063d35 52%,#0a594c 100%);
+  color:white;padding:44px 52px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;
+}
+.auth-art:before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:radial-gradient(circle at center,black 40%,transparent 85%);pointer-events:none;
+}
+.auth-art-bg{position:absolute;right:-60px;bottom:-60px;width:420px;height:420px;opacity:.08;pointer-events:none}
+.auth-hero{position:relative;z-index:1;margin:auto 0}
+.auth-badge{
+  display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);
+  font-size:12px;font-weight:600;color:#a7f3d0;backdrop-filter:blur(8px);margin-bottom:22px;
+}
+.auth-badge i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;display:block}
+.auth-art h1{font:800 clamp(34px,4vw,52px) Manrope,sans-serif;line-height:1.08;letter-spacing:-1.4px;max-width:560px;margin:0 0 16px}
+.auth-art h1 em{font-style:normal;background:linear-gradient(120deg,#6ee7b7,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.auth-art p{color:#d1fae5;opacity:.86;line-height:1.75;max-width:470px;font-size:15px;margin:0}
+.auth-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;position:relative;z-index:1;margin-top:32px}
+.auth-feat{padding:14px 15px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);backdrop-filter:blur(8px)}
+.auth-feat b{display:block;font-size:12px;color:#fff;margin-bottom:4px}
+.auth-feat span{font-size:11px;color:#a7f3d0;opacity:.8;line-height:1.4;display:block}
+
+.auth-panel{display:flex;align-items:center;justify-content:center;padding:36px 24px;background:var(--bg)}
+.auth-box{width:min(420px,100%);background:var(--surface);padding:38px 34px;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow-lg)}
+.auth-box h2{font:800 27px Manrope,sans-serif;letter-spacing:-.7px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 26px;font-size:14px}
+
+/* Forms & Inputs */
+.field{margin:0 0 16px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:7px}
+.input-wrap{position:relative;display:flex;align-items:center}
+.field input,.field select,.field textarea,.search{
+  width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:11px;
+  background:var(--surface);outline:none;color:var(--ink);font-size:13.5px;transition:border-color .15s,box-shadow .15s;
+}
+.field input:hover,.field select:hover,.field textarea:hover,.search:hover{border-color:#94a3b8}
+.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:var(--accent);box-shadow:0 0 0 3.5px rgba(16,185,129,.16)}
+.pw-toggle{position:absolute;right:10px;background:transparent;color:var(--muted);padding:6px;border-radius:8px;display:grid;place-items:center}
+.pw-toggle:hover{color:var(--ink);background:var(--line-soft)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(135deg,#059669,#0d9488);color:white;
+  padding:11px 18px;border-radius:11px;font-weight:700;font-size:13px;
+  box-shadow:0 6px 16px -3px rgba(5,150,105,.38),inset 0 1px 0 rgba(255,255,255,.22);
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px -4px rgba(5,150,105,.48)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn.light{background:var(--accent-soft);color:var(--accent-text);box-shadow:none;border:1px solid rgba(16,185,129,.22)}
+.btn.light:hover{filter:brightness(.97);transform:none}
+.btn.ghost{background:var(--surface);border:1px solid var(--line);color:var(--ink2);box-shadow:none}
+.btn.ghost:hover{background:var(--surface2);transform:none}
+.btn.danger{background:rgba(239,68,68,.1);color:#ef4444;box-shadow:none;border:1px solid rgba(239,68,68,.24)}
+.btn.danger:hover{background:rgba(239,68,68,.18);transform:none}
+.btn.sm{padding:6px 11px;font-size:11.5px;border-radius:8px}
+.full{width:100%}
+.note{font-size:13px;margin-top:12px;min-height:18px;font-weight:500;white-space:pre-line}
+.good{color:var(--green)}
+.bad{color:var(--red)}
+
+/* App Layout */
+.app{min-height:100vh;display:grid;grid-template-columns:266px minmax(0,1fr)}
+.sidebar{
+  background:var(--side-bg);color:#d7ebe6;padding:22px 14px;min-height:100vh;
+  position:sticky;top:0;height:100vh;overflow:auto;z-index:35;
+  border-right:1px solid var(--side-border);display:flex;flex-direction:column;
+}
+.sidebar::-webkit-scrollbar{width:5px}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:99px}
+.side-brand{padding:2px 8px 20px;color:white;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:10px}
+.side-brand small{display:block;color:#6ee7b7;font-size:9px;letter-spacing:1.8px;margin-top:4px;font-weight:700;opacity:.85}
+.close-sidebar{display:none;background:rgba(255,255,255,.1);color:white;width:34px;height:34px;border-radius:9px;font-size:15px}
+.sidebar-backdrop{display:none;position:fixed;inset:0;background:rgba(3,20,17,.6);backdrop-filter:blur(4px);z-index:30}
+.sidebar-backdrop.open{display:block}
+
+.nav-label{font-size:10px;color:#84b5aa;letter-spacing:1.6px;padding:10px 12px 8px;font-weight:800;opacity:.75}
+#navItems{flex:1}
+.nav-btn{
+  width:100%;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:11px;
+  color:#b6d5cd;background:transparent;text-align:left;font-weight:600;font-size:13px;margin:3px 0;position:relative;
+}
+.nav-btn .ico{width:20px;height:20px;display:grid;place-items:center;flex-shrink:0;opacity:.85}
+.nav-btn .ico svg{width:17px;height:17px}
+.nav-btn:hover{background:rgba(255,255,255,.08);color:#ffffff}
+.nav-btn.active{
+  background:linear-gradient(90deg,rgba(16,185,129,.26) 0%,rgba(14,165,233,.1) 100%);
+  color:#ffffff;font-weight:700;box-shadow:inset 0 0 0 1px rgba(110,231,183,.25);
+}
+.nav-btn.active:before{
+  content:'';position:absolute;left:0;top:8px;bottom:8px;width:3.5px;border-radius:0 4px 4px 0;
+  background:linear-gradient(180deg,#34d399,#38bdf8);
+}
+.nav-btn.active .ico{opacity:1;color:#6ee7b7}
+.side-bottom{margin-top:16px;border-top:1px solid rgba(255,255,255,.08);padding-top:12px}
+
+.main{min-width:0;padding:0 30px 48px}
+.topbar{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding:16px 30px;margin:0 -30px 22px;
+  background:color-mix(in srgb,var(--bg) 84%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.top-left{display:flex;align-items:center;gap:12px}
+.top-left h1{font:800 21px Manrope,sans-serif;letter-spacing:-.5px;margin:0}
+.top-left p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.top-right{display:flex;align-items:center;gap:10px}
+
+.search-box{position:relative;display:flex;align-items:center}
+.search-box svg{position:absolute;left:12px;width:15px;height:15px;color:var(--muted);pointer-events:none}
+.search{width:min(270px,28vw);background:var(--surface);padding:9px 36px 9px 36px;border-radius:11px;border:1px solid var(--line);font-size:13px;box-shadow:var(--shadow-sm)}
+.kbd{position:absolute;right:10px;font-size:10px;font-weight:700;color:var(--muted);background:var(--surface2);border:1px solid var(--line);padding:2px 6px;border-radius:6px;pointer-events:none}
+
+.icon-btn{
+  width:40px;height:40px;border-radius:11px;background:var(--surface);border:1px solid var(--line);
+  color:var(--ink2);display:grid;place-items:center;flex-shrink:0;box-shadow:var(--shadow-sm);position:relative;
+}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+.icon-btn svg{width:18px;height:18px}
+.notif-dot{position:absolute;top:9px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--accent);border:1.5px solid var(--surface)}
+
+.user-chip{
+  display:flex;align-items:center;gap:10px;padding:4px 12px 4px 5px;
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow-sm);
+}
+.avatar{
+  width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,#059669,#0ea5e9);color:white;
+  display:grid;place-items:center;font:800 13px Manrope,sans-serif;flex-shrink:0;
+}
+.user-chip b{font-size:12.5px;display:block;line-height:1.2}
+.user-chip small{font-size:10.5px;color:var(--muted);font-weight:600}
+
+/* Dashboard Hero & Medcare Bento */
+.dash-hero{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.dash-hero h2{font:800 24px Manrope,sans-serif;letter-spacing:-.6px;margin:0}
+.dash-hero p{font-size:13px;color:var(--muted);margin:4px 0 0}
+.dash-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.date-pill{
+  font-size:12px;font-weight:600;color:var(--ink2);background:var(--surface);
+  border:1px solid var(--line);padding:9px 14px;border-radius:11px;box-shadow:var(--shadow-sm);
+  display:inline-flex;align-items:center;gap:7px;
+}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.stat{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .18s,box-shadow .18s;
+}
+.stat:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.stat.featured{
+  background:linear-gradient(135deg,#059669 0%,#0d9488 60%,#0284c7 100%);
+  border-color:transparent;color:white;box-shadow:0 16px 32px -10px rgba(5,150,105,.45);
+}
+.stat.featured .stat-head,.stat.featured small{color:rgba(255,255,255,.84)}
+.stat.featured strong{color:#ffffff}
+.stat.featured .stat-icon{background:rgba(255,255,255,.18);color:#ffffff}
+.stat-head{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:700}
+.stat-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center}
+.stat-icon svg{width:19px;height:19px}
+.stat:nth-child(2) .stat-icon{background:rgba(14,165,233,.12);color:#0ea5e9}
+.stat:nth-child(3) .stat-icon{background:rgba(99,102,241,.12);color:#6366f1}
+.stat:nth-child(4) .stat-icon{background:rgba(245,158,11,.12);color:#f59e0b}
+.stat strong{display:block;font:800 30px Manrope,sans-serif;letter-spacing:-.8px;margin-top:12px}
+.stat small{color:var(--muted);font-size:11px;font-weight:500}
+
+.bento-charts{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(270px,.9fr);gap:18px;margin-bottom:18px}
+.chart-box{position:relative;height:230px;width:100%}
+.donut-wrap{position:relative;height:170px;width:100%;display:flex;align-items:center;justify-content:center}
+.bed-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.bed-stat{background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:9px 10px;text-align:center}
+.bed-stat b{display:block;font:800 16px Manrope,sans-serif}
+.bed-stat span{font-size:10.5px;color:var(--muted);font-weight:600}
+
+.content-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);gap:18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:18px;box-shadow:var(--shadow);min-width:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.panel h3{font:800 15px Manrope,sans-serif;letter-spacing:-.2px;margin:0}
+.panel-sub{font-size:11.5px;color:var(--muted);margin-top:3px}
+
+.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.quick-grid.wide-grid{grid-template-columns:repeat(auto-fill,minmax(175px,1fr))}
+.quick{
+  border:1px solid var(--line);border-radius:13px;padding:14px;background:var(--surface2);
+  text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:4px;
+}
+.quick:hover{border-color:var(--accent);background:var(--surface);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.quick .q-ico{width:34px;height:34px;border-radius:9px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;margin-bottom:6px}
+.quick .q-ico svg{width:17px;height:17px}
+.quick b{font-size:12.5px;font-weight:700}
+.quick small{display:block;color:var(--muted);font-size:10.5px}
+
+/* Tables & Pills */
+.table-wrap{overflow:auto;border:1px solid var(--line-soft);border-radius:13px}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line-soft);font-size:12.5px}
+th{font-size:10.5px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;background:var(--surface2);font-weight:700}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--surface2)}
+td{color:var(--ink2)}
+td .actions{display:flex;gap:6px;flex-wrap:wrap}
+
+.pill{
+  display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 10px;
+  background:rgba(16,185,129,.12);color:var(--accent-text);font-size:10.5px;font-weight:700;text-transform:capitalize;
+}
+.pill:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.warn{background:rgba(245,158,11,.14);color:#d97706}
+.pill.red{background:rgba(239,68,68,.13);color:#ef4444}
+.pill.info{background:rgba(14,165,233,.13);color:#0284c7}
+
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:2px 0 18px;gap:12px}
+.section-title h2{font:800 22px Manrope,sans-serif;letter-spacing:-.4px;margin:0}
+.section-title p{font-size:12px;color:var(--muted);margin:4px 0 0}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.toolbar .search{width:220px;padding:9px 13px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.form-grid .wide{grid-column:1/-1}
+.form-grid textarea{min-height:80px;resize:vertical}
+.empty{text-align:center;padding:34px 20px;color:var(--muted);font-size:12.5px}
+.mobile-head{display:none}
+
+/* Slide-Over Drawer for Forms */
+.drawer-backdrop{position:fixed;inset:0;background:rgba(3,20,17,.55);backdrop-filter:blur(4px);z-index:55}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(540px,100%);background:var(--surface);
+  border-left:1px solid var(--line);box-shadow:var(--shadow-lg);z-index:56;
+  display:flex;flex-direction:column;transform:translateX(100%);transition:transform .24s cubic-bezier(.4,0,.2,1);
+}
+.drawer.open{transform:translateX(0)}
+.drawer-head{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.drawer-head h3{font:800 17px Manrope,sans-serif;margin:0}
+.drawer-head p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.drawer-body{padding:22px 24px;overflow-y:auto;flex:1}
+.drawer-foot{padding:16px 24px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;background:var(--surface2)}
+
+/* Toast & Modal */
+.toast{
+  position:fixed;right:22px;bottom:22px;background:#0f2420;color:white;
+  padding:13px 18px;border-radius:12px;box-shadow:var(--shadow-lg);z-index:80;
+  font-size:12.5px;font-weight:500;max-width:360px;border:1px solid rgba(255,255,255,.12);
+}
+.toast.error{background:#991b1b}
+
+.modal-backdrop{position:fixed;inset:0;background:rgba(3,20,17,.55);backdrop-filter:blur(4px);z-index:75;display:grid;place-items:center;padding:18px}
+.modal-card{width:min(460px,100%);background:var(--surface);border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow-lg);padding:24px;max-height:90vh;overflow-y:auto}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.modal-head h3{font:800 17px Manrope,sans-serif;margin:0}
+.modal-close{background:var(--surface2);color:var(--muted);width:32px;height:32px;border-radius:9px;display:grid;place-items:center;border:1px solid var(--line)}
+.modal-close:hover{color:var(--ink)}
+.modal-body{font-size:13px;color:var(--ink2);line-height:1.6}
+.modal-kv{display:grid;gap:8px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.modal-kv div{display:flex;justify-content:space-between;gap:12px;font-size:12.5px}
+.modal-kv span{color:var(--muted);font-weight:600}
+.modal-kv b{color:var(--ink);text-align:right;word-break:break-word}
+.modal-foot{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+
+.popover-wrap{position:relative}
+.notif-pop{position:absolute;right:0;top:48px;width:290px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg);padding:14px;z-index:45}
+.notif-pop h4{font:800 13px Manrope,sans-serif;margin:0 0 10px}
+.notif-item{padding:9px 10px;border-radius:10px;background:var(--surface2);border:1px solid var(--line);font-size:11.5px;color:var(--ink2);margin-bottom:7px}
+.notif-item:last-child{margin-bottom:0}
+.notif-item b{display:block;color:var(--ink);margin-bottom:2px}
+
+/* Mobile Bottom Nav */
+.mobile-nav{display:none}
+
+@media(max-width:1080px){
+  .app{grid-template-columns:230px 1fr}
+  .main{padding:0 20px 40px}
+  .topbar{padding:14px 20px;margin:0 -20px 18px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .bento-charts,.content-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:760px){
+  .auth{grid-template-columns:1fr}
+  .auth-art{display:none}
+  .auth-panel{padding:20px 14px}
+  .auth-box{padding:26px 20px}
+  .app{display:block}
+  .sidebar{position:fixed;left:-285px;top:0;width:272px;transition:left .25s ease;box-shadow:12px 0 35px rgba(0,0,0,.35)}
+  .sidebar.open{left:0}
+  .close-sidebar{display:grid;place-items:center}
+  .mobile-head{display:block}
+  .main{padding:0 14px calc(86px + env(safe-area-inset-bottom))}
+  .topbar{padding:12px 14px;margin:0 -14px 16px;gap:10px}
+  .top-left{flex:1;min-width:0}
+  .top-left h1{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top-left p{display:none}
+  .top-right{width:100%;order:3;justify-content:space-between;gap:8px}
+  .top-right .search-box{flex:1}
+  .top-right .search{width:100%;padding:9px 12px 9px 34px}
+  .kbd{display:none}
+  .user-chip{padding:3px}
+  .user-chip .meta{display:none}
+  .dash-hero h2{font-size:20px}
+  .date-pill{display:none}
+  .stats{grid-template-columns:repeat(2,1fr);gap:10px}
+  .stat{padding:14px}
+  .stat strong{font-size:24px}
+  .form-grid{grid-template-columns:1fr}
+  .form-grid .wide{grid-column:auto}
+  .section-title{align-items:flex-start;flex-direction:column}
+  .toolbar{width:100%}
+  .toolbar .search{width:100%}
+
+  /* Mobile Card-Table Layout (Zero horizontal scroll!) */
+  .table-wrap{border:0;background:transparent;overflow:visible}
+  table,thead,tbody,th,td,tr{display:block;min-width:0}
+  thead{display:none}
+  tbody{display:grid;gap:10px}
+  tbody tr{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow-sm)}
+  tbody td{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line-soft);text-align:right;font-size:12.5px}
+  tbody td:last-child{border-bottom:0;padding-top:10px}
+  tbody td:before{content:attr(data-label);font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;text-align:left;flex-shrink:0}
+  td .actions{justify-content:flex-end;width:100%}
+  .btn.sm{padding:8px 12px;font-size:12px}
+
+  /* Mobile Bottom Sheet Drawer */
+  .drawer{top:auto;left:0;right:0;bottom:0;width:100%;max-height:92vh;border-left:0;border-top:1px solid var(--line);border-radius:20px 20px 0 0;transform:translateY(100%)}
+  .drawer.open{transform:translateY(0)}
+  .drawer-foot{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+
+  /* Mobile Bottom Nav */
+  .mobile-nav{
+    display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;
+    background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:28;
+  }
+  .m-nav-btn{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    background:transparent;color:var(--muted);font-size:10px;font-weight:700;padding:6px 2px;border-radius:10px;
+  }
+  .m-nav-btn svg{width:19px;height:19px}
+  .m-nav-btn.active{color:var(--accent)}
+  .toast{bottom:calc(74px + env(safe-area-inset-bottom));right:14px;left:14px;max-width:none}
+}
+</style>
+</head>
 <body>
-<div id="authView" class="auth"><div class="auth-art"><div class="brand">YEASIN <span>HMS</span></div><h1>Smarter care.<br>Better health.</h1><p>A connected hospital management workspace for clinical teams, front desk, pharmacy, laboratory and hospital administration.</p></div><div class="auth-box"><div class="brand" style="color:#172943;margin-bottom:40px">YEASIN <span>HMS</span></div><h2>Welcome back</h2><p class="sub">Sign in to your hospital workspace.</p><form id="loginForm"><div class="field"><label>Email address</label><input id="email" type="email" required autocomplete="username" placeholder="name@hospital.com"></div><div class="field"><label>Password</label><input id="password" type="password" required autocomplete="current-password" placeholder="Enter your password"></div><button class="btn full" id="loginBtn">Sign in to dashboard</button><div id="loginMsg" class="note"></div></form><p style="font-size:11px;color:#98a3b4;margin-top:35px">Secure access • Role-based workspace</p></div></div>
-<div id="appView" class="app hidden"><aside id="sidebar" class="sidebar"><div class="side-brand"><div class="brand">YEASIN <span>HMS</span></div><small>HOSPITAL MANAGEMENT</small></div><div class="nav-label">WORKSPACE</div><div id="navItems"></div><div class="side-bottom"><button class="nav-btn" id="signOut"><span class="ico">↪</span>Sign out</button></div></aside><main class="main"><header class="topbar"><div class="top-left"><div class="mobile-head"><button class="icon-btn" id="menuToggle">☰</button></div><h1 id="pageTitle">Dashboard</h1><p id="pageSub">Hospital overview and daily activity</p></div><div class="top-right"><input id="globalSearch" class="search" placeholder="Search records…"><button class="icon-btn" title="Notifications">♧</button><div class="user-chip"><div class="avatar" id="avatar">Y</div><div class="meta"><b id="userName">User</b><small id="userRole">Role</small></div></div></div></header><div id="pageContent"></div></main></div><div id="toast" class="toast hidden"></div>
+
+<div id="authView" class="auth">
+  <div class="auth-art">
+    <svg class="auth-art-bg" viewBox="0 0 200 200" fill="none">
+      <circle cx="100" cy="100" r="88" stroke="white" stroke-width="1.5" stroke-dasharray="6 6"/>
+      <path d="M84 44h32v40h40v32h-40v40H84v-40H44V84h40z" fill="white"/>
+    </svg>
+    <div class="brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z" fill="#ffffff"/>
+          <path d="M4.5 12h3.2l1.6-3.2 2.4 6.4 1.6-3.2h6.2" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">YEASIN <span>HMS</span></div>
+    </div>
+    <div class="auth-hero">
+      <div class="auth-badge"><i></i> Unified Clinical &amp; Operations Suite</div>
+      <h1>Smarter care.<br><em>Better health.</em></h1>
+      <p>A connected hospital management workspace for clinical teams, front desk, pharmacy, laboratory and hospital administration.</p>
+    </div>
+    <div class="auth-features">
+      <div class="auth-feat"><b>Clinical Care</b><span>Patients, vitals, nursing &amp; records</span></div>
+      <div class="auth-feat"><b>Diagnostics</b><span>Lab orders &amp; pharmacy stock</span></div>
+      <div class="auth-feat"><b>Role-Based</b><span>Encrypted Supabase access</span></div>
+    </div>
+  </div>
+
+  <div class="auth-panel">
+    <div class="auth-box">
+      <div class="brand brand-light" style="color:var(--ink);margin-bottom:28px">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z" fill="#ffffff"/>
+            <path d="M4.5 12h3.2l1.6-3.2 2.4 6.4 1.6-3.2h6.2" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">YEASIN <span>HMS</span></div>
+      </div>
+      <h2>Welcome back</h2>
+      <p class="sub">Sign in to your hospital workspace.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" type="email" required autocomplete="username" placeholder="name@hospital.com">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <input id="password" type="password" required autocomplete="current-password" placeholder="Enter your password" style="padding-right:42px">
+            <button type="button" class="pw-toggle" id="togglePw" aria-label="Show password">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <button class="btn full" id="loginBtn" type="submit">Sign in to dashboard</button>
+        <div id="loginMsg" class="note"></div>
+      </form>
+      <p style="font-size:11px;color:var(--muted);margin-top:24px;text-align:center">Secure access • Role-based workspace</p>
+    </div>
+  </div>
+</div>
+
+<div id="appView" class="app hidden">
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+  <aside id="sidebar" class="sidebar">
+    <div class="side-brand">
+      <div class="brand" style="font-size:18px">
+        <div class="brand-logo" style="width:36px;height:36px;border-radius:10px">
+          <svg viewBox="0 0 24 24" fill="none" style="width:20px;height:20px">
+            <path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z" fill="#ffffff"/>
+            <path d="M4.5 12h3.2l1.6-3.2 2.4 6.4 1.6-3.2h6.2" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-text">YEASIN <span>HMS</span></div>
+          <small>HOSPITAL MANAGEMENT</small>
+        </div>
+      </div>
+      <button type="button" class="close-sidebar" id="closeSidebar" aria-label="Close menu">✕</button>
+    </div>
+    <div class="nav-label">WORKSPACE</div>
+    <div id="navItems"></div>
+    <div class="side-bottom">
+      <button class="nav-btn" id="signOut" type="button">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
+        Sign out
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="top-left">
+        <div class="mobile-head">
+          <button type="button" class="icon-btn" id="menuToggle" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          </button>
+        </div>
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p id="pageSub">Hospital overview and daily activity</p>
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="globalSearch" type="search" class="search" placeholder="Search records…">
+          <span class="kbd">/</span>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" title="Toggle Dark/Light Mode" aria-label="Toggle theme">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <div class="popover-wrap">
+          <button type="button" class="icon-btn" id="notifBtn" title="Notifications" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-dot"></span>
+          </button>
+          <div id="notifPop" class="notif-pop hidden">
+            <h4>Workspace Status</h4>
+            <div class="notif-item"><b>Connected to Supabase</b>Live hospital records synced.</div>
+            <div class="notif-item"><b id="notifRoleLabel">Role Active</b>Authorized modules loaded.</div>
+          </div>
+        </div>
+        <div class="user-chip">
+          <div class="avatar" id="avatar">Y</div>
+          <div class="meta"><b id="userName">User</b><small id="userRole">Role</small></div>
+        </div>
+      </div>
+    </header>
+    <div id="pageContent"></div>
+  </main>
+
+  <nav id="mobileNav" class="mobile-nav"></nav>
+</div>
+
+<div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+<aside id="recordDrawer" class="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <h3 id="formHeading">Add Record</h3>
+      <p id="drawerSub">Enter the details below.</p>
+    </div>
+    <button type="button" class="modal-close" id="closeDrawer" aria-label="Close drawer">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<div id="appModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="modalTitle">Notice</h3>
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    </div>
+    <div id="modalBody" class="modal-body"></div>
+    <div id="modalFoot" class="modal-foot"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
 <script>
 const SUPABASE_URL='https://ymjrrivpurujfevwyvru.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_0GPoPJ70gcHa_3apIUTl8A_Kn0ewpd_';
 let sb=null,user=null,profile=null,hospital=null,active='dashboard',rows=[],searchTerm='';
-const $=id=>document.getElementById(id);const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const roleNames={super_admin:'Super Admin',hospital_admin:'Hospital Admin',doctor:'Doctor',receptionist:'Receptionist',nurse:'Nurse',pharmacist:'Pharmacist',lab_technician:'Lab Technician',accountant:'Accountant',patient:'Patient'};
-const modules={
- patients:{label:'Patients',icon:'♙',roles:['super_admin','hospital_admin','doctor','receptionist'],table:'patients',desc:'Patient registration and patient directory.',fields:[['patient_number','Patient ID','text',1],['full_name','Full name','text',1],['phone','Phone','tel',1],['email','Email','email'],['date_of_birth','Date of birth','date'],['gender','Gender','select',['Male','Female','Other']],['blood_group','Blood group','select',['A+','A-','B+','B-','AB+','AB-','O+','O-']],['address','Address','textarea'],['emergency_contact','Emergency contact','tel']],cols:['patient_number','full_name','phone','gender','blood_group','created_at']},
- appointments:{label:'Appointments',icon:'▦',roles:['super_admin','hospital_admin','doctor','receptionist','patient'],table:'appointments',desc:'Schedule, review and update appointments.',fields:[['patient_id','Patient','patient',1],['doctor_id','Doctor','doctor',1],['appointment_date','Date & time','datetime-local',1],['reason','Reason','textarea'],['status','Status','select',['scheduled','confirmed','completed','cancelled']]],cols:['id','patient_id','doctor_id','appointment_date','status','reason']},
- doctors:{label:'Doctors & Staff',icon:'⚕',roles:['super_admin','hospital_admin','receptionist'],table:'profiles',desc:'Hospital team directory. Create accounts from User Management.',readonly:true,cols:['full_name','email','phone','role','status']},
- nursing:{label:'Nursing Care',icon:'✚',roles:['nurse'],table:'nursing_notes',desc:'Nursing notes and observations.',fields:[['patient_id','Patient','patient',1],['note','Nursing note','textarea',1],['observations','Observations','textarea']],cols:['patient_id','note','observations','created_at']},
- vitals:{label:'Patient Vitals',icon:'♡',roles:['nurse'],table:'patient_vitals',desc:'Record patient observations.',fields:[['patient_id','Patient','patient',1],['temperature','Temperature °C','number'],['blood_pressure','Blood pressure','text'],['pulse','Pulse','number'],['oxygen_saturation','Oxygen saturation %','number'],['notes','Notes','textarea']],cols:['patient_id','temperature','blood_pressure','pulse','oxygen_saturation','created_at']},
- laboratory:{label:'Laboratory',icon:'⚗',roles:['super_admin','hospital_admin','doctor','lab_technician'],table:'lab_orders',desc:'Manage test requests and results.',fields:[['patient_id','Patient','patient',1],['test_name','Test name','text',1],['status','Status','select',['requested','sample_collected','processing','completed','cancelled']],['result','Result','textarea'],['notes','Notes','textarea']],cols:['patient_id','test_name','status','result','created_at']},
- pharmacy:{label:'Pharmacy & Stock',icon:'✚',roles:['super_admin','hospital_admin','pharmacist'],table:'medicines',desc:'Medicine catalogue, batch and stock control.',fields:[['medicine_name','Medicine name','text',1],['strength','Strength','text'],['batch_number','Batch number','text'],['quantity','Quantity','number',1],['unit_price','Unit price','number'],['expiry_date','Expiry date','date']],cols:['medicine_name','strength','batch_number','quantity','unit_price','expiry_date']},
- admissions:{label:'Admissions & Beds',icon:'▣',roles:['super_admin','hospital_admin','doctor','receptionist','nurse'],table:'admissions',desc:'Inpatient admissions and bed allocation.',fields:[['patient_id','Patient','patient',1],['bed_id','Bed','bed',1],['admission_date','Admission date','date',1],['discharge_date','Discharge date','date'],['reason','Admission reason','textarea'],['status','Status','select',['admitted','discharged','transferred']]],cols:['patient_id','bed_id','admission_date','discharge_date','status']},
- beds:{label:'Bed Management',icon:'▤',roles:['super_admin','hospital_admin','receptionist','nurse'],table:'beds',desc:'Ward, bed type and availability.',fields:[['bed_number','Bed number','text',1],['ward','Ward','text'],['bed_type','Bed type','select',['General','Private','ICU','Cabin']],['status','Status','select',['available','occupied','maintenance']],['notes','Notes','textarea']],cols:['bed_number','ward','bed_type','status']},
- referrals:{label:'Referrals',icon:'⇢',roles:['doctor'],table:'referrals',desc:'Refer patients to another doctor or department.',fields:[['patient_id','Patient','patient',1],['referred_to','Referred doctor / department','text',1],['reason','Reason','textarea',1],['notes','Notes','textarea']],cols:['patient_id','referred_to','reason','created_at']},
- records:{label:'Medical Records',icon:'▧',roles:['doctor'],table:'medical_records',desc:'Clinical notes and follow-up records.',fields:[['patient_id','Patient','patient',1],['diagnosis','Diagnosis','textarea',1],['prescription','Prescription','textarea'],['treatment','Treatment notes','textarea'],['medical_history','Medical history','textarea'],['follow_up_date','Follow-up date','date']],cols:['patient_id','diagnosis','prescription','follow_up_date','created_at']},
- finance:{label:'Billing & Accounts',icon:'＄',roles:['super_admin','hospital_admin','accountant'],table:'invoices',desc:'Patient invoices and payment status.',fields:[['patient_id','Patient','patient',1],['description','Description','textarea',1],['amount','Amount','number',1],['due_date','Due date','date'],['status','Status','select',['unpaid','partially_paid','paid','cancelled']]],cols:['patient_id','description','amount','paid_amount','status','due_date']},
- payments:{label:'Payments',icon:'৳',roles:['super_admin','hospital_admin','accountant'],table:'payments',desc:'Record invoice payments.',fields:[['invoice_id','Invoice','invoice',1],['amount','Amount','number',1],['method','Payment method','select',['cash','card','bank_transfer','mobile_banking']],['reference','Reference','text']],cols:['invoice_id','patient_id','amount','method','reference','created_at']},
- expenses:{label:'Expenses',icon:'↗',roles:['super_admin','hospital_admin','accountant'],table:'expenses',desc:'Record and review hospital expenses.',fields:[['category','Category','text',1],['description','Description','textarea'],['amount','Amount','number',1],['expense_date','Expense date','date']],cols:['category','description','amount','expense_date']},
- hospitals:{label:'Hospitals',icon:'⌂',roles:['super_admin'],table:'hospitals',desc:'Manage hospitals in the network.',fields:[['name','Hospital name','text',1],['slug','Unique slug','text',1],['email','Email','email'],['phone','Phone','tel'],['address','Address','textarea'],['description','Description','textarea']],cols:['name','slug','email','phone','status']},
- users:{label:'User Management',icon:'♧',roles:['super_admin','hospital_admin'],table:'profiles',desc:'Create and manage staff and patient accounts.',users:true,cols:['full_name','email','phone','role','status']}
+let trendChart=null,bedChart=null;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const icons={
+  dashboard:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>',
+  patients:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  appointments:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+  doctors:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>',
+  nursing:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v12M6 12h12"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>',
+  vitals:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>',
+  laboratory:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/></svg>',
+  pharmacy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>',
+  admissions:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>',
+  beds:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>',
+  referrals:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
+  records:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+  finance:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>',
+  payments:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a2.5 2.5 0 0 0-2.5-2h-1a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-1a2.5 2.5 0 0 1-2.5-2"/><line x1="12" y1="5" x2="12" y2="19"/></svg>',
+  expenses:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>',
+  hospitals:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v4m-2-2h4"/><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/></svg>',
+  users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>'
 };
-function toast(msg,bad=false){$('toast').textContent=msg;$('toast').classList.remove('hidden','error');if(bad)$('toast').classList.add('error');setTimeout(()=>$('toast').classList.add('hidden'),3600)}
+
+const roleNames={super_admin:'Super Admin',hospital_admin:'Hospital Admin',doctor:'Doctor',receptionist:'Receptionist',nurse:'Nurse',pharmacist:'Pharmacist',lab_technician:'Lab Technician',accountant:'Accountant',patient:'Patient'};
+
+const modules={
+ patients:{label:'Patients',icon:icons.patients,roles:['super_admin','hospital_admin','doctor','receptionist'],table:'patients',desc:'Patient registration and patient directory.',fields:[['patient_number','Patient ID','text',1],['full_name','Full name','text',1],['phone','Phone','tel',1],['email','Email','email'],['date_of_birth','Date of birth','date'],['gender','Gender','select',['Male','Female','Other']],['blood_group','Blood group','select',['A+','A-','B+','B-','AB+','AB-','O+','O-']],['address','Address','textarea'],['emergency_contact','Emergency contact','tel']],cols:['patient_number','full_name','phone','gender','blood_group','created_at']},
+ appointments:{label:'Appointments',icon:icons.appointments,roles:['super_admin','hospital_admin','doctor','receptionist','patient'],table:'appointments',desc:'Schedule, review and update appointments.',fields:[['patient_id','Patient','patient',1],['doctor_id','Doctor','doctor',1],['appointment_date','Date & time','datetime-local',1],['reason','Reason','textarea'],['status','Status','select',['scheduled','confirmed','completed','cancelled']]],cols:['id','patient_id','doctor_id','appointment_date','status','reason']},
+ doctors:{label:'Doctors & Staff',icon:icons.doctors,roles:['super_admin','hospital_admin','receptionist'],table:'profiles',desc:'Hospital team directory. Create accounts from User Management.',readonly:true,cols:['full_name','email','phone','role','status']},
+ nursing:{label:'Nursing Care',icon:icons.nursing,roles:['nurse'],table:'nursing_notes',desc:'Nursing notes and observations.',fields:[['patient_id','Patient','patient',1],['note','Nursing note','textarea',1],['observations','Observations','textarea']],cols:['patient_id','note','observations','created_at']},
+ vitals:{label:'Patient Vitals',icon:icons.vitals,roles:['nurse'],table:'patient_vitals',desc:'Record patient observations.',fields:[['patient_id','Patient','patient',1],['temperature','Temperature °C','number'],['blood_pressure','Blood pressure','text'],['pulse','Pulse','number'],['oxygen_saturation','Oxygen saturation %','number'],['notes','Notes','textarea']],cols:['patient_id','temperature','blood_pressure','pulse','oxygen_saturation','created_at']},
+ laboratory:{label:'Laboratory',icon:icons.laboratory,roles:['super_admin','hospital_admin','doctor','lab_technician'],table:'lab_orders',desc:'Manage test requests and results.',fields:[['patient_id','Patient','patient',1],['test_name','Test name','text',1],['status','Status','select',['requested','sample_collected','processing','completed','cancelled']],['result','Result','textarea'],['notes','Notes','textarea']],cols:['patient_id','test_name','status','result','created_at']},
+ pharmacy:{label:'Pharmacy & Stock',icon:icons.pharmacy,roles:['super_admin','hospital_admin','pharmacist'],table:'medicines',desc:'Medicine catalogue, batch and stock control.',fields:[['medicine_name','Medicine name','text',1],['strength','Strength','text'],['batch_number','Batch number','text'],['quantity','Quantity','number',1],['unit_price','Unit price','number'],['expiry_date','Expiry date','date']],cols:['medicine_name','strength','batch_number','quantity','unit_price','expiry_date']},
+ admissions:{label:'Admissions & Beds',icon:icons.admissions,roles:['super_admin','hospital_admin','doctor','receptionist','nurse'],table:'admissions',desc:'Inpatient admissions and bed allocation.',fields:[['patient_id','Patient','patient',1],['bed_id','Bed','bed',1],['admission_date','Admission date','date',1],['discharge_date','Discharge date','date'],['reason','Admission reason','textarea'],['status','Status','select',['admitted','discharged','transferred']]],cols:['patient_id','bed_id','admission_date','discharge_date','status']},
+ beds:{label:'Bed Management',icon:icons.beds,roles:['super_admin','hospital_admin','receptionist','nurse'],table:'beds',desc:'Ward, bed type and availability.',fields:[['bed_number','Bed number','text',1],['ward','Ward','text'],['bed_type','Bed type','select',['General','Private','ICU','Cabin']],['status','Status','select',['available','occupied','maintenance']],['notes','Notes','textarea']],cols:['bed_number','ward','bed_type','status']},
+ referrals:{label:'Referrals',icon:icons.referrals,roles:['doctor'],table:'referrals',desc:'Refer patients to another doctor or department.',fields:[['patient_id','Patient','patient',1],['referred_to','Referred doctor / department','text',1],['reason','Reason','textarea',1],['notes','Notes','textarea']],cols:['patient_id','referred_to','reason','created_at']},
+ records:{label:'Medical Records',icon:icons.records,roles:['doctor'],table:'medical_records',desc:'Clinical notes and follow-up records.',fields:[['patient_id','Patient','patient',1],['diagnosis','Diagnosis','textarea',1],['prescription','Prescription','textarea'],['treatment','Treatment notes','textarea'],['medical_history','Medical history','textarea'],['follow_up_date','Follow-up date','date']],cols:['patient_id','diagnosis','prescription','follow_up_date','created_at']},
+ finance:{label:'Billing & Accounts',icon:icons.finance,roles:['super_admin','hospital_admin','accountant'],table:'invoices',desc:'Patient invoices and payment status.',fields:[['patient_id','Patient','patient',1],['description','Description','textarea',1],['amount','Amount','number',1],['due_date','Due date','date'],['status','Status','select',['unpaid','partially_paid','paid','cancelled']]],cols:['patient_id','description','amount','paid_amount','status','due_date']},
+ payments:{label:'Payments',icon:icons.payments,roles:['super_admin','hospital_admin','accountant'],table:'payments',desc:'Record invoice payments.',fields:[['invoice_id','Invoice','invoice',1],['amount','Amount','number',1],['method','Payment method','select',['cash','card','bank_transfer','mobile_banking']],['reference','Reference','text']],cols:['invoice_id','patient_id','amount','method','reference','created_at']},
+ expenses:{label:'Expenses',icon:icons.expenses,roles:['super_admin','hospital_admin','accountant'],table:'expenses',desc:'Record and review hospital expenses.',fields:[['category','Category','text',1],['description','Description','textarea'],['amount','Amount','number',1],['expense_date','Expense date','date']],cols:['category','description','amount','expense_date']},
+ hospitals:{label:'Hospitals',icon:icons.hospitals,roles:['super_admin'],table:'hospitals',desc:'Manage hospitals in the network.',fields:[['name','Hospital name','text',1],['slug','Unique slug','text',1],['email','Email','email'],['phone','Phone','tel'],['address','Address','textarea'],['description','Description','textarea']],cols:['name','slug','email','phone','status']},
+ users:{label:'User Management',icon:icons.users,roles:['super_admin','hospital_admin'],table:'profiles',desc:'Create and manage staff and patient accounts.',users:true,cols:['full_name','email','phone','role','status']}
+};
+
+/* Theme Toggle (Light / Dark) */
+function applyTheme(theme){
+  document.documentElement.setAttribute('data-theme', theme);
+  try{localStorage.setItem('yhms_theme', theme);}catch(e){}
+  $('themeIcon').innerHTML = theme === 'dark'
+    ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+    : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+}
+try{
+  const savedTheme = localStorage.getItem('yhms_theme');
+  if(savedTheme === 'dark') applyTheme('dark');
+}catch(e){}
+$('themeToggle').addEventListener('click', ()=>{
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  if(active === 'dashboard') dashboard();
+});
+
+/* Password Toggle & Keyboard Search Shortcut */
+$('togglePw').addEventListener('click', () => {
+  const pw = $('password');
+  pw.type = pw.type === 'password' ? 'text' : 'password';
+});
+document.addEventListener('keydown', e => {
+  if(e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA' && !$('appView').classList.contains('hidden')){
+    e.preventDefault();
+    $('globalSearch')?.focus();
+  }
+});
+
+/* Notifications Popover */
+$('notifBtn').addEventListener('click', e => {
+  e.stopPropagation();
+  $('notifPop').classList.toggle('hidden');
+});
+document.addEventListener('click', e => {
+  if(!$('notifPop').classList.contains('hidden') && !e.target.closest('.popover-wrap')){
+    $('notifPop').classList.add('hidden');
+  }
+});
+
+/* Slide-Over Drawer Controls */
+function openDrawer(title, sub){
+  $('formHeading').textContent = title || 'Add Record';
+  $('drawerSub').textContent = sub || 'Enter the details below.';
+  $('drawerBackdrop').classList.remove('hidden');
+  $('recordDrawer').classList.add('open');
+  $('recordDrawer').setAttribute('aria-hidden','false');
+}
+function closeDrawer(){
+  $('recordDrawer').classList.remove('open');
+  $('drawerBackdrop').classList.add('hidden');
+  $('recordDrawer').setAttribute('aria-hidden','true');
+}
+$('closeDrawer').addEventListener('click', closeDrawer);
+$('drawerBackdrop').addEventListener('click', closeDrawer);
+
+/* In-page Modal Helper */
+function openModal({title, bodyHtml, buttons=[]}){
+  $('modalTitle').textContent = title;
+  $('modalBody').innerHTML = bodyHtml;
+  const foot = $('modalFoot');
+  foot.innerHTML = '';
+  return new Promise(resolve => {
+    const close = (val=null) => {
+      $('appModal').classList.add('hidden');
+      resolve(val);
+    };
+    $('modalClose').onclick = () => close(null);
+    $('appModal').onclick = e => { if(e.target === $('appModal')) close(null); };
+    buttons.forEach(b => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn ' + (b.variant || 'ghost');
+      btn.textContent = b.label;
+      btn.onclick = () => {
+        if(b.onClick){
+          const res = b.onClick(close);
+          if(res !== false) close(res);
+        } else {
+          close(b.value ?? true);
+        }
+      };
+      foot.appendChild(btn);
+    });
+    $('appModal').classList.remove('hidden');
+  });
+}
+function showInfoModal(title, bodyHtml){
+  return openModal({title, bodyHtml, buttons:[{label:'Close', variant:'light', value:true}]});
+}
+function showConfirmModal(title, message, danger=false){
+  return openModal({
+    title,
+    bodyHtml:`<p style="margin:0">${esc(message)}</p>`,
+    buttons:[
+      {label:'Cancel', variant:'ghost', value:false},
+      {label:danger?'Delete':'Confirm', variant:danger?'danger':'', value:true}
+    ]
+  });
+}
+
+/* Mobile Sidebar Open / Close */
+function openSidebar(){
+  $('sidebar').classList.add('open');
+  $('sidebarBackdrop').classList.add('open');
+}
+function closeSidebar(){
+  $('sidebar').classList.remove('open');
+  $('sidebarBackdrop').classList.remove('open');
+}
+$('menuToggle').addEventListener('click', e => {
+  e.stopPropagation();
+  if($('sidebar').classList.contains('open')) closeSidebar();
+  else openSidebar();
+});
+$('closeSidebar').addEventListener('click', closeSidebar);
+$('sidebarBackdrop').addEventListener('click', closeSidebar);
+
+/* Browser Back Button Fix */
+window.addEventListener('popstate', e => {
+  if(!profile) return;
+  if($('recordDrawer').classList.contains('open')){
+    closeDrawer();
+    history.pushState({page: active}, '', '#' + active);
+    return;
+  }
+  if($('sidebar').classList.contains('open')){
+    closeSidebar();
+    history.pushState({page: active}, '', '#' + active);
+    return;
+  }
+  const targetPage = e.state?.page || (location.hash ? location.hash.slice(1) : 'dashboard');
+  if(targetPage && targetPage !== active){
+    openPage(targetPage, false);
+  } else if(active !== 'dashboard') {
+    openPage('dashboard', false);
+  } else {
+    toast('Press back again to exit the app.');
+  }
+});
+
+let toastTimer=null;
+function toast(msg,bad=false){
+  const el=$('toast');
+  el.textContent=msg;
+  el.classList.remove('hidden','error');
+  if(bad)el.classList.add('error');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.add('hidden'),3600);
+}
 function dateLabel(){return new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
 function visibleModules(){return Object.entries(modules).filter(([k,m])=>m.roles.includes(profile.role));}
 function setPage(title,sub){$('pageTitle').textContent=title;$('pageSub').textContent=sub||'Hospital workspace';}
-function nav(){const items=[['dashboard','⌂','Dashboard'],...visibleModules().map(([k,m])=>[k,m.icon,m.label])];$('navItems').innerHTML=items.map(([k,i,l])=>`<button class="nav-btn ${active===k?'active':''}" data-page="${k}"><span class="ico">${i}</span>${esc(l)}</button>`).join('');document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>openPage(b.dataset.page));}
+
+function nav(){
+  const items=[['dashboard',icons.dashboard,'Dashboard'],...visibleModules().map(([k,m])=>[k,m.icon,m.label])];
+  $('navItems').innerHTML=items.map(([k,i,l])=>`<button type="button" class="nav-btn ${active===k?'active':''}" data-page="${k}"><span class="ico">${i}</span>${esc(l)}</button>`).join('');
+  document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>openPage(b.dataset.page, true));
+
+  // Mobile Bottom Nav (4 key tabs + Menu)
+  const vis = visibleModules();
+  const pick = ['patients','appointments','beds'].filter(k=>vis.some(([vk])=>vk===k));
+  while(pick.length < 3 && vis.length > pick.length){
+    const next = vis.find(([vk])=>!pick.includes(vk));
+    if(next) pick.push(next[0]); else break;
+  }
+  const mItems = [['dashboard',icons.dashboard,'Home'], ...pick.map(k=>[k,modules[k].icon,modules[k].label.split(' ')[0]])];
+  $('mobileNav').innerHTML = mItems.map(([k,i,l])=>`<button type="button" class="m-nav-btn ${active===k?'active':''}" data-mpage="${k}">${i}<span>${esc(l)}</span></button>`).join('') +
+    `<button type="button" class="m-nav-btn" id="mMenuBtn">${icons.menu}<span>Menu</span></button>`;
+  document.querySelectorAll('[data-mpage]').forEach(b=>b.onclick=()=>openPage(b.dataset.mpage, true));
+  $('mMenuBtn').onclick = () => openSidebar();
+}
+
 $('signOut').addEventListener('click', async () => {
   const btn = $('signOut');
   btn.disabled = true;
-
   try {
     const { error } = await sb.auth.signOut();
-
     if (error) throw error;
-
     window.location.reload();
-
   } catch (error) {
     console.error('SIGN OUT ERROR:', error);
     toast(error.message || 'Sign out failed.', true);
     btn.disabled = false;
   }
 });
-async function startApp(){if(!sb){if(SUPABASE_URL.startsWith('YOUR_')){toast('আগে index.html ফাইলে Supabase URL ও Publishable Key বসান।',true);return;}sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);}const {data:{session}}=await sb.auth.getSession();if(session)await loadProfile(session.user);}
-async function loadProfile(u){user=u;const {data:p,error}=await sb.from('profiles').select('*').eq('id',u.id).single();if(error||!p||p.status!=='active'){await sb.auth.signOut();toast(error?.message||'Profile missing or inactive. Ask an administrator.',true);return;}profile=p;hospital=null;if(p.hospital_id){const {data}=await sb.from('hospitals').select('*').eq('id',p.hospital_id).maybeSingle();hospital=data;}$('authView').classList.add('hidden');$('appView').classList.remove('hidden');$('userName').textContent=p.full_name;$('userRole').textContent=roleNames[p.role]||p.role;$('avatar').textContent=(p.full_name||'U').slice(0,1).toUpperCase();active='dashboard';nav();await openPage('dashboard');}
+
+async function startApp(){
+  if(!sb){
+    if(SUPABASE_URL.startsWith('YOUR_')){toast('আগে index.html ফাইলে Supabase URL ও Publishable Key বসান।',true);return;}
+    if(!window.supabase){return;}
+    sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  }
+  const {data:{session}}=await sb.auth.getSession();
+  if(session)await loadProfile(session.user);
+}
+
+async function loadProfile(u){
+  user=u;
+  const {data:p,error}=await sb.from('profiles').select('*').eq('id',u.id).single();
+  if(error||!p||p.status!=='active'){
+    await sb.auth.signOut();
+    toast(error?.message||'Profile missing or inactive. Ask an administrator.',true);
+    return;
+  }
+  profile=p;
+  hospital=null;
+  if(p.hospital_id){
+    const {data}=await sb.from('hospitals').select('*').eq('id',p.hospital_id).maybeSingle();
+    hospital=data;
+  }
+  $('authView').classList.add('hidden');
+  $('appView').classList.remove('hidden');
+  $('userName').textContent=p.full_name;
+  $('userRole').textContent=roleNames[p.role]||p.role;
+  $('notifRoleLabel').textContent=(roleNames[p.role]||p.role)+' Active';
+  $('avatar').textContent=(p.full_name||'U').slice(0,1).toUpperCase();
+
+  history.replaceState({page:'dashboard'}, '', '#dashboard');
+  history.pushState({page:'dashboard'}, '', '#dashboard');
+
+  await openPage('dashboard', false);
+}
+
 async function login(e){
   e.preventDefault();
-
   const btn = $('loginBtn');
   const msg = $('loginMsg');
-
   btn.disabled = true;
   msg.textContent = 'Signing in...';
   msg.className = 'note';
-
   try {
-    if(!sb){
-      throw new Error('Supabase is not initialized. Please refresh the page.');
-    }
-
+    if(!sb) throw new Error('Supabase is not initialized. Please refresh the page.');
     const {data,error} = await sb.auth.signInWithPassword({
       email: $('email').value.trim(),
       password: $('password').value
     });
-
-    console.log('LOGIN RESPONSE:',data,error);
-
     if(error){
       msg.textContent = error.message;
       msg.className = 'note bad';
       return;
     }
-
-    if(!data?.user){
-      throw new Error('Login successful, but user information was not returned.');
-    }
-
+    if(!data?.user) throw new Error('Login successful, but user information was not returned.');
     await loadProfile(data.user);
-
   } catch(error) {
-    console.error('LOGIN ERROR:',error);
     msg.textContent = error.message || 'Login failed.';
     msg.className = 'note bad';
-
   } finally {
     btn.disabled = false;
   }
 }
-async function signOut(){await sb.auth.signOut();user=profile=hospital=null;$('appView').classList.add('hidden');$('authView').classList.remove('hidden');$('password').value='';}
+
 function bindGlobalSearch(handler){
   const input=$('globalSearch');
   if(!input)return;
-
   input.oninput=e=>{
     handler(String(e.target.value||'').trim().toLowerCase());
   };
@@ -116,196 +903,300 @@ function bindGlobalSearch(handler){
 
 function rankSearchRows(data,term){
   if(!term)return data;
-
   return data
     .map((r,index)=>{
-      const values=Object.values(r)
-        .map(v=>String(v??'').toLowerCase());
-
+      const values=Object.values(r).map(v=>String(v??'').toLowerCase());
       let score=0;
-
       if(values.some(v=>v===term))score=3;
       else if(values.some(v=>v.startsWith(term)))score=2;
       else if(values.some(v=>v.includes(term)))score=1;
-
       return {r,index,score};
     })
     .filter(x=>x.score>0)
     .sort((a,b)=>b.score-a.score||a.index-b.index)
     .map(x=>x.r);
 }
-async function openPage(key){active=key;nav();$('sidebar').classList.remove('open');if(key==='dashboard')return dashboard();const m=modules[key];if(!m)return;setPage(m.label,m.desc);if(m.users)return usersPage();if(m.readonly)return directoryPage(m);await modulePage(key,m);}
-async function dashboard(){setPage('Dashboard','Hospital overview and daily activity');const counts={patients:0,appointments:0,doctors:0,beds:0};const hospitalFilter=q=>profile.role==='super_admin'?q:q.eq('hospital_id',profile.hospital_id);for(const [k,t,filter] of [['patients','patients',null],['appointments','appointments',null],['doctors','profiles',q=>q.eq('role','doctor')],['beds','beds',null]]){let q=sb.from(t).select('id',{count:'exact',head:true});q=hospitalFilter(q);if(filter)q=filter(q);const r=await q;if(!r.error)counts[k]=r.count||0;}const {data:recent}=await hospitalFilter(sb.from('appointments').select('id,appointment_date,status,reason,patient:patients(full_name),doctor:profiles!appointments_doctor_id_fkey(full_name)').order('appointment_date',{ascending:false}).limit(6));const trendStart=new Date();trendStart.setMonth(trendStart.getMonth()-5,1);const trendQuery=hospitalFilter(sb.from('appointments').select('appointment_date').gte('appointment_date',trendStart.toISOString()));const {data:trendRows}=await trendQuery;const trend=Array.from({length:6},(_,i)=>{const d=new Date();d.setMonth(d.getMonth()-5+i,1);return {label:d.toLocaleDateString(undefined,{month:'short'}),count:(trendRows||[]).filter(x=>{const t=new Date(x.appointment_date);return t.getMonth()===d.getMonth()&&t.getFullYear()===d.getFullYear();}).length};});const maxTrend=Math.max(1,...trend.map(x=>x.count));const cards=[['Total Patients',counts.patients,'♙'],['Appointments',counts.appointments,'▦'],['Doctors',counts.doctors,'⚕'],['Beds',counts.beds,'▣']];$('pageContent').innerHTML=`<section class="welcome"><div><h2>Good ${new Date().getHours()<12?'morning':new Date().getHours()<18?'afternoon':'evening'}, ${esc(profile.full_name.split(' ')[0])}!</h2><p>${esc(hospital?.name||'Your hospital network')} · Here's your hospital at a glance.</p></div><div class="date">${dateLabel()}</div></section><div class="stats">${cards.map(([l,n,i])=>`<div class="stat"><div class="stat-head">${l}<span class="stat-icon">${i}</span></div><strong>${n}</strong><small>Current records</small></div>`).join('')}</div><div class="content-grid"><section class="panel"><div class="panel-head"><div><h3>Recent Appointments</h3><div class="panel-sub">Latest scheduled visits</div></div><button class="btn light" data-go="appointments">View all</button></div><div class="table-wrap" id="dashboardRecentTable">
-  ${appointmentTable(recent||[])}
-</div></section><section class="panel"><div class="panel-head"><div><h3>Quick Actions</h3><div class="panel-sub">Common tasks</div></div></div><div class="quick-grid">${visibleModules().filter(([k])=>['patients','appointments','beds','laboratory','pharmacy','finance'].includes(k)).slice(0,6).map(([k,m])=>`<button class="quick" data-go="${k}"><span>${m.icon}</span><b>${m.label}</b><small>Open workspace</small></button>`).join('')}</div></section></div><section class="panel"><div class="panel-head"><div><h3>Hospital Activity</h3><div class="panel-sub">Modules available for your role</div></div></div><div class="quick-grid">${visibleModules().map(([k,m])=>`<button class="quick" data-go="${k}"><span>${m.icon}</span><b>${m.label}</b><small>Manage records</small></button>`).join('')}</div></section>`;
-let dashboardSearchRun = 0;
 
-$('dashboardRecentTable').insertAdjacentHTML(
-  'afterend',
-  '<div id="dashboardSearchResults"></div>'
-);
+async function openPage(key, pushHistory = true){
+  active=key;
+  nav();
+  closeSidebar();
+  closeDrawer();
+  if($('globalSearch')) $('globalSearch').value = '';
 
-bindGlobalSearch(async term=>{
-  const run = ++dashboardSearchRun;
-
-  // Recent Appointments filter
-  const filteredRecent = (recent||[]).filter(r=>
-    JSON.stringify(r).toLowerCase().includes(term)
-  );
-
-  $('dashboardRecentTable').innerHTML =
-    appointmentTable(filteredRecent);
-
-  const output = $('dashboardSearchResults');
-  if(!term){
-    output.innerHTML='';
-    return;
+  if(pushHistory){
+    history.pushState({page:key}, '', '#' + key);
   }
 
-  output.innerHTML='<div class="panel"><p>Searching records...</p></div>';
+  if(key==='dashboard')return dashboard();
+  const m=modules[key];
+  if(!m)return;
+  setPage(m.label,m.desc);
+  if(m.users)return usersPage();
+  if(m.readonly)return directoryPage(m);
+  await modulePage(key,m);
+}
 
-  async function getRecords(table, page, extraFilter){
-    let q=sb.from(table).select('*').limit(1000);
+function renderDashboardCharts(recentRows, bedRows){
+  if(trendChart){trendChart.destroy();trendChart=null;}
+  if(bedChart){bedChart.destroy();bedChart=null;}
+  if(!window.Chart) return;
 
-    if(profile.role!=='super_admin'){
-      q=q.eq('hospital_id',profile.hospital_id);
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const gridColor = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(15,36,32,0.06)';
+  const tickColor = isDark ? '#859b95' : '#647c76';
+
+  // Build appointment status/day trend from real records
+  const dayBuckets = {};
+  for(let i=6;i>=0;i--){
+    const d = new Date(); d.setDate(d.getDate()-i);
+    const key = d.toLocaleDateString(undefined,{month:'short',day:'numeric'});
+    dayBuckets[key] = {total:0, completed:0};
+  }
+  (recentRows||[]).forEach(r=>{
+    const d = new Date(r.appointment_date);
+    if(isNaN(d)) return;
+    const key = d.toLocaleDateString(undefined,{month:'short',day:'numeric'});
+    if(dayBuckets[key]){
+      dayBuckets[key].total++;
+      if(r.status==='completed'||r.status==='confirmed') dayBuckets[key].completed++;
     }
+  });
+  const labels = Object.keys(dayBuckets);
+  const totalSeries = labels.map(k=>dayBuckets[k].total);
+  const compSeries = labels.map(k=>dayBuckets[k].completed);
 
-    if(extraFilter) q=extraFilter(q);
-
-    const {data,error}=await q;
-
-    if(error) return {page, rows:[], error:error.message};
-
-    return {page, rows:data||[], error:null};
-  }
-
-  const jobs=[
-    getRecords('patients','patients'),
-    getRecords('profiles','doctors',q=>q.eq('role','doctor')),
-    getRecords('appointments','appointments',q=>{
-      if(profile.role==='doctor'){
-        return q.eq('doctor_id',user.id);
+  const tCtx = $('trendCanvas')?.getContext('2d');
+  if(tCtx){
+    const grad = tCtx.createLinearGradient(0,0,0,220);
+    grad.addColorStop(0,'rgba(16,185,129,0.28)');
+    grad.addColorStop(1,'rgba(16,185,129,0.0)');
+    trendChart = new Chart(tCtx, {
+      type:'line',
+      data:{
+        labels,
+        datasets:[
+          {label:'Total Visits',data:totalSeries,borderColor:'#059669',backgroundColor:grad,fill:true,tension:0.42,borderWidth:2.5,pointRadius:3,pointBackgroundColor:'#059669'},
+          {label:'Confirmed / Done',data:compSeries,borderColor:'#0ea5e9',backgroundColor:'transparent',tension:0.42,borderWidth:2,borderDash:[4,4],pointRadius:2.5,pointBackgroundColor:'#0ea5e9'}
+        ]
+      },
+      options:{
+        responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:true,position:'top',align:'end',labels:{boxWidth:10,usePointStyle:true,color:tickColor,font:{size:11}}}},
+        scales:{
+          x:{grid:{display:false},ticks:{color:tickColor,font:{size:11}}},
+          y:{beginAtZero:true,ticks:{stepSize:1,precision:0,color:tickColor,font:{size:11}},grid:{color:gridColor}}
+        }
       }
-      return q;
-    }),
-    getRecords('beds','beds')
-  ];
-
-  // Patient can only search their own appointments
-  if(profile.role==='patient'){
-    const {data:p}=await sb.from('patients')
-      .select('id')
-      .eq('user_id',user.id)
-      .maybeSingle();
-
-    jobs[2]=getRecords('appointments','appointments',q=>
-      q.eq('patient_id',p?p.id:-1)
-    );
+    });
   }
 
-  const results=await Promise.all(jobs);
+  // Bed occupancy donut from real beds table
+  const avail = (bedRows||[]).filter(b=>b.status==='available').length;
+  const occ = (bedRows||[]).filter(b=>b.status==='occupied').length;
+  const maint = (bedRows||[]).filter(b=>b.status==='maintenance').length;
+  const bCtx = $('bedCanvas')?.getContext('2d');
+  if(bCtx){
+    const hasData = avail+occ+maint > 0;
+    bedChart = new Chart(bCtx, {
+      type:'doughnut',
+      data:{
+        labels: hasData ? ['Available','Occupied','Maintenance'] : ['No Beds Yet'],
+        datasets:[{
+          data: hasData ? [avail,occ,maint] : [1],
+          backgroundColor: hasData ? ['#10b981','#0ea5e9','#f59e0b'] : [gridColor],
+          borderWidth:0,hoverOffset:4
+        }]
+      },
+      options:{
+        responsive:true,maintainAspectRatio:false,cutout:'72%',
+        plugins:{legend:{display:false},tooltip:{enabled:hasData}}
+      }
+    });
+  }
+}
 
-  if(run!==dashboardSearchRun) return;
+async function dashboard(){
+  setPage('Dashboard','Hospital overview and daily activity');
+  const counts={patients:0,appointments:0,doctors:0,beds:0};
+  const hospitalFilter=q=>profile.role==='super_admin'?q:q.eq('hospital_id',profile.hospital_id);
+  for(const [k,t,filter] of [['patients','patients',null],['appointments','appointments',null],['doctors','profiles',q=>q.eq('role','doctor')],['beds','beds',null]]){
+    let q=sb.from(t).select('id',{count:'exact',head:true});
+    q=hospitalFilter(q);
+    if(filter)q=filter(q);
+    const r=await q;
+    if(!r.error)counts[k]=r.count||0;
+  }
+  const [{data:recent},{data:chartAppts},{data:bedRows}] = await Promise.all([
+    hospitalFilter(sb.from('appointments').select('id,appointment_date,status,reason,patient:patients(full_name),doctor:profiles!appointments_doctor_id_fkey(full_name)').order('appointment_date',{ascending:false}).limit(6)),
+    hospitalFilter(sb.from('appointments').select('appointment_date,status').order('appointment_date',{ascending:false}).limit(120)),
+    hospitalFilter(sb.from('beds').select('status'))
+  ]);
 
-  const labels={
-    patients:'Patients',
-    doctors:'Doctors',
-    appointments:'Appointments',
-    beds:'Beds'
-  };
+  const availBeds = (bedRows||[]).filter(b=>b.status==='available').length;
+  const occBeds = (bedRows||[]).filter(b=>b.status==='occupied').length;
+  const maintBeds = (bedRows||[]).filter(b=>b.status==='maintenance').length;
+  const cards=[['Total Patients',counts.patients,icons.patients,true],['Appointments',counts.appointments,icons.appointments,false],['Doctors',counts.doctors,icons.doctors,false],['Beds',counts.beds,icons.beds,false]];
 
-  let html='';
+  $('pageContent').innerHTML=`
+    <section class="dash-hero">
+      <div>
+        <h2>Good ${new Date().getHours()<12?'morning':new Date().getHours()<18?'afternoon':'evening'}, ${esc(profile.full_name.split(' ')[0])}!</h2>
+        <p>${esc(hospital?.name||'Your hospital network')} · Here's your hospital at a glance.</p>
+      </div>
+      <div class="dash-actions">
+        <div class="date-pill">${dateLabel()}</div>
+        ${visibleModules().some(([k])=>k==='appointments')?'<button type="button" class="btn" data-go="appointments">+ Appointments</button>':''}
+      </div>
+    </section>
 
-  for(const result of results){
-    const matched=rankSearchRows(result.rows,term);
+    <div class="stats">${cards.map(([l,n,i,feat])=>`<div class="stat ${feat?'featured':''}"><div class="stat-head">${l}<span class="stat-icon">${i}</span></div><strong>${n}</strong><small>Current records</small></div>`).join('')}</div>
 
-    if(result.error){
-      html+=`<p class="empty">${esc(labels[result.page])}: ${esc(result.error)}</p>`;
-      continue;
-    }
-
-    if(!matched.length) continue;
-
-    html+=`
-      <section class="panel" style="margin-top:14px">
+    <div class="bento-charts">
+      <section class="panel" style="margin-bottom:0">
         <div class="panel-head">
-          <h3>${labels[result.page]} (${matched.length})</h3>
+          <div><h3>Patient &amp; Appointment Activity</h3><div class="panel-sub">7-day visit volume from live records</div></div>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Record</th>
-                <th>Details</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${matched.map(r=>{
-                const name=r.full_name||r.patient_name||
-                  r.name||r.title||r.id||'Record';
-
-                const details=[
-                  r.email,r.phone,r.status,
-                  r.appointment_date,r.date,
-                  r.bed_number
-                ].filter(Boolean).join(' • ');
-
-                return `
-                  <tr>
-                    <td>${esc(String(name))}</td>
-                    <td>${esc(String(details||'-'))}</td>
-                    <td>
-                      <button class="btn small"
-                        data-dashboard-page="${result.page}">
-                        Open
-                      </button>
-                    </td>
-                  </tr>
-                `;
-              }).join('')}
-            </tbody>
-          </table>
+        <div class="chart-box"><canvas id="trendCanvas"></canvas></div>
+      </section>
+      <section class="panel" style="margin-bottom:0">
+        <div class="panel-head">
+          <div><h3>Room &amp; Bed Occupancy</h3><div class="panel-sub">Live bed status distribution</div></div>
+          <button type="button" class="btn light sm" data-go="beds">Manage</button>
+        </div>
+        <div class="donut-wrap"><canvas id="bedCanvas"></canvas></div>
+        <div class="bed-legend">
+          <div class="bed-stat"><b style="color:#10b981">${availBeds}</b><span>Available</span></div>
+          <div class="bed-stat"><b style="color:#0ea5e9">${occBeds}</b><span>Occupied</span></div>
+          <div class="bed-stat"><b style="color:#f59e0b">${maintBeds}</b><span>Maint.</span></div>
         </div>
       </section>
-    `;
-  }
+    </div>
 
-  output.innerHTML=html||
-    '<div class="panel"><div class="empty">No matching records found.</div></div>';
+    <div class="content-grid">
+      <section class="panel">
+        <div class="panel-head">
+          <div><h3>Recent Appointments</h3><div class="panel-sub">Latest scheduled visits</div></div>
+          <button type="button" class="btn light sm" data-go="appointments">View all</button>
+        </div>
+        <div class="table-wrap" id="dashboardRecentTable">${appointmentTable(recent||[])}</div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h3>Quick Actions</h3><div class="panel-sub">Common tasks</div></div></div>
+        <div class="quick-grid">${visibleModules().filter(([k])=>['patients','appointments','beds','laboratory','pharmacy','finance'].includes(k)).slice(0,6).map(([k,m])=>`<button type="button" class="quick" data-go="${k}"><span class="q-ico">${m.icon}</span><b>${m.label}</b><small>Open workspace</small></button>`).join('')}</div>
+      </section>
+    </div>
 
-  output.onclick=e=>{
-    const btn=e.target.closest('[data-dashboard-page]');
-    if(btn) openPage(btn.dataset.dashboardPage);
-  };
-});
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openPage(b.dataset.go));}
-function appointmentTable(data){if(!data.length)return '<div class="empty">No appointments found yet.</div>';return `<table><thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Status</th></tr></thead><tbody>${data.map(r=>`<tr><td>${esc(r.patient?.full_name||r.patient_id)}</td><td>${esc(r.doctor?.full_name||r.doctor_id)}</td><td>${esc(new Date(r.appointment_date).toLocaleString())}</td><td><span class="pill ${r.status==='cancelled'?'red':r.status==='scheduled'?'warn':''}">${esc(r.status)}</span></td></tr>`).join('')}</tbody></table>`}
+    <section class="panel">
+      <div class="panel-head"><div><h3>Hospital Activity</h3><div class="panel-sub">Modules available for your role</div></div></div>
+      <div class="quick-grid wide-grid">${visibleModules().map(([k,m])=>`<button type="button" class="quick" data-go="${k}"><span class="q-ico">${m.icon}</span><b>${m.label}</b><small>Manage records</small></button>`).join('')}</div>
+    </section>`;
+
+  renderDashboardCharts(chartAppts||[], bedRows||[]);
+
+  let dashboardSearchRun = 0;
+  $('dashboardRecentTable').insertAdjacentHTML('afterend','<div id="dashboardSearchResults"></div>');
+
+  bindGlobalSearch(async term=>{
+    const run = ++dashboardSearchRun;
+    const filteredRecent = (recent||[]).filter(r=>JSON.stringify(r).toLowerCase().includes(term));
+    $('dashboardRecentTable').innerHTML = appointmentTable(filteredRecent);
+
+    const output = $('dashboardSearchResults');
+    if(!term){output.innerHTML='';return;}
+    output.innerHTML='<div class="panel" style="margin-top:12px"><p style="font-size:12px;color:var(--muted);margin:0">Searching records...</p></div>';
+
+    async function getRecords(table, page, extraFilter){
+      let q=sb.from(table).select('*').limit(1000);
+      if(profile.role!=='super_admin') q=q.eq('hospital_id',profile.hospital_id);
+      if(extraFilter) q=extraFilter(q);
+      const {data,error}=await q;
+      if(error) return {page, rows:[], error:error.message};
+      return {page, rows:data||[], error:null};
+    }
+
+    const jobs=[
+      getRecords('patients','patients'),
+      getRecords('profiles','doctors',q=>q.eq('role','doctor')),
+      getRecords('appointments','appointments',q=>{
+        if(profile.role==='doctor') return q.eq('doctor_id',user.id);
+        return q;
+      }),
+      getRecords('beds','beds')
+    ];
+
+    if(profile.role==='patient'){
+      const {data:p}=await sb.from('patients').select('id').eq('user_id',user.id).maybeSingle();
+      jobs[2]=getRecords('appointments','appointments',q=>q.eq('patient_id',p?p.id:-1));
+    }
+
+    const results=await Promise.all(jobs);
+    if(run!==dashboardSearchRun) return;
+
+    const labels={patients:'Patients',doctors:'Doctors',appointments:'Appointments',beds:'Beds'};
+    let html='';
+
+    for(const result of results){
+      const matched=rankSearchRows(result.rows,term);
+      if(result.error){html+=`<p class="empty">${esc(labels[result.page])}: ${esc(result.error)}</p>`;continue;}
+      if(!matched.length) continue;
+
+      html+=`
+        <section class="panel" style="margin-top:14px">
+          <div class="panel-head"><h3>${labels[result.page]} (${matched.length})</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Record</th><th>Details</th><th>Action</th></tr></thead>
+              <tbody>
+                ${matched.map(r=>{
+                  const name=r.full_name||r.patient_name||r.name||r.title||r.id||'Record';
+                  const details=[r.email,r.phone,r.status,r.appointment_date,r.date,r.bed_number].filter(Boolean).join(' • ');
+                  return `<tr><td data-label="Record"><b>${esc(String(name))}</b></td><td data-label="Details">${esc(String(details||'-'))}</td><td data-label="Action"><button type="button" class="btn light sm" data-dashboard-page="${result.page}">Open</button></td></tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>`;
+    }
+
+    output.innerHTML=html||'<div class="panel" style="margin-top:12px"><div class="empty">No matching records found.</div></div>';
+    output.onclick=e=>{
+      const btn=e.target.closest('[data-dashboard-page]');
+      if(btn) openPage(btn.dataset.dashboardPage, true);
+    };
+  });
+
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openPage(b.dataset.go, true));
+}
+
+function pillClass(v){
+  const s=String(v||'').toLowerCase();
+  if(['cancelled','inactive','occupied','unpaid','maintenance'].includes(s)) return 'red';
+  if(['scheduled','pending','requested','partially_paid','sample_collected','processing','transferred'].includes(s)) return 'warn';
+  return '';
+}
+
+function appointmentTable(data){
+  if(!data.length)return '<div class="empty">No appointments found yet.</div>';
+  return `<table><thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Status</th></tr></thead><tbody>${data.map(r=>`<tr><td data-label="Patient"><b>${esc(r.patient?.full_name||r.patient_id)}</b></td><td data-label="Doctor">${esc(r.doctor?.full_name||r.doctor_id)}</td><td data-label="Date">${esc(new Date(r.appointment_date).toLocaleString())}</td><td data-label="Status"><span class="pill ${pillClass(r.status)}">${esc(r.status)}</span></td></tr>`).join('')}</tbody></table>`;
+}
+
 async function modulePage(key,m){
-  let formHtml='';
-
   searchTerm='';
+  $('drawerBody').innerHTML = '';
 
   if(m.fields){
-    formHtml=`<section class="panel">
-      <div class="panel-head">
-        <div>
-          <h3 id="formHeading">Add ${m.label.slice(0,-1)||m.label}</h3>
-          <div class="panel-sub">Enter the details below.</div>
-        </div>
-      </div>
+    $('drawerBody').innerHTML=`
       <form id="recordForm">
         <input type="hidden" name="record_id">
         ${profile.role==='super_admin'&&key!=='hospitals'?'<div class="field"><label>Hospital *</label><select name="hospital_id" id="recordHospital" required><option value="">Choose hospital…</option></select></div>':''}
         <div class="form-grid">${m.fields.map(f=>fieldHTML(f)).join('')}</div>
-        <div class="toolbar">
-          <button class="btn" id="saveRecord">Save record</button>
-          <button class="btn ghost" type="reset">Clear</button>
-        </div>
         <div id="formMsg" class="note"></div>
-      </form>
-    </section>`;
+        <div class="toolbar" style="margin-top:16px">
+          <button class="btn" id="saveRecord" type="submit">Save record</button>
+          <button class="btn ghost" type="reset" id="resetRecordBtn">Clear</button>
+        </div>
+      </form>`;
   }
 
   $('pageContent').innerHTML=`
@@ -313,17 +1204,17 @@ async function modulePage(key,m){
       <div><h2>${m.label}</h2><p>${m.desc}</p></div>
       <div class="toolbar">
         <input id="tableSearch" class="search" placeholder="Search ${m.label.toLowerCase()}…">
-        <button class="btn light" id="refreshRows">↻ Refresh</button>
+        <button type="button" class="btn ghost" id="refreshRows">↻ Refresh</button>
+        ${m.fields?`<button type="button" class="btn" id="openAddDrawer">+ Add ${esc(m.label.slice(0,-1)||m.label)}</button>`:''}
       </div>
     </div>
-    ${formHtml}
     <section class="panel">
       <div class="panel-head">
         <div>
           <h3>${m.label} Directory</h3>
           <div class="panel-sub">Records for your authorized hospital scope</div>
         </div>
-        <span class="pill" id="rowCount">Loading</span>
+        <span class="pill info" id="rowCount">Loading</span>
       </div>
       <div class="table-wrap" id="recordsTable">
         <div class="empty">Loading records…</div>
@@ -333,52 +1224,98 @@ async function modulePage(key,m){
   if(m.fields){
     await fillSelects(key,m);
     $('recordForm').onsubmit=e=>saveRecord(e,key,m);
+    $('resetRecordBtn').onclick=()=>{
+      $('recordForm').elements.record_id.value='';
+      $('saveRecord').textContent='Save record';
+      $('formMsg').textContent='';
+    };
+    $('openAddDrawer').onclick=()=>{
+      $('recordForm').reset();
+      $('recordForm').elements.record_id.value='';
+      $('saveRecord').textContent='Save record';
+      $('formMsg').textContent='';
+      openDrawer('Add '+(m.label.slice(0,-1)||m.label), m.desc);
+    };
   }
 
   $('refreshRows').onclick=()=>loadRows(key,m);
 
   const tableSearch=$('tableSearch');
-  const globalSearch=$('globalSearch');
-
   function applySearch(value){
     searchTerm=String(value||'').trim().toLowerCase();
     tableSearch.value=value;
+    if($('globalSearch')) $('globalSearch').value=value;
     renderRows(key,m);
   }
 
-tableSearch.oninput=e=>{
-  applySearch(e.target.value);
-};
-
-bindGlobalSearch(applySearch);
+  tableSearch.oninput=e=>applySearch(e.target.value);
+  bindGlobalSearch(applySearch);
 
   await loadRows(key,m);
 }
-function fieldHTML(f){let [name,label,type,extra]=f;let required=extra===1;let input='';if(type==='textarea')input=`<textarea name="${name}" ${required?'required':''}></textarea>`;else if(type==='select')input=`<select name="${name}" ${required?'required':''}><option value="">Choose…</option>${extra.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')}</select>`;else if(['patient','doctor','bed','invoice'].includes(type))input=`<select name="${name}" ${required?'required':''}><option value="">Loading…</option></select>`;else input=`<input name="${name}" type="${type}" ${required?'required':''} ${type==='number'?'min="0" step="any"':''}>`;return `<div class="field ${type==='textarea'?'wide':''}"><label>${esc(label)}${required?' *':''}</label>${input}</div>`;}
-async function fillSelects(key,m){if(profile.role==='super_admin'&&key!=='hospitals'){const previousHospital=$('recordHospital').value;const {data:hs}=await sb.from('hospitals').select('id,name').eq('status','active').order('name');$('recordHospital').innerHTML='<option value="">Choose hospital…</option>'+(hs||[]).map(h=>`<option value="${h.id}">${esc(h.name)}</option>`).join('');$('recordHospital').value=previousHospital;$('recordHospital').onchange=()=>fillSelects(key,m); }for(const f of m.fields){const [name,label,type]=f;if(!['patient','doctor','bed','invoice'].includes(type))continue;const el=$('recordForm').elements[name];let q;if(type==='patient')q=sb.from('patients').select('id,full_name,patient_number').order('full_name').limit(500);if(type==='doctor')q=sb.from('profiles').select('id,full_name').eq('role','doctor').eq('status','active').order('full_name');if(type==='bed')q=sb.from('beds').select('id,bed_number,ward').eq('status','available').order('bed_number');if(type==='invoice')q=sb.from('invoices').select('id,description,patient_id').order('created_at',{ascending:false}).limit(300);const hid=profile.role==='super_admin'?Number($('recordHospital')?.value||0):profile.hospital_id;if(hid)q=q.eq('hospital_id',hid);const {data,error}=await q;el.innerHTML=`<option value="">${error?'Could not load':`Select ${label}`}</option>`+(data||[]).map(r=>`<option value="${r.id}">${esc(type==='patient'?`${r.patient_number||''} ${r.full_name}`:type==='doctor'?r.full_name:type==='bed'?`${r.bed_number} ${r.ward||''}`:`${r.description} (${r.id.slice(0,8)})`)}</option>`).join('');}}
-async function loadRows(key,m){let q=sb.from(m.table).select('*').order('created_at',{ascending:false}).limit(200);if(profile.role!=='super_admin')q=q.eq('hospital_id',profile.hospital_id);if(key==='doctors')q=q.eq('role','doctor');if(key==='appointments'&&profile.role==='doctor')q=q.eq('doctor_id',user.id);if(key==='appointments'&&profile.role==='patient'){const {data:p}=await sb.from('patients').select('id').eq('user_id',user.id).maybeSingle();if(p)q=q.eq('patient_id',p.id);else q=q.eq('patient_id',-1);}const {data,error}=await q;if(error){$('recordsTable').innerHTML=`<div class="empty">${esc(error.message)}</div>`;return;}rows=data||[];$('rowCount').textContent=`${rows.length} records`;renderRows(key,m);}
+
+function fieldHTML(f){
+  let [name,label,type,extra]=f;
+  let required=extra===1;
+  let input='';
+  if(type==='textarea')input=`<textarea name="${name}" ${required?'required':''}></textarea>`;
+  else if(type==='select')input=`<select name="${name}" ${required?'required':''}><option value="">Choose…</option>${extra.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')}</select>`;
+  else if(['patient','doctor','bed','invoice'].includes(type))input=`<select name="${name}" ${required?'required':''}><option value="">Loading…</option></select>`;
+  else input=`<input name="${name}" type="${type}" ${required?'required':''} ${type==='number'?'min="0" step="any"':''}>`;
+  return `<div class="field ${type==='textarea'?'wide':''}"><label>${esc(label)}${required?' *':''}</label>${input}</div>`;
+}
+
+async function fillSelects(key,m){
+  if(profile.role==='super_admin'&&key!=='hospitals'){
+    const previousHospital=$('recordHospital').value;
+    const {data:hs}=await sb.from('hospitals').select('id,name').eq('status','active').order('name');
+    $('recordHospital').innerHTML='<option value="">Choose hospital…</option>'+(hs||[]).map(h=>`<option value="${h.id}">${esc(h.name)}</option>`).join('');
+    $('recordHospital').value=previousHospital;
+    $('recordHospital').onchange=()=>fillSelects(key,m);
+  }
+  for(const f of m.fields){
+    const [name,label,type]=f;
+    if(!['patient','doctor','bed','invoice'].includes(type))continue;
+    const el=$('recordForm').elements[name];
+    let q;
+    if(type==='patient')q=sb.from('patients').select('id,full_name,patient_number').order('full_name').limit(500);
+    if(type==='doctor')q=sb.from('profiles').select('id,full_name').eq('role','doctor').eq('status','active').order('full_name');
+    if(type==='bed')q=sb.from('beds').select('id,bed_number,ward').eq('status','available').order('bed_number');
+    if(type==='invoice')q=sb.from('invoices').select('id,description,patient_id').order('created_at',{ascending:false}).limit(300);
+    const hid=profile.role==='super_admin'?Number($('recordHospital')?.value||0):profile.hospital_id;
+    if(hid)q=q.eq('hospital_id',hid);
+    const {data,error}=await q;
+    el.innerHTML=`<option value="">${error?'Could not load':`Select ${label}`}</option>`+(data||[]).map(r=>`<option value="${r.id}">${esc(type==='patient'?`${r.patient_number||''} ${r.full_name}`:type==='doctor'?r.full_name:type==='bed'?`${r.bed_number} ${r.ward||''}`:`${r.description} (${r.id.slice(0,8)})`)}</option>`).join('');
+  }
+}
+
+async function loadRows(key,m){
+  let q=sb.from(m.table).select('*').order('created_at',{ascending:false}).limit(200);
+  if(profile.role!=='super_admin')q=q.eq('hospital_id',profile.hospital_id);
+  if(key==='doctors')q=q.eq('role','doctor');
+  if(key==='appointments'&&profile.role==='doctor')q=q.eq('doctor_id',user.id);
+  if(key==='appointments'&&profile.role==='patient'){
+    const {data:p}=await sb.from('patients').select('id').eq('user_id',user.id).maybeSingle();
+    if(p)q=q.eq('patient_id',p.id);else q=q.eq('patient_id',-1);
+  }
+  const {data,error}=await q;
+  if(error){$('recordsTable').innerHTML=`<div class="empty">${esc(error.message)}</div>`;return;}
+  rows=data||[];
+  $('rowCount').textContent=`${rows.length} records`;
+  renderRows(key,m);
+}
+
 function renderRows(key,m){
   const term=String(searchTerm||'').trim().toLowerCase();
-
   const filtered=rows
     .map((r,index)=>{
-      const values=[
-        ...Object.values(r).map(v=>String(v??'')),
-        ...Object.keys(r)
-      ].map(v=>v.toLowerCase());
-
+      const values=[...Object.values(r).map(v=>String(v??'')),...Object.keys(r)].map(v=>v.toLowerCase());
       let score=0;
-
       if(term){
-        if(values.some(v=>v===term)){
-          score=3;
-        }else if(values.some(v=>v.startsWith(term))){
-          score=2;
-        }else if(values.some(v=>v.includes(term))){
-          score=1;
-        }
+        if(values.some(v=>v===term))score=3;
+        else if(values.some(v=>v.startsWith(term)))score=2;
+        else if(values.some(v=>v.includes(term)))score=1;
       }
-
       return {r,index,score};
     })
     .filter(x=>!term||x.score>0)
@@ -386,13 +1323,11 @@ function renderRows(key,m){
     .map(x=>x.r);
 
   if(!filtered.length){
-    $('recordsTable').innerHTML=
-      '<div class="empty">No matching records.</div>';
+    $('recordsTable').innerHTML='<div class="empty">No matching records.</div>';
     return;
   }
 
   const cols=m.cols||[];
-
   $('recordsTable').innerHTML=`
     <table>
       <thead>
@@ -404,150 +1339,140 @@ function renderRows(key,m){
       <tbody>
         ${filtered.map(r=>`
           <tr>
-            ${cols.map(c=>`<td>${esc(formatValue(c,r[c]))}</td>`).join('')}
-            <td>
-              ${m.readonly?'—':`
-                <button class="btn light" style="padding:6px 9px;font-size:10px" data-edit="${r.id}">Edit</button>
-                <button class="btn danger" style="padding:6px 9px;font-size:10px" data-del="${r.id}">Delete</button>
-              `}
+            ${cols.map(c=>{
+              const lbl = esc(c.replaceAll('_',' '));
+              return c==='status'
+                ? `<td data-label="${lbl}"><span class="pill ${pillClass(r[c])}">${esc(r[c]||'—')}</span></td>`
+                : `<td data-label="${lbl}">${esc(formatValue(c,r[c]))}</td>`;
+            }).join('')}
+            <td data-label="Action">
+              ${m.readonly?'—':`<div class="actions">
+                <button type="button" class="btn light sm" data-edit="${r.id}">Edit</button>
+                <button type="button" class="btn danger sm" data-del="${r.id}">Delete</button>
+              </div>`}
             </td>
           </tr>
         `).join('')}
       </tbody>
     </table>`;
 
-  document.querySelectorAll('[data-del]').forEach(b=>{
-    b.onclick=()=>deleteRow(m.table,b.dataset.del,key,m);
-  });
-
-  document.querySelectorAll('[data-edit]').forEach(b=>{
-    b.onclick=()=>editRow(b.dataset.edit,m);
-  });
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>deleteRow(m.table,b.dataset.del,key,m));
+  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editRow(b.dataset.edit,m));
 }
-function fieldHTML(f){let [name,label,type,extra]=f;let required=extra===1;let input='';if(type==='textarea')input=`<textarea name="${name}" ${required?'required':''}></textarea>`;else if(type==='select')input=`<select name="${name}" ${required?'required':''}><option value="">Choose…</option>${extra.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')}</select>`;else if(['patient','doctor','bed','invoice'].includes(type))input=`<select name="${name}" ${required?'required':''}><option value="">Loading…</option></select>`;else input=`<input name="${name}" type="${type}" ${required?'required':''} ${type==='number'?'min="0" step="any"':''}>`;return `<div class="field ${type==='textarea'?'wide':''}"><label>${esc(label)}${required?' *':''}</label>${input}</div>`;}
-async function fillSelects(key,m){if(profile.role==='super_admin'&&key!=='hospitals'){const previousHospital=$('recordHospital').value;const {data:hs}=await sb.from('hospitals').select('id,name').eq('status','active').order('name');$('recordHospital').innerHTML='<option value="">Choose hospital…</option>'+(hs||[]).map(h=>`<option value="${h.id}">${esc(h.name)}</option>`).join('');$('recordHospital').value=previousHospital;$('recordHospital').onchange=()=>fillSelects(key,m); }for(const f of m.fields){const [name,label,type]=f;if(!['patient','doctor','bed','invoice'].includes(type))continue;const el=$('recordForm').elements[name];let q;if(type==='patient')q=sb.from('patients').select('id,full_name,patient_number').order('full_name').limit(500);if(type==='doctor')q=sb.from('profiles').select('id,full_name').eq('role','doctor').eq('status','active').order('full_name');if(type==='bed')q=sb.from('beds').select('id,bed_number,ward').eq('status','available').order('bed_number');if(type==='invoice')q=sb.from('invoices').select('id,description,patient_id').order('created_at',{ascending:false}).limit(300);const hid=profile.role==='super_admin'?Number($('recordHospital')?.value||0):profile.hospital_id;if(hid)q=q.eq('hospital_id',hid);const {data,error}=await q;el.innerHTML=`<option value="">${error?'Could not load':`Select ${label}`}</option>`+(data||[]).map(r=>`<option value="${r.id}">${esc(type==='patient'?`${r.patient_number||''} ${r.full_name}`:type==='doctor'?r.full_name:type==='bed'?`${r.bed_number} ${r.ward||''}`:`${r.description} (${r.id.slice(0,8)})`)}</option>`).join('');}}
-async function loadRows(key,m){let q=sb.from(m.table).select('*').order('created_at',{ascending:false}).limit(200);if(profile.role!=='super_admin')q=q.eq('hospital_id',profile.hospital_id);if(key==='doctors')q=q.eq('role','doctor');if(key==='appointments'&&profile.role==='doctor')q=q.eq('doctor_id',user.id);if(key==='appointments'&&profile.role==='patient'){const {data:p}=await sb.from('patients').select('id').eq('user_id',user.id).maybeSingle();if(p)q=q.eq('patient_id',p.id);else q=q.eq('patient_id',-1);}const {data,error}=await q;if(error){$('recordsTable').innerHTML=`<div class="empty">${esc(error.message)}</div>`;return;}rows=data||[];$('rowCount').textContent=`${rows.length} records`;renderRows(key,m);}
-function fieldHTML(f){let [name,label,type,extra]=f;let required=extra===1;let input='';if(type==='textarea')input=`<textarea name="${name}" ${required?'required':''}></textarea>`;else if(type==='select')input=`<select name="${name}" ${required?'required':''}><option value="">Choose…</option>${extra.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')}</select>`;else if(['patient','doctor','bed','invoice'].includes(type))input=`<select name="${name}" ${required?'required':''}><option value="">Loading…</option></select>`;else input=`<input name="${name}" type="${type}" ${required?'required':''} ${type==='number'?'min="0" step="any"':''}>`;return `<div class="field ${type==='textarea'?'wide':''}"><label>${esc(label)}${required?' *':''}</label>${input}</div>`;}
-async function fillSelects(key,m){if(profile.role==='super_admin'&&key!=='hospitals'){const previousHospital=$('recordHospital').value;const {data:hs}=await sb.from('hospitals').select('id,name').eq('status','active').order('name');$('recordHospital').innerHTML='<option value="">Choose hospital…</option>'+(hs||[]).map(h=>`<option value="${h.id}">${esc(h.name)}</option>`).join('');$('recordHospital').value=previousHospital;$('recordHospital').onchange=()=>fillSelects(key,m); }for(const f of m.fields){const [name,label,type]=f;if(!['patient','doctor','bed','invoice'].includes(type))continue;const el=$('recordForm').elements[name];let q;if(type==='patient')q=sb.from('patients').select('id,full_name,patient_number').order('full_name').limit(500);if(type==='doctor')q=sb.from('profiles').select('id,full_name').eq('role','doctor').eq('status','active').order('full_name');if(type==='bed')q=sb.from('beds').select('id,bed_number,ward').eq('status','available').order('bed_number');if(type==='invoice')q=sb.from('invoices').select('id,description,patient_id').order('created_at',{ascending:false}).limit(300);const hid=profile.role==='super_admin'?Number($('recordHospital')?.value||0):profile.hospital_id;if(hid)q=q.eq('hospital_id',hid);const {data,error}=await q;el.innerHTML=`<option value="">${error?'Could not load':`Select ${label}`}</option>`+(data||[]).map(r=>`<option value="${r.id}">${esc(type==='patient'?`${r.patient_number||''} ${r.full_name}`:type==='doctor'?r.full_name:type==='bed'?`${r.bed_number} ${r.ward||''}`:`${r.description} (${r.id.slice(0,8)})`)}</option>`).join('');}}
-async function loadRows(key,m){let q=sb.from(m.table).select('*').order('created_at',{ascending:false}).limit(200);if(profile.role!=='super_admin')q=q.eq('hospital_id',profile.hospital_id);if(key==='doctors')q=q.eq('role','doctor');if(key==='appointments'&&profile.role==='doctor')q=q.eq('doctor_id',user.id);if(key==='appointments'&&profile.role==='patient'){const {data:p}=await sb.from('patients').select('id').eq('user_id',user.id).maybeSingle();if(p)q=q.eq('patient_id',p.id);else q=q.eq('patient_id',-1);}const {data,error}=await q;if(error){$('recordsTable').innerHTML=`<div class="empty">${esc(error.message)}</div>`;return;}rows=data||[];$('rowCount').textContent=`${rows.length} records`;renderRows(key,m);}
-async function editRow(id,m){const row=rows.find(r=>String(r.id)===String(id));if(!row)return;const form=$('recordForm');if(!form){toast('This directory is read-only.',true);return;}form.elements.record_id.value=row.id;if(form.elements.hospital_id)form.elements.hospital_id.value=row.hospital_id||'';for(const f of m.fields){const [n,,t]=f;const el=form.elements[n];if(!el)continue;let v=row[n]??'';if(t==='datetime-local'&&v)v=new Date(v).toISOString().slice(0,16);el.value=v;}$('formHeading').textContent='Edit record';$('saveRecord').textContent='Update record';form.scrollIntoView({behavior:'smooth',block:'center'});}
-function formatValue(k,v){if(v==null||v==='')return '—';if(k.endsWith('_at')||k.endsWith('_date')){let d=new Date(v);return isNaN(d)?v:d.toLocaleString();}if(k==='status')return v;return typeof v==='object'?JSON.stringify(v):v;}
-async function saveRecord(e,key,m){e.preventDefault();const form=e.target,payload={};for(const f of m.fields){const [n,,t]=f;const el=form.elements[n];if(!el||el.value==='')continue;let v=el.value;if(t==='number')v=Number(v);if(t==='datetime-local')v=new Date(v).toISOString();payload[n]=v;}if(key!=='hospitals')payload.hospital_id=profile.role==='super_admin'?Number(form.elements.hospital_id?.value||0):profile.hospital_id;if(key!=='hospitals'&&!payload.hospital_id){$('formMsg').textContent='Choose a hospital first.';$('formMsg').className='note bad';return;}if(key==='patients')payload.created_by=user.id;if(key==='nursing')payload.nurse_id=user.id;if(key==='records')payload.doctor_id=user.id;if(key==='referrals')payload.referred_by=user.id;if(key==='vitals')payload.nurse_id=user.id;if(key==='laboratory'){if(profile.role==='lab_technician')payload.technician_id=user.id;else if(['doctor','hospital_admin'].includes(profile.role))payload.requested_by=user.id;}if(key==='finance')payload.created_by=user.id;if(key==='payments'){const inv=rows.find(r=>String(r.id)===String(payload.invoice_id));const {data:invoice}=await sb.from('invoices').select('patient_id').eq('id',payload.invoice_id).single();payload.patient_id=invoice?.patient_id;payload.received_by=user.id;}const recordId=form.elements.record_id?.value;const result=recordId?await sb.from(m.table).update(payload).eq('id',recordId):await sb.from(m.table).insert(payload);const error=result.error;if(error){$('formMsg').textContent=error.message;$('formMsg').className='note bad';return;}toast(recordId?'Record updated successfully.':'Record saved successfully.');form.reset();form.elements.record_id.value='';$('formHeading').textContent='Add '+(m.label.slice(0,-1)||m.label);$('formMsg').textContent='Saved successfully.';$('formMsg').className='note good';await loadRows(key,m);}
-async function deleteRow(table,id,key,m){if(!confirm('Delete this record? This cannot be undone.'))return;const {error}=await sb.from(table).delete().eq('id',id);if(error){toast(error.message,true);return;}toast('Record deleted.');await loadRows(key,m);}
+
+async function editRow(id,m){
+  const row=rows.find(r=>String(r.id)===String(id));
+  if(!row)return;
+  const form=$('recordForm');
+  if(!form){toast('This directory is read-only.',true);return;}
+  form.elements.record_id.value=row.id;
+  if(form.elements.hospital_id)form.elements.hospital_id.value=row.hospital_id||'';
+  for(const f of m.fields){
+    const [n,,t]=f;
+    const el=form.elements[n];
+    if(!el)continue;
+    let v=row[n]??'';
+    if(t==='datetime-local'&&v)v=new Date(v).toISOString().slice(0,16);
+    el.value=v;
+  }
+  $('saveRecord').textContent='Update record';
+  $('formMsg').textContent='';
+  openDrawer('Edit '+(m.label.slice(0,-1)||m.label), 'Update the record details below.');
+}
+
+function formatValue(k,v){
+  if(v==null||v==='')return '—';
+  if(k.endsWith('_at')||k.endsWith('_date')){let d=new Date(v);return isNaN(d)?v:d.toLocaleString();}
+  if(k==='status')return v;
+  return typeof v==='object'?JSON.stringify(v):v;
+}
+
+async function saveRecord(e,key,m){
+  e.preventDefault();
+  const form=e.target,payload={};
+  for(const f of m.fields){
+    const [n,,t]=f;
+    const el=form.elements[n];
+    if(!el||el.value==='')continue;
+    let v=el.value;
+    if(t==='number')v=Number(v);
+    if(t==='datetime-local')v=new Date(v).toISOString();
+    payload[n]=v;
+  }
+  if(key!=='hospitals')payload.hospital_id=profile.role==='super_admin'?Number(form.elements.hospital_id?.value||0):profile.hospital_id;
+  if(key!=='hospitals'&&!payload.hospital_id){$('formMsg').textContent='Choose a hospital first.';$('formMsg').className='note bad';return;}
+  if(key==='patients')payload.created_by=user.id;
+  if(key==='nursing')payload.nurse_id=user.id;
+  if(key==='records')payload.doctor_id=user.id;
+  if(key==='referrals')payload.referred_by=user.id;
+  if(key==='vitals')payload.nurse_id=user.id;
+  if(key==='laboratory'){
+    if(profile.role==='lab_technician')payload.technician_id=user.id;
+    else if(['doctor','hospital_admin'].includes(profile.role))payload.requested_by=user.id;
+  }
+  if(key==='finance')payload.created_by=user.id;
+  if(key==='payments'){
+    const {data:invoice}=await sb.from('invoices').select('patient_id').eq('id',payload.invoice_id).single();
+    payload.patient_id=invoice?.patient_id;
+    payload.received_by=user.id;
+  }
+  const recordId=form.elements.record_id?.value;
+  const result=recordId?await sb.from(m.table).update(payload).eq('id',recordId):await sb.from(m.table).insert(payload);
+  const error=result.error;
+  if(error){$('formMsg').textContent=error.message;$('formMsg').className='note bad';return;}
+  toast(recordId?'Record updated successfully.':'Record saved successfully.');
+  form.reset();
+  form.elements.record_id.value='';
+  $('saveRecord').textContent='Save record';
+  closeDrawer();
+  await loadRows(key,m);
+}
+
+async function deleteRow(table,id,key,m){
+  const confirmed = await showConfirmModal('Delete Record', 'Delete this record? This action cannot be undone.', true);
+  if(!confirmed)return;
+  const {error}=await sb.from(table).delete().eq('id',id);
+  if(error){toast(error.message,true);return;}
+  toast('Record deleted.');
+  await loadRows(key,m);
+}
+
 async function directoryPage(m){
   setPage(m.label,m.desc);
   searchTerm='';
-
-  const globalSearch=$('globalSearch');
-  if(globalSearch) globalSearch.value='';
-
-  let q=sb.from(m.table)
-    .select('*')
-    .order('full_name')
-    .limit(300);
-
-  if(profile.role!=='super_admin'){
-    q=q.eq('hospital_id',profile.hospital_id);
-  }
-
-  if(m.table==='profiles'){
-    q=q.neq('role','patient');
-  }
-
+  let q=sb.from(m.table).select('*').order('full_name').limit(300);
+  if(profile.role!=='super_admin')q=q.eq('hospital_id',profile.hospital_id);
+  if(m.table==='profiles')q=q.neq('role','patient');
   const {data,error}=await q;
-
-  if(error){
-    $('pageContent').innerHTML=
-      `<section class="panel"><div class="empty">${esc(error.message)}</div></section>`;
-    return;
-  }
+  if(error){$('pageContent').innerHTML=`<section class="panel"><div class="empty">${esc(error.message)}</div></section>`;return;}
 
   let directoryRows=data||[];
   let cols=[...m.cols];
 
   if(m.table==='profiles'){
-    const {data:hospitals,error:hospitalError}=await sb
-      .from('hospitals')
-      .select('id,name');
-
-    if(hospitalError){
-      $('pageContent').innerHTML=
-        `<section class="panel"><div class="empty">${esc(hospitalError.message)}</div></section>`;
-      return;
-    }
-
-    const hospitalMap=new Map(
-      (hospitals||[]).map(h=>[String(h.id),h.name])
-    );
-
-    directoryRows=directoryRows.map(r=>({
-      ...r,
-      hospital_name:hospitalMap.get(String(r.hospital_id))||'Not assigned'
-    }));
-
-    cols=[
-      'full_name',
-      'email',
-      'phone',
-      'role',
-      'hospital_name',
-      'status'
-    ];
+    const {data:hospitals,error:hospitalError}=await sb.from('hospitals').select('id,name');
+    if(hospitalError){$('pageContent').innerHTML=`<section class="panel"><div class="empty">${esc(hospitalError.message)}</div></section>`;return;}
+    const hospitalMap=new Map((hospitals||[]).map(h=>[String(h.id),h.name]));
+    directoryRows=directoryRows.map(r=>({...r,hospital_name:hospitalMap.get(String(r.hospital_id))||'Not assigned'}));
+    cols=['full_name','email','phone','role','hospital_name','status'];
   }
 
-  $('pageContent').innerHTML=`
-    <section class="panel">
-      <div class="panel-head">
-        <h3>${m.label}</h3>
-      </div>
-      <div id="directoryTable"></div>
-    </section>`;
-
+  $('pageContent').innerHTML=`<section class="panel"><div class="panel-head"><div><h3>${m.label}</h3><div class="panel-sub">${directoryRows.length} team members</div></div></div><div id="directoryTable"></div></section>`;
   function renderDirectory(term=''){
     const filtered=rankSearchRows(directoryRows,term);
-
-    $('directoryTable').innerHTML=filtered.length
-      ?tableSimple(filtered,cols)
-      :'<div class="empty">No matching records found.</div>';
+    $('directoryTable').innerHTML=filtered.length?tableSimple(filtered,cols):'<div class="empty">No matching records found.</div>';
   }
-
   renderDirectory();
-
-  bindGlobalSearch(term=>{
-    searchTerm=term;
-    renderDirectory(term);
-  });
+  bindGlobalSearch(term=>{searchTerm=term;renderDirectory(term);});
 }
+
 function tableSimple(data,cols){
-  if(!data.length){
-    return '<div class="empty">No records found.</div>';
-  }
-
-  return `
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            ${cols.map(c =>
-              `<th>${esc(c.replaceAll('_',' '))}</th>`
-            ).join('')}
-          </tr>
-        </thead>
-        <tbody>
-          ${data.map(r => `
-            <tr>
-              ${cols.map(c =>
-                `<td>${esc(formatValue(c,r[c]))}</td>`
-              ).join('')}
-            </tr>
-          `).join('')}
-        </tbody>
-      </table>
-    </div>`;
+  if(!data.length)return '<div class="empty">No records found.</div>';
+  return `<div class="table-wrap"><table><thead><tr>${cols.map(c=>`<th>${esc(c.replaceAll('_',' '))}</th>`).join('')}</tr></thead><tbody>${data.map(r=>`<tr>${cols.map(c=>{const lbl=esc(c.replaceAll('_',' '));return c==='status'?`<td data-label="${lbl}"><span class="pill ${pillClass(r[c])}">${esc(r[c]||'—')}</span></td>`:`<td data-label="${lbl}">${esc(formatValue(c,r[c]))}</td>`;}).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
+
 async function usersPage(){
   setPage('User Management','Create hospital staff and patient login accounts.');
-
   $('pageContent').innerHTML=`
     <section class="panel">
       <div class="panel-head">
@@ -556,74 +1481,30 @@ async function usersPage(){
           <div class="panel-sub">An invitation account will be created in Supabase Auth.</div>
         </div>
       </div>
-
       <form id="userForm">
         <div class="form-grid">
-          <div class="field">
-            <label>Full name *</label>
-            <input name="full_name" required>
-          </div>
-
-          <div class="field">
-            <label>Email *</label>
-            <input name="email" type="email" required>
-          </div>
-
-          <div class="field">
-            <label>Phone</label>
-            <input name="phone">
-          </div>
-
-          <div class="field">
-            <label>Temporary password *</label>
-            <input name="password" type="password" minlength="8" required>
-          </div>
-
-          <div class="field">
-            <label>Role *</label>
-            <select name="role" required>
-              ${(profile.role==='super_admin'
-                ? Object.keys(roleNames).filter(r=>r!=='super_admin')
-                : Object.keys(roleNames).filter(r=>!['super_admin','hospital_admin'].includes(r))
-              ).map(r=>`<option value="${r}">${roleNames[r]}</option>`).join('')}
-            </select>
-          </div>
-
-          ${profile.role==='super_admin' ? `
-            <div class="field">
-              <label>Select Hospital *</label>
-              <select name="hospital_id" id="userHospital" required>
-                <option value="">Loading hospitals...</option>
-              </select>
-            </div>
-          ` : ''}
+          <div class="field"><label>Full name *</label><input name="full_name" required></div>
+          <div class="field"><label>Email *</label><input name="email" type="email" required></div>
+          <div class="field"><label>Phone</label><input name="phone"></div>
+          <div class="field"><label>Temporary password *</label><input name="password" type="password" minlength="8" required></div>
+          <div class="field"><label>Role *</label><select name="role" required>${(profile.role==='super_admin'?Object.keys(roleNames).filter(r=>r!=='super_admin'):Object.keys(roleNames).filter(r=>!['super_admin','hospital_admin'].includes(r))).map(r=>`<option value="${r}">${roleNames[r]}</option>`).join('')}</select></div>
+          ${profile.role==='super_admin'?`<div class="field"><label>Select Hospital *</label><select name="hospital_id" id="userHospital" required><option value="">Loading hospitals...</option></select></div>`:''}
         </div>
-
-        <button class="btn" id="userCreateBtn" disabled>Create account</button>
+        <button class="btn" id="userCreateBtn" type="submit" disabled>Create account</button>
         <div class="note" id="userMsg"></div>
       </form>
     </section>
-
     <section class="panel">
-      <div class="panel-head">
-        <h3>Hospital users</h3>
-        <button class="btn light" id="reloadUsers">Refresh</button>
-      </div>
+      <div class="panel-head"><div><h3>Hospital users</h3><div class="panel-sub">Manage staff and patient accounts</div></div><button type="button" class="btn light sm" id="reloadUsers">↻ Refresh</button></div>
       <div id="userTable" class="empty">Loading…</div>
-    </section>
-  `;
+    </section>`;
 
   $('userForm').onsubmit=createUser;
   $('reloadUsers').onclick=loadUsers;
 
   if(profile.role==='super_admin'){
     const select=$('userHospital');
-    const {data:hs,error}=await sb
-      .from('hospitals')
-      .select('id,name')
-      .eq('status','active')
-      .order('name');
-
+    const {data:hs,error}=await sb.from('hospitals').select('id,name').eq('status','active').order('name');
     if(error){
       select.innerHTML='<option value="">Could not load hospitals</option>';
       $('userMsg').textContent='Hospital loading error: '+error.message;
@@ -633,8 +1514,7 @@ async function usersPage(){
       $('userMsg').textContent='আগে Hospitals থেকে একটি Active Hospital তৈরি করো।';
       $('userMsg').className='note bad';
     }else{
-      select.innerHTML='<option value="">Choose a hospital...</option>'+
-        hs.map(h=>`<option value="${esc(h.id)}">${esc(h.name)}</option>`).join('');
+      select.innerHTML='<option value="">Choose a hospital...</option>'+hs.map(h=>`<option value="${esc(h.id)}">${esc(h.name)}</option>`).join('');
       $('userCreateBtn').disabled=false;
     }
   }else{
@@ -642,308 +1522,191 @@ async function usersPage(){
   }
 
   await loadUsers();
-  bindGlobalSearch(term=>{
-  searchTerm=term;
-  renderUsers(term);
-});
+  bindGlobalSearch(term=>{searchTerm=term;renderUsers(term);});
 }
+
 async function createUser(e){
   e.preventDefault();
-
   const form = e.target;
   const body = Object.fromEntries(new FormData(form));
   const submitButton = form.querySelector('button[type="submit"]');
-
   if(profile.role === 'super_admin' && !body.hospital_id){
     $('userMsg').textContent = 'Please select a hospital.';
     $('userMsg').className = 'note bad';
     return;
   }
-
-  if(profile.role !== 'super_admin'){
-    body.hospital_id = profile.hospital_id;
-  }
-
+  if(profile.role !== 'super_admin') body.hospital_id = profile.hospital_id;
   if(submitButton) submitButton.disabled = true;
-
   $('userMsg').textContent = 'Creating account...';
   $('userMsg').className = 'note';
 
   try {
-    const {data, error} = await sb.functions.invoke(
-      'create-user',
-      {body}
-    );
-
+    const {data, error} = await sb.functions.invoke('create-user',{body});
     if(error || data?.error){
       let details = data;
-
-      if(error?.context){
-        try {
-          details = await error.context.json();
-        } catch(e){}
-      }
-
-      const message = [
-        details?.error || error?.message || 'Unknown error',
-        details?.details ? 'Details: ' + details.details : '',
-        details?.code ? 'Code: ' + details.code : ''
-      ].filter(Boolean).join('\n');
-
+      if(error?.context){try {details = await error.context.json();} catch(e){}}
+      const message = [details?.error || error?.message || 'Unknown error',details?.details ? 'Details: ' + details.details : '',details?.code ? 'Code: ' + details.code : ''].filter(Boolean).join('\n');
       $('userMsg').textContent = message;
       $('userMsg').className = 'note bad';
       return;
     }
-
     $('userMsg').textContent = 'Account created successfully.';
     $('userMsg').className = 'note good';
-
+    toast('User account created successfully.');
     form.reset();
     await loadUsers();
-
   } catch(error) {
     $('userMsg').textContent = error.message || 'Something went wrong.';
     $('userMsg').className = 'note bad';
-
   } finally {
     if(submitButton) submitButton.disabled = false;
   }
 }
+
 let cachedUsers=[];
-
 async function loadUsers(){
-  let q=sb.from('profiles')
-    .select('id,full_name,email,phone,role,status,hospital_id,created_at')
-    .order('created_at',{ascending:false})
-    .limit(300);
-
-  if(profile.role!=='super_admin'){
-    q=q.eq('hospital_id',profile.hospital_id);
-  }
-
+  let q=sb.from('profiles').select('id,full_name,email,phone,role,status,hospital_id,created_at').order('created_at',{ascending:false}).limit(300);
+  if(profile.role!=='super_admin')q=q.eq('hospital_id',profile.hospital_id);
   const {data,error}=await q;
-
-  if(error){
-    $('userTable').innerHTML=
-      `<div class="empty">${esc(error.message)}</div>`;
-    return;
-  }
-
+  if(error){$('userTable').innerHTML=`<div class="empty">${esc(error.message)}</div>`;return;}
   cachedUsers=data||[];
   renderUsers(searchTerm||'');
 }
 
 function renderUsers(term=''){
   const filtered=rankSearchRows(cachedUsers,String(term).trim().toLowerCase());
-
-  if(!filtered.length){
-    $('userTable').innerHTML=
-      '<div class="empty">No matching users found.</div>';
-    return;
-  }
-
+  if(!filtered.length){$('userTable').innerHTML='<div class="empty">No matching users found.</div>';return;}
   $('userTable').innerHTML=`
     <div class="table-wrap">
       <table>
-        <thead>
-          <tr>
-            <th>Full Name</th>
-            <th>Email</th>
-            <th>Phone</th>
-            <th>Role</th>
-            <th>Status</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
+        <thead><tr><th>Full Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
         <tbody>
           ${filtered.map(u=>`
             <tr>
-              <td>${esc(u.full_name)}</td>
-              <td>${esc(u.email)}</td>
-              <td>${esc(u.phone||'—')}</td>
-              <td>${esc(u.role)}</td>
-              <td>${esc(u.status)}</td>
-              <td>
-                <button class="btn light" data-user-action="details" data-id="${esc(u.id)}">View</button>
-                <button class="btn light" data-user-action="edit" data-id="${esc(u.id)}">Edit</button>
-                <button class="btn light" data-user-action="email" data-id="${esc(u.id)}">Gmail</button>
-                <button class="btn light" data-user-action="password" data-id="${esc(u.id)}">Password</button>
-                <button class="btn light" data-user-action="delete" data-id="${esc(u.id)}">Delete</button>
+              <td data-label="Full Name"><b>${esc(u.full_name)}</b></td>
+              <td data-label="Email">${esc(u.email)}</td>
+              <td data-label="Phone">${esc(u.phone||'—')}</td>
+              <td data-label="Role">${esc(roleNames[u.role]||u.role)}</td>
+              <td data-label="Status"><span class="pill ${pillClass(u.status)}">${esc(u.status)}</span></td>
+              <td data-label="Actions">
+                <div class="actions">
+                  <button type="button" class="btn light sm" data-user-action="details" data-id="${esc(u.id)}">View</button>
+                  <button type="button" class="btn light sm" data-user-action="edit" data-id="${esc(u.id)}">Edit</button>
+                  <button type="button" class="btn light sm" data-user-action="email" data-id="${esc(u.id)}">Gmail</button>
+                  <button type="button" class="btn light sm" data-user-action="password" data-id="${esc(u.id)}">Password</button>
+                  <button type="button" class="btn danger sm" data-user-action="delete" data-id="${esc(u.id)}">Delete</button>
+                </div>
               </td>
-            </tr>
-          `).join('')}
+            </tr>`).join('')}
         </tbody>
       </table>
-    </div>
-  `;
+    </div>`;
 
   $('userTable').onclick=async e=>{
     const btn=e.target.closest('[data-user-action]');
     if(!btn)return;
-
     const selected=cachedUsers.find(u=>u.id===btn.dataset.id);
     if(!selected)return;
-
     await manageUser(btn.dataset.userAction,selected);
   };
 }
-async function manageUser(action,user){
 
-  if(user.role === 'super_admin'){
-    alert('Super Admin account is protected.');
-    return;
-  }
-
-  if(user.id === profile.id){
-    alert('You cannot manage your own account here.');
-    return;
-  }
-
-  let body = {
-    action,
-    user_id:user.id
-  };
+async function manageUser(action,targetUser){
+  if(targetUser.role === 'super_admin'){await showInfoModal('Protected Account', 'Super Admin account is protected.');return;}
+  if(targetUser.id === profile.id){await showInfoModal('Action Not Allowed', 'You cannot manage your own account here.');return;}
+  let body = {action,user_id:targetUser.id};
 
   if(action === 'details'){
-    alert(
-      'Full Name: '+user.full_name+
-      '\nEmail: '+user.email+
-      '\nPhone: '+(user.phone || '—')+
-      '\nRole: '+user.role+
-      '\nStatus: '+user.status+
-      '\nHospital ID: '+(user.hospital_id || '—')
-    );
+    await showInfoModal('User Details', `
+      <div class="modal-kv">
+        <div><span>Full Name</span><b>${esc(targetUser.full_name)}</b></div>
+        <div><span>Email</span><b>${esc(targetUser.email)}</b></div>
+        <div><span>Phone</span><b>${esc(targetUser.phone || '—')}</b></div>
+        <div><span>Role</span><b>${esc(roleNames[targetUser.role] || targetUser.role)}</b></div>
+        <div><span>Status</span><b>${esc(targetUser.status)}</b></div>
+        <div><span>Hospital ID</span><b>${esc(targetUser.hospital_id || '—')}</b></div>
+      </div>`);
     return;
   }
-
   if(action === 'edit'){
-    const full_name = prompt('Full Name:',user.full_name);
-    if(full_name === null) return;
-
-    const phone = prompt('Phone:',user.phone || '');
-    if(phone === null) return;
-
-    const availableRoles = profile.role === 'super_admin'
-      ? Object.keys(roleNames).filter(r=>r!=='super_admin')
-      : Object.keys(roleNames).filter(r=>!['super_admin','hospital_admin'].includes(r));
-
-    const role = prompt(
-      'Enter Role:\n'+availableRoles.join(', '),
-      user.role
-    );
-
-    if(role === null) return;
-
-    if(!availableRoles.includes(role)){
-      alert('Invalid role selected.');
-      return;
-    }
-
-    const status = prompt(
-      'Enter Status: active or inactive',
-      user.status
-    );
-
-    if(status === null) return;
-
-    body = {
-      ...body,
-      full_name,
-      phone,
-      role,
-      status
-    };
+    const availableRoles = profile.role === 'super_admin'? Object.keys(roleNames).filter(r=>r!=='super_admin'): Object.keys(roleNames).filter(r=>!['super_admin','hospital_admin'].includes(r));
+    const edited = await openModal({
+      title:'Edit User',
+      bodyHtml:`
+        <div class="field"><label>Full Name *</label><input id="mFullName" value="${esc(targetUser.full_name)}"></div>
+        <div class="field"><label>Phone</label><input id="mPhone" value="${esc(targetUser.phone || '')}"></div>
+        <div class="field"><label>Role</label><select id="mRole">${availableRoles.map(r=>`<option value="${r}" ${targetUser.role===r?'selected':''}>${esc(roleNames[r])}</option>`).join('')}</select></div>
+        <div class="field" style="margin-bottom:0"><label>Status</label><select id="mStatus"><option value="active" ${targetUser.status==='active'?'selected':''}>active</option><option value="inactive" ${targetUser.status==='inactive'?'selected':''}>inactive</option></select></div>`,
+      buttons:[
+        {label:'Cancel', variant:'ghost', value:null},
+        {label:'Save Changes', variant:'', onClick:()=>{
+          const full_name = $('mFullName').value.trim();
+          if(!full_name){toast('Full name is required.',true);return false;}
+          return {full_name, phone:$('mPhone').value.trim(), role:$('mRole').value, status:$('mStatus').value};
+        }}
+      ]
+    });
+    if(!edited) return;
+    body = {...body, ...edited};
   }
-
   if(action === 'email'){
-    const email = prompt('Enter new Gmail / Email:',user.email);
-    if(email === null) return;
-
-    if(!email.trim()) return alert('Email is required.');
-
-    body.email = email.trim();
+    const email = await openModal({
+      title:'Update Gmail / Email',
+      bodyHtml:`<div class="field" style="margin-bottom:0"><label>New Email Address *</label><input id="mEmail" type="email" value="${esc(targetUser.email)}"></div>`,
+      buttons:[
+        {label:'Cancel', variant:'ghost', value:null},
+        {label:'Update Email', variant:'', onClick:()=>{
+          const val = $('mEmail').value.trim();
+          if(!val){toast('Email is required.',true);return false;}
+          return val;
+        }}
+      ]
+    });
+    if(!email) return;
+    body.email = email;
   }
-
   if(action === 'password'){
-    const password = prompt('Enter new password (minimum 8 characters):');
-    if(password === null) return;
-
-    if(password.length < 8){
-      return alert('Password must contain at least 8 characters.');
-    }
-
-    const confirmPassword = prompt('Confirm new password:');
-    if(confirmPassword === null) return;
-
-    if(password !== confirmPassword){
-      return alert('Passwords do not match.');
-    }
-
+    const password = await openModal({
+      title:'Reset Password',
+      bodyHtml:`
+        <div class="field"><label>New Password (min 8 characters) *</label><input id="mPw1" type="password" minlength="8"></div>
+        <div class="field" style="margin-bottom:0"><label>Confirm Password *</label><input id="mPw2" type="password" minlength="8"></div>`,
+      buttons:[
+        {label:'Cancel', variant:'ghost', value:null},
+        {label:'Update Password', variant:'', onClick:()=>{
+          const p1=$('mPw1').value, p2=$('mPw2').value;
+          if(p1.length < 8){toast('Password must contain at least 8 characters.',true);return false;}
+          if(p1 !== p2){toast('Passwords do not match.',true);return false;}
+          return p1;
+        }}
+      ]
+    });
+    if(!password) return;
     body.password = password;
   }
-
   if(action === 'delete'){
-    const confirmed = confirm(
-      'Are you sure you want to permanently delete '+user.full_name+
-      '?\n\nThis action cannot be undone.'
-    );
-
+    const confirmed = await showConfirmModal('Delete User', `Are you sure you want to permanently delete ${targetUser.full_name}? This action cannot be undone.`, true);
     if(!confirmed) return;
-
     body.confirm = true;
   }
 
   try{
-    const {data,error} = await sb.functions.invoke(
-      'manage-user',
-      {body}
-    );
-
+    const {data,error} = await sb.functions.invoke('manage-user',{body});
     let result = data;
-
-    if(error?.context){
-      try{
-        result = await error.context.json();
-      }catch(e){}
-    }
-
-    if(error || result?.error){
-      alert(
-        result?.error ||
-        error?.message ||
-        'Operation failed.'
-      );
-      return;
-    }
-
-    alert(result?.message || 'Operation completed successfully.');
-
+    if(error?.context){try{result = await error.context.json();}catch(e){}}
+    if(error || result?.error){toast(result?.error || error?.message || 'Operation failed.', true);return;}
+    toast(result?.message || 'Operation completed successfully.');
     await loadUsers();
-
   }catch(error){
-    alert(error.message || 'Unexpected error.');
+    toast(error.message || 'Unexpected error.', true);
   }
 }
-$('loginForm').onsubmit=login;
-console.log('LOGIN EVENT CONNECTED');
 
+$('loginForm').onsubmit=login;
 startApp().catch(error=>{
   console.error('APP START ERROR:',error);
   toast(error.message || 'Could not initialize the application.',true);
 });
-async function logout() {
-  try {
-    const { error } = await sb.auth.signOut();
-
-    if (error) {
-      throw error;
-    }
-
-    window.location.reload();
-
-  } catch (error) {
-    console.error('LOGOUT ERROR:', error);
-    alert(error.message || 'Sign out failed.');
-  }
-}
-</script></body></html>
+</script>
+</body>
+</html>
