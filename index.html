@@ -8,6 +8,8 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23059669'/%3E%3Cstop offset='55%25' stop-color='%230d9488'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='4' y='4' width='56' height='56' rx='13' fill='none' stroke='%23ffffff' stroke-opacity='0.24' stroke-width='1.5'/%3E%3Cpath d='M27 15h10v12h12v10H37v12H27V37H15V27h12z' fill='%23fff'/%3E%3Cpath d='M18 32h7l3-6 4 12 3-6h11' fill='none' stroke='%230d9488' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
@@ -116,7 +118,7 @@ button{cursor:pointer;border:0;transition:all .18s cubic-bezier(.4,0,.2,1)}
 
 /* Forms & Inputs */
 .field{margin:0 0 16px}
-.field label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:7px}
+.field label{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:7px}
 .input-wrap{position:relative;display:flex;align-items:center}
 .field input,.field select,.field textarea,.search{
   width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:11px;
@@ -126,11 +128,18 @@ button{cursor:pointer;border:0;transition:all .18s cubic-bezier(.4,0,.2,1)}
 .field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:var(--accent);box-shadow:0 0 0 3.5px rgba(16,185,129,.16)}
 .pw-toggle{position:absolute;right:10px;background:transparent;color:var(--muted);padding:6px;border-radius:8px;display:grid;place-items:center}
 .pw-toggle:hover{color:var(--ink);background:var(--line-soft)}
+.mic-btn{background:var(--accent-soft);color:var(--accent-text);padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+.mic-btn.listening{background:#fef2f2;color:#dc2626;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+
+.tpl-bar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:10px;background:var(--surface2);border:1px dashed var(--line);border-radius:12px}
+.tpl-chip{background:var(--surface);border:1px solid var(--line);color:var(--ink2);padding:5px 10px;border-radius:999px;font-size:11px;font-weight:600}
+.tpl-chip:hover{border-color:var(--accent);color:var(--accent-text);background:var(--accent-soft)}
 
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
   background:linear-gradient(135deg,#059669,#0d9488);color:white;
-  padding:11px 18px;border-radius:11px;font-weight:700;font-size:13px;
+  padding:10px 16px;border-radius:11px;font-weight:700;font-size:13px;
   box-shadow:0 6px 16px -3px rgba(5,150,105,.38),inset 0 1px 0 rgba(255,255,255,.22);
 }
 .btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px -4px rgba(5,150,105,.48)}
@@ -142,7 +151,9 @@ button{cursor:pointer;border:0;transition:all .18s cubic-bezier(.4,0,.2,1)}
 .btn.ghost:hover{background:var(--surface2);transform:none}
 .btn.danger{background:rgba(239,68,68,.1);color:#ef4444;box-shadow:none;border:1px solid rgba(239,68,68,.24)}
 .btn.danger:hover{background:rgba(239,68,68,.18);transform:none}
-.btn.sm{padding:6px 11px;font-size:11.5px;border-radius:8px}
+.btn.wa{background:#ecfdf5;color:#15803d;border:1px solid #bbf7d0;box-shadow:none}
+.btn.wa:hover{background:#dcfce7;transform:none}
+.btn.sm{padding:6px 10px;font-size:11.5px;border-radius:8px}
 .full{width:100%}
 .note{font-size:13px;margin-top:12px;min-height:18px;font-weight:500;white-space:pre-line}
 .good{color:var(--green)}
@@ -185,8 +196,8 @@ button{cursor:pointer;border:0;transition:all .18s cubic-bezier(.4,0,.2,1)}
 
 .main{min-width:0;padding:0 30px 48px}
 .topbar{
-  position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
-  padding:16px 30px;margin:0 -30px 22px;
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:15px 30px;margin:0 -30px 22px;
   background:color-mix(in srgb,var(--bg) 84%,transparent);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
@@ -194,11 +205,11 @@ button{cursor:pointer;border:0;transition:all .18s cubic-bezier(.4,0,.2,1)}
 .top-left{display:flex;align-items:center;gap:12px}
 .top-left h1{font:800 21px Manrope,sans-serif;letter-spacing:-.5px;margin:0}
 .top-left p{font-size:12px;color:var(--muted);margin:3px 0 0}
-.top-right{display:flex;align-items:center;gap:10px}
+.top-right{display:flex;align-items:center;gap:9px}
 
 .search-box{position:relative;display:flex;align-items:center}
 .search-box svg{position:absolute;left:12px;width:15px;height:15px;color:var(--muted);pointer-events:none}
-.search{width:min(270px,28vw);background:var(--surface);padding:9px 36px 9px 36px;border-radius:11px;border:1px solid var(--line);font-size:13px;box-shadow:var(--shadow-sm)}
+.search{width:min(250px,25vw);background:var(--surface);padding:9px 34px 9px 36px;border-radius:11px;border:1px solid var(--line);font-size:13px;box-shadow:var(--shadow-sm)}
 .kbd{position:absolute;right:10px;font-size:10px;font-weight:700;color:var(--muted);background:var(--surface2);border:1px solid var(--line);padding:2px 6px;border-radius:6px;pointer-events:none}
 
 .icon-btn{
@@ -221,7 +232,7 @@ button{cursor:pointer;border:0;transition:all .18s cubic-bezier(.4,0,.2,1)}
 .user-chip b{font-size:12.5px;display:block;line-height:1.2}
 .user-chip small{font-size:10.5px;color:var(--muted);font-weight:600}
 
-/* Dashboard Hero & Medcare Bento */
+/* Dashboard Hero & Bento */
 .dash-hero{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
 .dash-hero h2{font:800 24px Manrope,sans-serif;letter-spacing:-.6px;margin:0}
 .dash-hero p{font-size:13px;color:var(--muted);margin:4px 0 0}
@@ -268,6 +279,15 @@ button{cursor:pointer;border:0;transition:all .18s cubic-bezier(.4,0,.2,1)}
 .panel h3{font:800 15px Manrope,sans-serif;letter-spacing:-.2px;margin:0}
 .panel-sub{font-size:11.5px;color:var(--muted);margin-top:3px}
 
+/* Alerts & OPD Queue */
+.alert-list{display:grid;gap:9px}
+.alert-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);font-size:12.5px}
+.alert-item.crit{border-color:rgba(239,68,68,.35);background:rgba(239,68,68,.06)}
+.alert-item.warn{border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.06)}
+.queue-list{display:grid;gap:9px}
+.queue-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface2)}
+.token-badge{font:800 13px Manrope,sans-serif;padding:6px 10px;border-radius:9px;background:var(--accent-soft);color:var(--accent-text);flex-shrink:0}
+
 .quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .quick-grid.wide-grid{grid-template-columns:repeat(auto-fill,minmax(175px,1fr))}
 .quick{
@@ -302,8 +322,8 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
 .section-title{display:flex;justify-content:space-between;align-items:center;margin:2px 0 18px;gap:12px}
 .section-title h2{font:800 22px Manrope,sans-serif;letter-spacing:-.4px;margin:0}
 .section-title p{font-size:12px;color:var(--muted);margin:4px 0 0}
-.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.toolbar .search{width:220px;padding:9px 13px}
+.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.toolbar .search{width:210px;padding:9px 13px}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
 .form-grid .wide{grid-column:1/-1}
 .form-grid textarea{min-height:80px;resize:vertical}
@@ -322,18 +342,18 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
 .drawer-head h3{font:800 17px Manrope,sans-serif;margin:0}
 .drawer-head p{font-size:12px;color:var(--muted);margin:3px 0 0}
 .drawer-body{padding:22px 24px;overflow-y:auto;flex:1}
-.drawer-foot{padding:16px 24px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;background:var(--surface2)}
 
 /* Toast & Modal */
 .toast{
   position:fixed;right:22px;bottom:22px;background:#0f2420;color:white;
-  padding:13px 18px;border-radius:12px;box-shadow:var(--shadow-lg);z-index:80;
+  padding:13px 18px;border-radius:12px;box-shadow:var(--shadow-lg);z-index:85;
   font-size:12.5px;font-weight:500;max-width:360px;border:1px solid rgba(255,255,255,.12);
 }
 .toast.error{background:#991b1b}
 
 .modal-backdrop{position:fixed;inset:0;background:rgba(3,20,17,.55);backdrop-filter:blur(4px);z-index:75;display:grid;place-items:center;padding:18px}
-.modal-card{width:min(460px,100%);background:var(--surface);border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow-lg);padding:24px;max-height:90vh;overflow-y:auto}
+.modal-card{width:min(520px,100%);background:var(--surface);border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow-lg);padding:24px;max-height:90vh;overflow-y:auto}
+.modal-card.wide{width:min(720px,100%)}
 .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .modal-head h3{font:800 17px Manrope,sans-serif;margin:0}
 .modal-close{background:var(--surface2);color:var(--muted);width:32px;height:32px;border-radius:9px;display:grid;place-items:center;border:1px solid var(--line)}
@@ -343,7 +363,27 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
 .modal-kv div{display:flex;justify-content:space-between;gap:12px;font-size:12.5px}
 .modal-kv span{color:var(--muted);font-weight:600}
 .modal-kv b{color:var(--ink);text-align:right;word-break:break-word}
-.modal-foot{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+.modal-foot{display:flex;justify-content:flex-end;gap:9px;margin-top:18px;flex-wrap:wrap}
+
+/* QR & Print Styles */
+#qrReader{width:100%;border-radius:14px;overflow:hidden;background:#000;min-height:220px}
+.print-pad{background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:14px;padding:22px}
+.print-pad-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border-bottom:2px solid #059669;padding-bottom:14px;margin-bottom:16px}
+.print-pad-head h2{margin:0;font:800 19px Manrope,sans-serif;color:#063d35}
+.print-pad-head p{margin:3px 0 0;font-size:11.5px;color:#475569}
+.qr-box{padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;display:inline-grid;place-items:center;flex-shrink:0}
+.pad-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin-bottom:16px;font-size:12.5px}
+.pad-grid div span{display:block;font-size:10px;text-transform:uppercase;color:#64748b;font-weight:700}
+.pad-grid div b{color:#0f172a}
+.pad-section{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:12.5px}
+.pad-section h4{margin:0 0 6px;font-size:11px;text-transform:uppercase;color:#059669}
+.pad-sign{display:flex;justify-content:space-between;align-items:flex-end;margin-top:26px;padding-top:12px;font-size:11px;color:#64748b}
+.pad-sign .sig-line{border-top:1px solid #94a3b8;padding-top:4px;min-width:150px;text-align:center}
+
+.hub-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 12px}
+.hub-tab{padding:7px 12px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--ink2);font-size:11.5px;font-weight:700}
+.hub-tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hub-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
 
 .popover-wrap{position:relative}
 .notif-pop{position:absolute;right:0;top:48px;width:290px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg);padding:14px;z-index:45}
@@ -352,8 +392,13 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
 .notif-item:last-child{margin-bottom:0}
 .notif-item b{display:block;color:var(--ink);margin-bottom:2px}
 
-/* Mobile Bottom Nav */
 .mobile-nav{display:none}
+
+@media print{
+  body *{visibility:hidden!important}
+  #printArea,#printArea *{visibility:visible!important}
+  #printArea{position:fixed!important;left:0;top:0;width:100%;border:0!important;padding:16px!important;box-shadow:none!important}
+}
 
 @media(max-width:1080px){
   .app{grid-template-columns:230px 1fr}
@@ -395,7 +440,6 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
   .toolbar{width:100%}
   .toolbar .search{width:100%}
 
-  /* Mobile Card-Table Layout (Zero horizontal scroll!) */
   .table-wrap{border:0;background:transparent;overflow:visible}
   table,thead,tbody,th,td,tr{display:block;min-width:0}
   thead{display:none}
@@ -405,14 +449,12 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
   tbody td:last-child{border-bottom:0;padding-top:10px}
   tbody td:before{content:attr(data-label);font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;text-align:left;flex-shrink:0}
   td .actions{justify-content:flex-end;width:100%}
-  .btn.sm{padding:8px 12px;font-size:12px}
+  .btn.sm{padding:8px 11px;font-size:12px}
 
-  /* Mobile Bottom Sheet Drawer */
   .drawer{top:auto;left:0;right:0;bottom:0;width:100%;max-height:92vh;border-left:0;border-top:1px solid var(--line);border-radius:20px 20px 0 0;transform:translateY(100%)}
   .drawer.open{transform:translateY(0)}
-  .drawer-foot{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  .pad-grid{grid-template-columns:1fr}
 
-  /* Mobile Bottom Nav */
   .mobile-nav{
     display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;
     background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);
@@ -451,8 +493,8 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
       <p>A connected hospital management workspace for clinical teams, front desk, pharmacy, laboratory and hospital administration.</p>
     </div>
     <div class="auth-features">
-      <div class="auth-feat"><b>Clinical Care</b><span>Patients, vitals, nursing &amp; records</span></div>
-      <div class="auth-feat"><b>Diagnostics</b><span>Lab orders &amp; pharmacy stock</span></div>
+      <div class="auth-feat"><b>QR Smart Cards</b><span>Instant scan across departments</span></div>
+      <div class="auth-feat"><b>Diagnostics</b><span>Lab orders &amp; pharmacy alerts</span></div>
       <div class="auth-feat"><b>Role-Based</b><span>Encrypted Supabase access</span></div>
     </div>
   </div>
@@ -539,6 +581,10 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
           <input id="globalSearch" type="search" class="search" placeholder="Search records…">
           <span class="kbd">/</span>
         </div>
+        <button type="button" class="btn light sm" id="scanQrBtn" title="Scan Patient QR Code">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="4" height="4"/><rect x="13" y="7" width="4" height="4"/><rect x="7" y="13" width="4" height="4"/><path d="M13 13h4v4h-4"/></svg>
+          <span>Scan QR</span>
+        </button>
         <button type="button" class="icon-btn" id="themeToggle" title="Toggle Dark/Light Mode" aria-label="Toggle theme">
           <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
@@ -578,7 +624,7 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
 </aside>
 
 <div id="appModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-  <div class="modal-card">
+  <div class="modal-card" id="modalCard">
     <div class="modal-head">
       <h3 id="modalTitle">Notice</h3>
       <button type="button" class="modal-close" id="modalClose" aria-label="Close">✕</button>
@@ -594,7 +640,7 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
 const SUPABASE_URL='https://ymjrrivpurujfevwyvru.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_0GPoPJ70gcHa_3apIUTl8A_Kn0ewpd_';
 let sb=null,user=null,profile=null,hospital=null,active='dashboard',rows=[],searchTerm='';
-let trendChart=null,bedChart=null;
+let trendChart=null,bedChart=null,qrScanner=null,pendingPrefill=null;
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -616,6 +662,7 @@ const icons={
   expenses:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>',
   hospitals:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v4m-2-2h4"/><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/></svg>',
   users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  qr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="4" height="4"/><rect x="13" y="7" width="4" height="4"/><rect x="7" y="13" width="4" height="4"/><path d="M13 13h4v4h-4"/></svg>',
   menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>'
 };
 
@@ -627,7 +674,7 @@ const modules={
  doctors:{label:'Doctors & Staff',icon:icons.doctors,roles:['super_admin','hospital_admin','receptionist'],table:'profiles',desc:'Hospital team directory. Create accounts from User Management.',readonly:true,cols:['full_name','email','phone','role','status']},
  nursing:{label:'Nursing Care',icon:icons.nursing,roles:['nurse'],table:'nursing_notes',desc:'Nursing notes and observations.',fields:[['patient_id','Patient','patient',1],['note','Nursing note','textarea',1],['observations','Observations','textarea']],cols:['patient_id','note','observations','created_at']},
  vitals:{label:'Patient Vitals',icon:icons.vitals,roles:['nurse'],table:'patient_vitals',desc:'Record patient observations.',fields:[['patient_id','Patient','patient',1],['temperature','Temperature °C','number'],['blood_pressure','Blood pressure','text'],['pulse','Pulse','number'],['oxygen_saturation','Oxygen saturation %','number'],['notes','Notes','textarea']],cols:['patient_id','temperature','blood_pressure','pulse','oxygen_saturation','created_at']},
- laboratory:{label:'Laboratory',icon:icons.laboratory,roles:['super_admin','hospital_admin','doctor','lab_technician'],table:'lab_orders',desc:'Manage test requests and results.',fields:[['patient_id','Patient','patient',1],['test_name','Test name','text',1],['status','Status','select',['requested','sample_collected','processing','completed','cancelled']],['result','Result','textarea'],['notes','Notes','textarea']],cols:['patient_id','test_name','status','result','created_at']},
+ laboratory:{label:'Laboratory',icon:icons.laboratory,roles:['super_admin','hospital_admin','doctor','lab_technician'],table:'lab_orders',desc:'Manage test requests and results.',fields:[['patient_id','Patient','patient',1],['test_name','Test name','text',1],['status','Status','select',['requested','sample_collected','processing','completed','cancelled']],['result','Result','textarea'],['notes','Notes','textarea']],cols:['patient_name','test_name','status','result','created_at']},
  pharmacy:{label:'Pharmacy & Stock',icon:icons.pharmacy,roles:['super_admin','hospital_admin','pharmacist'],table:'medicines',desc:'Medicine catalogue, batch and stock control.',fields:[['medicine_name','Medicine name','text',1],['strength','Strength','text'],['batch_number','Batch number','text'],['quantity','Quantity','number',1],['unit_price','Unit price','number'],['expiry_date','Expiry date','date']],cols:['medicine_name','strength','batch_number','quantity','unit_price','expiry_date']},
  admissions:{label:'Admissions & Beds',icon:icons.admissions,roles:['super_admin','hospital_admin','doctor','receptionist','nurse'],table:'admissions',desc:'Inpatient admissions and bed allocation.',fields:[['patient_id','Patient','patient',1],['bed_id','Bed','bed',1],['admission_date','Admission date','date',1],['discharge_date','Discharge date','date'],['reason','Admission reason','textarea'],['status','Status','select',['admitted','discharged','transferred']]],cols:['patient_id','bed_number','admission_date','discharge_date','status']},
  beds:{label:'Bed Management',icon:icons.beds,roles:['super_admin','hospital_admin','receptionist','nurse'],table:'beds',desc:'Ward, bed type and availability.',fields:[['bed_number','Bed number','text',1],['ward','Ward','text'],['bed_type','Bed type','select',['General','Private','ICU','Cabin']],['status','Status','select',['available','occupied','maintenance']],['notes','Notes','textarea']],cols:['bed_number','ward','bed_type','status']},
@@ -640,7 +687,30 @@ const modules={
  users:{label:'User Management',icon:icons.users,roles:['super_admin','hospital_admin'],table:'profiles',desc:'Create and manage staff and patient accounts.',users:true,cols:['full_name','email','phone','role','status']}
 };
 
-/* Theme Toggle (Light / Dark) */
+const quickTemplates = {
+  laboratory: [
+    {label:'CBC', field:'test_name', val:'CBC (Complete Blood Count)'},
+    {label:'RBS', field:'test_name', val:'Random Blood Sugar (RBS)'},
+    {label:'Lipid Profile', field:'test_name', val:'Lipid Profile'},
+    {label:'Urine R/E', field:'test_name', val:'Urine R/E'},
+    {label:'LFT', field:'test_name', val:'Liver Function Test (LFT)'},
+    {label:'ECG', field:'test_name', val:'12-Lead ECG'},
+    {label:'Normal Study', field:'result', val:'All parameters within normal reference range.'}
+  ],
+  records: [
+    {label:'Viral Fever Rx', field:'diagnosis', val:'Acute Viral Fever', extra:{prescription:'Tab. Paracetamol 500mg — 1+1+1 (5 days)\nPlenty of oral fluids & rest'}},
+    {label:'Gastritis Rx', field:'diagnosis', val:'Acute Gastritis / Acidity', extra:{prescription:'Cap. Omeprazole 20mg — 1+0+1 before meal (14 days)'}},
+    {label:'Hypertension', field:'diagnosis', val:'Essential Hypertension (Follow-up)', extra:{prescription:'Continue antihypertensive, low-salt diet, regular BP check'}},
+    {label:'URI / Cough', field:'diagnosis', val:'Upper Respiratory Tract Infection', extra:{prescription:'Tab. Fexofenadine 120mg — 0+0+1 (7 days)\nWarm saline gargle'}}
+  ],
+  nursing: [
+    {label:'Vitals Stable', field:'note', val:'Patient vitals stable, scheduled medication administered on time.'},
+    {label:'IV Checked', field:'note', val:'IV cannula checked, site clean and patent.'},
+    {label:'Resting', field:'observations', val:'Patient resting comfortably, no acute distress reported.'}
+  ]
+};
+
+/* Theme Toggle */
 function applyTheme(theme){
   document.documentElement.setAttribute('data-theme', theme);
   try{localStorage.setItem('yhms_theme', theme);}catch(e){}
@@ -648,17 +718,13 @@ function applyTheme(theme){
     ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
     : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
 }
-try{
-  const savedTheme = localStorage.getItem('yhms_theme');
-  if(savedTheme === 'dark') applyTheme('dark');
-}catch(e){}
+try{if(localStorage.getItem('yhms_theme')==='dark')applyTheme('dark');}catch(e){}
 $('themeToggle').addEventListener('click', ()=>{
   const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
   applyTheme(next);
   if(active === 'dashboard') dashboard();
 });
 
-/* Password Toggle & Keyboard Search Shortcut */
 $('togglePw').addEventListener('click', () => {
   const pw = $('password');
   pw.type = pw.type === 'password' ? 'text' : 'password';
@@ -670,7 +736,6 @@ document.addEventListener('keydown', e => {
   }
 });
 
-/* Notifications Popover */
 $('notifBtn').addEventListener('click', e => {
   e.stopPropagation();
   $('notifPop').classList.toggle('hidden');
@@ -681,7 +746,7 @@ document.addEventListener('click', e => {
   }
 });
 
-/* Slide-Over Drawer Controls */
+/* Slide-Over Drawer */
 function openDrawer(title, sub){
   $('formHeading').textContent = title || 'Add Record';
   $('drawerSub').textContent = sub || 'Enter the details below.';
@@ -697,14 +762,22 @@ function closeDrawer(){
 $('closeDrawer').addEventListener('click', closeDrawer);
 $('drawerBackdrop').addEventListener('click', closeDrawer);
 
-/* In-page Modal Helper */
-function openModal({title, bodyHtml, buttons=[]}){
+/* Modal Helper */
+function stopScanner(){
+  if(qrScanner){
+    try{qrScanner.stop().then(()=>qrScanner.clear()).catch(()=>{});}catch(e){}
+    qrScanner=null;
+  }
+}
+function openModal({title, bodyHtml, buttons=[], wide=false}){
   $('modalTitle').textContent = title;
   $('modalBody').innerHTML = bodyHtml;
+  $('modalCard').classList.toggle('wide', !!wide);
   const foot = $('modalFoot');
   foot.innerHTML = '';
   return new Promise(resolve => {
     const close = (val=null) => {
+      stopScanner();
       $('appModal').classList.add('hidden');
       resolve(val);
     };
@@ -742,26 +815,25 @@ function showConfirmModal(title, message, danger=false){
   });
 }
 
-/* Mobile Sidebar Open / Close */
-function openSidebar(){
-  $('sidebar').classList.add('open');
-  $('sidebarBackdrop').classList.add('open');
-}
-function closeSidebar(){
-  $('sidebar').classList.remove('open');
-  $('sidebarBackdrop').classList.remove('open');
-}
+/* Mobile Sidebar */
+function openSidebar(){$('sidebar').classList.add('open');$('sidebarBackdrop').classList.add('open');}
+function closeSidebar(){$('sidebar').classList.remove('open');$('sidebarBackdrop').classList.remove('open');}
 $('menuToggle').addEventListener('click', e => {
   e.stopPropagation();
-  if($('sidebar').classList.contains('open')) closeSidebar();
-  else openSidebar();
+  if($('sidebar').classList.contains('open')) closeSidebar(); else openSidebar();
 });
 $('closeSidebar').addEventListener('click', closeSidebar);
 $('sidebarBackdrop').addEventListener('click', closeSidebar);
 
-/* Browser Back Button Fix */
+/* Browser Back Button */
 window.addEventListener('popstate', e => {
   if(!profile) return;
+  if(!$('appModal').classList.contains('hidden')){
+    stopScanner();
+    $('appModal').classList.add('hidden');
+    history.pushState({page: active}, '', '#' + active);
+    return;
+  }
   if($('recordDrawer').classList.contains('open')){
     closeDrawer();
     history.pushState({page: active}, '', '#' + active);
@@ -795,12 +867,395 @@ function dateLabel(){return new Date().toLocaleDateString(undefined,{weekday:'lo
 function visibleModules(){return Object.entries(modules).filter(([k,m])=>m.roles.includes(profile.role));}
 function setPage(title,sub){$('pageTitle').textContent=title;$('pageSub').textContent=sub||'Hospital workspace';}
 
+/* QR Rendering Helper */
+function renderQrInto(elId, text, size=104){
+  const box = $(elId);
+  if(!box) return;
+  box.innerHTML = '';
+  if(window.QRCode){
+    new QRCode(box, {text:String(text), width:size, height:size, colorDark:'#063d35', colorLight:'#ffffff', correctLevel:QRCode.CorrectLevel.M});
+  } else {
+    box.innerHTML = `<div style="padding:12px;font-size:10px;color:#64748b;text-align:center">${esc(text)}</div>`;
+  }
+}
+
+/* WhatsApp Share Helper */
+function openWhatsApp(phone, message){
+  const digits = String(phone||'').replace(/[^\d]/g,'');
+  if(!digits){toast('Patient phone number not available.', true);return;}
+  const url = `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+  window.open(url, '_blank', 'noopener');
+}
+
+/* CSV Export Helper */
+function exportCsv(filename, data, cols){
+  if(!data?.length){toast('No records to export.', true);return;}
+  const keys = cols?.length ? cols : Object.keys(data[0]);
+  const csvRows = [keys.join(','), ...data.map(r => keys.map(k => `"${String(r[k]??'').replace(/"/g,'""')}"`).join(','))];
+  const blob = new Blob([csvRows.join('\n')], {type:'text/csv;charset=utf-8;'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  toast('Exported ' + filename);
+}
+
+/* Print Patient Smart Card / Summary */
+async function printPatientCard(patient){
+  const qrVal = 'YHMS:' + patient.id;
+  openModal({
+    title:'Patient Smart Card & QR',
+    wide:true,
+    bodyHtml:`
+      <div id="printArea" class="print-pad">
+        <div class="print-pad-head">
+          <div>
+            <h2>${esc(hospital?.name || 'Yeasin HMS')}</h2>
+            <p>Patient Smart ID Card &amp; Department Access Pass</p>
+            <p style="margin-top:6px"><b>ID:</b> ${esc(patient.patient_number || patient.id)}</p>
+          </div>
+          <div id="patientQrBox" class="qr-box"></div>
+        </div>
+        <div class="pad-grid">
+          <div><span>Patient Name</span><b>${esc(patient.full_name)}</b></div>
+          <div><span>Phone</span><b>${esc(patient.phone || '—')}</b></div>
+          <div><span>Blood Group</span><b>${esc(patient.blood_group || '—')}</b></div>
+          <div><span>Gender / DOB</span><b>${esc(patient.gender || '—')} ${patient.date_of_birth ? '• '+esc(patient.date_of_birth) : ''}</b></div>
+          <div><span>Address</span><b>${esc(patient.address || '—')}</b></div>
+          <div><span>Emergency Contact</span><b>${esc(patient.emergency_contact || '—')}</b></div>
+        </div>
+        <div class="pad-section">
+          <h4>Scan Instructions</h4>
+          Authorized hospital departments (Reception, Doctor, Nurse, Lab, Pharmacy, Billing) can scan this QR code inside Yeasin HMS to open this patient's records automatically.
+        </div>
+        <div class="pad-sign">
+          <span>Printed: ${esc(new Date().toLocaleString())}</span>
+          <span class="sig-line">Authorized Signature</span>
+        </div>
+      </div>`,
+    buttons:[
+      {label:'WhatsApp', variant:'wa', onClick:()=>{
+        openWhatsApp(patient.phone, `Hello ${patient.full_name}, your Patient ID at ${hospital?.name||'Yeasin HMS'} is ${patient.patient_number||patient.id}.`);
+        return false;
+      }},
+      {label:'Print / PDF', variant:'', onClick:()=>{window.print();return false;}},
+      {label:'Close', variant:'ghost', value:true}
+    ]
+  });
+  setTimeout(()=>renderQrInto('patientQrBox', qrVal, 108), 50);
+}
+
+/* Official Pad Print for Lab, Records, Invoices */
+async function printOfficialPad(type, row){
+  let p = null;
+  if(row.patient_id){
+    const {data} = await sb.from('patients').select('*').eq('id', row.patient_id).maybeSingle();
+    p = data;
+  }
+  const titleMap = {laboratory:'Laboratory Test Report', records:'Clinical Prescription & Record', finance:'Official Hospital Invoice'};
+  const qrVal = type==='laboratory' ? `YHMS-LAB|ID:${p?.patient_number||row.patient_id}|TEST:${row.test_name}|STATUS:${row.status}|RES:${String(row.result||'').slice(0,80)}` : ('YHMS:' + (p?.id || row.patient_id || row.id));
+  let bodySections = '';
+  if(type==='laboratory'){
+    bodySections = `
+      <div class="pad-section"><h4>Test Name</h4><b>${esc(row.test_name)}</b> — Status: <b>${esc(row.status)}</b></div>
+      <div class="pad-section"><h4>Result</h4><div style="white-space:pre-wrap">${esc(row.result || 'Pending')}</div></div>
+      ${row.notes?`<div class="pad-section"><h4>Notes</h4>${esc(row.notes)}</div>`:''}`;
+  } else if(type==='records'){
+    bodySections = `
+      <div class="pad-section"><h4>Diagnosis</h4><div style="white-space:pre-wrap">${esc(row.diagnosis)}</div></div>
+      <div class="pad-section"><h4>Rx / Prescription</h4><div style="white-space:pre-wrap">${esc(row.prescription || '—')}</div></div>
+      ${row.treatment?`<div class="pad-section"><h4>Treatment Notes</h4>${esc(row.treatment)}</div>`:''}
+      ${row.follow_up_date?`<div class="pad-section"><h4>Follow-up Date</h4><b>${esc(row.follow_up_date)}</b></div>`:''}`;
+  } else if(type==='finance'){
+    bodySections = `
+      <div class="pad-section"><h4>Description</h4>${esc(row.description)}</div>
+      <div class="pad-grid">
+        <div><span>Total Amount</span><b>${esc(row.amount)}</b></div>
+        <div><span>Paid Amount</span><b>${esc(row.paid_amount ?? 0)}</b></div>
+        <div><span>Status</span><b>${esc(row.status)}</b></div>
+        <div><span>Due Date</span><b>${esc(row.due_date || '—')}</b></div>
+      </div>`;
+  }
+
+  openModal({
+    title: titleMap[type] || 'Print Document',
+    wide:true,
+    bodyHtml:`
+      <div id="printArea" class="print-pad">
+        <div class="print-pad-head">
+          <div>
+            <h2>${esc(hospital?.name || 'Yeasin HMS')}</h2>
+            <p>${esc(titleMap[type] || 'Official Document')}</p>
+            <p style="margin-top:4px">${esc(hospital?.phone || '')} ${hospital?.email ? '• '+esc(hospital.email) : ''}</p>
+          </div>
+          <div style="text-align:center"><div id="padQrBox" class="qr-box"></div><div style="font-size:9px;color:#64748b;margin-top:3px;font-weight:700">VERIFICATION QR</div></div>
+        </div>
+        <div class="pad-grid">
+          <div><span>Patient</span><b>${esc(p?.full_name || row.patient_id)}</b></div>
+          <div><span>Patient ID</span><b>${esc(p?.patient_number || '—')}</b></div>
+          <div><span>Phone</span><b>${esc(p?.phone || '—')}</b></div>
+          <div><span>Date</span><b>${esc(new Date(row.created_at || Date.now()).toLocaleDateString())}</b></div>
+        </div>
+        ${bodySections}
+        <div class="pad-sign">
+          <span>Issued by: ${esc(profile.full_name)}</span>
+          <span class="sig-line">Authorized Signature</span>
+        </div>
+      </div>`,
+    buttons:[
+      ...(p?.phone?[{label:'WhatsApp', variant:'wa', onClick:()=>{
+        const msg = type==='laboratory'
+          ? `Hello ${p.full_name}, your lab test (${row.test_name}) status is: ${row.status}. ${row.result?'Result: '+row.result:''}`
+          : type==='finance'
+          ? `Hello ${p.full_name}, invoice for "${row.description}" is ${row.amount} (Status: ${row.status}).`
+          : `Hello ${p.full_name}, your medical record summary from ${hospital?.name||'Yeasin HMS'} is ready.`;
+        openWhatsApp(p.phone, msg);
+        return false;
+      }}]:[]),
+      {label:'Print / PDF', variant:'', onClick:()=>{window.print();return false;}},
+      {label:'Close', variant:'ghost', value:true}
+    ]
+  });
+  setTimeout(()=>renderQrInto('padQrBox', qrVal, 84), 50);
+}
+
+/* QR Scanner Modal + Department Patient 360 Hub */
+$('scanQrBtn').addEventListener('click', openQrScanner);
+
+function openQrScanner(){
+  openModal({
+    title:'Scan Patient QR / Barcode',
+    bodyHtml:`
+      <div id="qrReader"></div>
+      <p style="font-size:11.5px;color:var(--muted);margin:10px 0 8px">Point your mobile/PC camera at the patient's QR card, or use a USB scanner / type Patient ID below:</p>
+      <div style="display:flex;gap:8px">
+        <input id="manualQrInput" class="search" style="flex:1" placeholder="Scan or enter Patient ID (e.g. PAT-...)…">
+        <button type="button" class="btn" id="manualQrGo">Find</button>
+      </div>`,
+    buttons:[{label:'Close', variant:'ghost', value:true}]
+  });
+
+  const handleCode = async raw => {
+    const code = String(raw||'').trim();
+    if(!code) return;
+    stopScanner();
+    $('appModal').classList.add('hidden');
+    await lookupAndOpenPatientHub(code);
+  };
+
+  $('manualQrGo').onclick = () => handleCode($('manualQrInput').value);
+  $('manualQrInput').onkeydown = e => { if(e.key==='Enter'){ e.preventDefault(); handleCode($('manualQrInput').value); } };
+  setTimeout(()=>$('manualQrInput')?.focus(), 120);
+
+  if(window.Html5Qrcode){
+    setTimeout(()=>{
+      if(!$('qrReader')) return;
+      qrScanner = new Html5Qrcode('qrReader');
+      qrScanner.start(
+        {facingMode:'environment'},
+        {fps:10, qrbox:{width:210, height:210}},
+        decoded => handleCode(decoded),
+        ()=>{}
+      ).catch(()=>{
+        if($('qrReader')) $('qrReader').innerHTML = '<div style="padding:26px;text-align:center;color:#cbd5e1;font-size:12px">Camera unavailable or permission denied. Use the Patient ID / USB scanner input below.</div>';
+      });
+    }, 100);
+  } else {
+    $('qrReader').innerHTML = '<div style="padding:26px;text-align:center;color:#cbd5e1;font-size:12px">Use USB scanner or enter Patient ID below.</div>';
+  }
+}
+
+async function lookupAndOpenPatientHub(code){
+  const clean = code.replace(/^YHMS:/i,'').trim();
+  let q = sb.from('patients').select('*');
+  if(profile.role!=='super_admin') q = q.eq('hospital_id', profile.hospital_id);
+  const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(clean);
+  const {data:p, error} = isUuid
+    ? await q.eq('id', clean).maybeSingle()
+    : await q.eq('patient_number', clean).maybeSingle();
+
+  if(error || !p){
+    toast('Patient not found for code: ' + clean, true);
+    return;
+  }
+
+  // Fetch only modules this role can access
+  const allowedKeys = ['appointments','laboratory','vitals','records','nursing','admissions','finance']
+    .filter(k => modules[k].roles.includes(profile.role));
+
+  const fetched = {};
+  await Promise.all(allowedKeys.map(async k => {
+    const {data} = await sb.from(modules[k].table).select('*').eq('patient_id', p.id).order('created_at',{ascending:false}).limit(25);
+    fetched[k] = data || [];
+  }));
+
+  let activeTab = allowedKeys[0] || '';
+  const renderTab = () => {
+    const box = $('hubTabBody');
+    if(!box || !activeTab) return;
+    const list = fetched[activeTab] || [];
+    const m = modules[activeTab];
+    if(!list.length){box.innerHTML = `<div class="empty">No ${esc(m.label.toLowerCase())} found for this patient.</div>`;return;}
+    const cols = m.cols.filter(c=>c!=='patient_id').slice(0,4);
+    box.innerHTML = `<div class="table-wrap"><table><thead><tr>${cols.map(c=>`<th>${esc(c.replaceAll('_',' '))}</th>`).join('')}</tr></thead><tbody>${list.map(r=>`<tr>${cols.map(c=>`<td data-label="${esc(c)}">${esc(formatValue(c,r[c]))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  };
+
+  const canLab = allowedKeys.includes('laboratory');
+  const pendingLabs = canLab ? (fetched.laboratory||[]).filter(l=>['requested','sample_collected','processing'].includes(l.status)) : [];
+  const quickLabHtml = canLab ? `
+    <div id="quickLabBox" style="margin-top:14px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface2)">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+        <b style="font-size:13px;color:var(--ink)">Quick Lab Report (Auto-linked to ${esc(p.patient_number||p.full_name)})</b>
+        ${pendingLabs.length?`<span class="pill warn">${pendingLabs.length} pending order(s)</span>`:''}
+      </div>
+      ${pendingLabs.length?`
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+          ${pendingLabs.map(l=>`<button type="button" class="tpl-chip" data-pick-lab="${esc(l.id)}">🧪 ${esc(l.test_name)} (${esc(l.status)})</button>`).join('')}
+        </div>`:''}
+      <div class="tpl-bar" style="margin-bottom:10px">
+        ${(quickTemplates.laboratory||[]).map((t,i)=>`<button type="button" class="tpl-chip" data-qlab-tpl="${i}">⚡ ${esc(t.label)}</button>`).join('')}
+      </div>
+      <form id="quickLabForm">
+        <input type="hidden" name="lab_id" value="${pendingLabs[0]?esc(pendingLabs[0].id):''}">
+        <div class="form-grid">
+          <div class="field"><label>Test Name *</label><input name="test_name" required value="${pendingLabs[0]?esc(pendingLabs[0].test_name):''}" placeholder="e.g. CBC, RBS"></div>
+          <div class="field"><label>Status</label><select name="status"><option value="completed" selected>completed</option><option value="processing">processing</option><option value="sample_collected">sample_collected</option><option value="requested">requested</option></select></div>
+          <div class="field wide">
+            <label><span>Result</span><button type="button" class="mic-btn" id="hubScanResBtn" title="Scan QR/Barcode into Result">📷 Scan Result QR</button></label>
+            <textarea name="result" style="min-height:62px" placeholder="Type result or scan QR/barcode…">${pendingLabs[0]?esc(pendingLabs[0].result||''):''}</textarea>
+          </div>
+        </div>
+        <div id="hubInlineQrWrap" class="hidden" style="margin-bottom:10px">
+          <div id="hubResultQrReader" style="width:100%;border-radius:10px;overflow:hidden;background:#000"></div>
+          <div style="display:flex;gap:6px;margin-top:6px">
+            <input id="hubManualResQr" class="search" style="flex:1" placeholder="USB scanner or paste QR result text…">
+            <button type="button" class="btn light sm" id="hubManualResApply">Apply</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button type="submit" class="btn sm" id="quickLabSaveBtn">${pendingLabs[0]?'Update &amp; Complete Lab':'Save Lab Report'}</button>
+          <span id="quickLabMsg" style="font-size:12px"></span>
+        </div>
+      </form>
+    </div>` : '';
+
+  openModal({
+    title: `${p.full_name} (${p.patient_number || 'Patient'})`,
+    wide:true,
+    bodyHtml:`
+      <div class="modal-kv">
+        <div><span>Patient ID</span><b>${esc(p.patient_number || p.id)}</b></div>
+        <div><span>Phone</span><b>${esc(p.phone || '—')}</b></div>
+        <div><span>Blood Group / Gender</span><b>${esc(p.blood_group || '—')} • ${esc(p.gender || '—')}</b></div>
+      </div>
+      ${quickLabHtml}
+      <div class="hub-actions">
+        ${allowedKeys.filter(k=>modules[k].fields).map(k=>`<button type="button" class="btn light sm" data-hub-add="${k}">+ Add ${esc(modules[k].label.slice(0,-1)||modules[k].label)}</button>`).join('')}
+      </div>
+      <div class="hub-tabs">
+        ${allowedKeys.map(k=>`<button type="button" class="hub-tab ${k===activeTab?'active':''}" data-hub-tab="${k}" id="hubTabBtn_${k}">${esc(modules[k].label)} (${(fetched[k]||[]).length})</button>`).join('')}
+      </div>
+      <div id="hubTabBody"></div>`,
+    buttons:[
+      {label:'Print QR Card', variant:'ghost', onClick:()=>{ $('appModal').classList.add('hidden'); printPatientCard(p); return false; }},
+      {label:'WhatsApp', variant:'wa', onClick:()=>{ openWhatsApp(p.phone, `Hello ${p.full_name}, regarding your visit at ${hospital?.name||'Yeasin HMS'}.`); return false; }},
+      {label:'Close', variant:'light', value:true}
+    ]
+  });
+
+  if(canLab && $('quickLabForm')){
+    const qForm = $('quickLabForm');
+    document.querySelectorAll('[data-pick-lab]').forEach(b=>b.onclick=()=>{
+      const item = (fetched.laboratory||[]).find(x=>String(x.id)===String(b.dataset.pickLab));
+      if(!item) return;
+      qForm.elements.lab_id.value = item.id;
+      qForm.elements.test_name.value = item.test_name || '';
+      qForm.elements.result.value = item.result || '';
+      $('quickLabSaveBtn').textContent = 'Update & Complete Lab';
+    });
+    document.querySelectorAll('[data-qlab-tpl]').forEach(b=>b.onclick=()=>{
+      const t = quickTemplates.laboratory[Number(b.dataset.qlabTpl)];
+      if(t && qForm.elements[t.field]) qForm.elements[t.field].value = t.val;
+    });
+    $('hubScanResBtn').onclick = () => {
+      const wrap = $('hubInlineQrWrap');
+      wrap.classList.toggle('hidden');
+      if(!wrap.classList.contains('hidden')){
+        $('hubManualResQr').focus();
+        if(window.Html5Qrcode && !qrScanner){
+          qrScanner = new Html5Qrcode('hubResultQrReader');
+          qrScanner.start({facingMode:'environment'},{fps:10,qrbox:{width:180,height:180}}, txt=>{
+            qForm.elements.result.value = formatScannedResult(txt);
+            stopScanner();
+            wrap.classList.add('hidden');
+            toast('Result scanned into field.');
+          }, ()=>{}).catch(()=>{
+            $('hubResultQrReader').innerHTML = '<div style="padding:14px;color:#cbd5e1;font-size:11px;text-align:center">Camera unavailable — use USB scanner or paste below.</div>';
+          });
+        }
+      } else {
+        stopScanner();
+      }
+    };
+    $('hubManualResApply').onclick = () => {
+      const v = $('hubManualResQr').value.trim();
+      if(!v) return;
+      qForm.elements.result.value = formatScannedResult(v);
+      $('hubManualResQr').value = '';
+      $('hubInlineQrWrap').classList.add('hidden');
+      stopScanner();
+      toast('Result applied.');
+    };
+    qForm.onsubmit = async e => {
+      e.preventDefault();
+      const labId = qForm.elements.lab_id.value;
+      const payload = {
+        patient_id: p.id,
+        hospital_id: p.hospital_id || profile.hospital_id,
+        test_name: qForm.elements.test_name.value.trim(),
+        status: qForm.elements.status.value,
+        result: qForm.elements.result.value.trim()
+      };
+      if(profile.role==='lab_technician') payload.technician_id = user.id;
+      else if(['doctor','hospital_admin'].includes(profile.role)) payload.requested_by = user.id;
+      const res = labId ? await sb.from('lab_orders').update(payload).eq('id', labId) : await sb.from('lab_orders').insert(payload);
+      if(res.error){$('quickLabMsg').textContent=res.error.message;$('quickLabMsg').style.color='var(--red)';return;}
+      toast('Lab report saved to ' + p.full_name);
+      qForm.reset();
+      qForm.elements.lab_id.value = '';
+      $('quickLabSaveBtn').textContent = 'Save Lab Report';
+      const {data:freshLabs} = await sb.from('lab_orders').select('*').eq('patient_id', p.id).order('created_at',{ascending:false}).limit(25);
+      fetched.laboratory = freshLabs || [];
+      const tabBtn = $('hubTabBtn_laboratory');
+      if(tabBtn) tabBtn.textContent = `Laboratory (${fetched.laboratory.length})`;
+      activeTab = 'laboratory';
+      document.querySelectorAll('[data-hub-tab]').forEach(x=>x.classList.toggle('active', x.dataset.hubTab==='laboratory'));
+      renderTab();
+      if(active==='laboratory') await loadRows('laboratory', modules.laboratory);
+    };
+  }
+
+  renderTab();
+  document.querySelectorAll('[data-hub-tab]').forEach(b=>b.onclick=()=>{
+    activeTab = b.dataset.hubTab;
+    document.querySelectorAll('[data-hub-tab]').forEach(x=>x.classList.toggle('active', x===b));
+    renderTab();
+  });
+  document.querySelectorAll('[data-hub-add]').forEach(b=>b.onclick=async()=>{
+    const targetKey = b.dataset.hubAdd;
+    $('appModal').classList.add('hidden');
+    pendingPrefill = {key:targetKey, data:{patient_id:p.id}};
+    await openPage(targetKey, true);
+  });
+}
+
 function nav(){
   const items=[['dashboard',icons.dashboard,'Dashboard'],...visibleModules().map(([k,m])=>[k,m.icon,m.label])];
   $('navItems').innerHTML=items.map(([k,i,l])=>`<button type="button" class="nav-btn ${active===k?'active':''}" data-page="${k}"><span class="ico">${i}</span>${esc(l)}</button>`).join('');
   document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>openPage(b.dataset.page, true));
 
-  // Mobile Bottom Nav (4 key tabs + Menu)
   const vis = visibleModules();
   const pick = ['patients','appointments','beds'].filter(k=>vis.some(([vk])=>vk===k));
   while(pick.length < 3 && vis.length > pick.length){
@@ -946,7 +1401,6 @@ function renderDashboardCharts(recentRows, bedRows){
   const gridColor = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(15,36,32,0.06)';
   const tickColor = isDark ? '#859b95' : '#647c76';
 
-  // Build appointment status/day trend from real records
   const dayBuckets = {};
   for(let i=6;i>=0;i--){
     const d = new Date(); d.setDate(d.getDate()-i);
@@ -991,7 +1445,6 @@ function renderDashboardCharts(recentRows, bedRows){
     });
   }
 
-  // Bed occupancy donut from real beds table
   const avail = (bedRows||[]).filter(b=>b.status==='available').length;
   const occ = (bedRows||[]).filter(b=>b.status==='occupied').length;
   const maint = (bedRows||[]).filter(b=>b.status==='maintenance').length;
@@ -1027,11 +1480,13 @@ async function dashboard(){
     const r=await q;
     if(!r.error)counts[k]=r.count||0;
   }
-  const [{data:recent},{data:chartAppts},{data:rawBedRows},{data:activeAdms}] = await Promise.all([
-    hospitalFilter(sb.from('appointments').select('id,appointment_date,status,reason,patient:patients(full_name),doctor:profiles!appointments_doctor_id_fkey(full_name)').order('appointment_date',{ascending:false}).limit(6)),
+  const [{data:recent},{data:chartAppts},{data:rawBedRows},{data:activeAdms},{data:medRows},{data:vitalRows}] = await Promise.all([
+    hospitalFilter(sb.from('appointments').select('id,appointment_date,status,reason,patient:patients(full_name,phone),doctor:profiles!appointments_doctor_id_fkey(full_name)').order('appointment_date',{ascending:false}).limit(8)),
     hospitalFilter(sb.from('appointments').select('appointment_date,status').order('appointment_date',{ascending:false}).limit(120)),
     hospitalFilter(sb.from('beds').select('id,status')),
-    hospitalFilter(sb.from('admissions').select('bed_id').eq('status','admitted'))
+    hospitalFilter(sb.from('admissions').select('bed_id').eq('status','admitted')),
+    modules.pharmacy.roles.includes(profile.role) ? hospitalFilter(sb.from('medicines').select('medicine_name,quantity,expiry_date').limit(200)) : Promise.resolve({data:[]}),
+    ['super_admin','hospital_admin','doctor','nurse'].includes(profile.role) ? hospitalFilter(sb.from('patient_vitals').select('patient_id,temperature,oxygen_saturation,created_at').order('created_at',{ascending:false}).limit(30)) : Promise.resolve({data:[]})
   ]);
   const admBedSet = new Set((activeAdms||[]).map(a=>String(a.bed_id)));
   const bedRows = (rawBedRows||[]).map(b=>(b.status==='available'&&admBedSet.has(String(b.id)))?{...b,status:'occupied'}:b);
@@ -1041,6 +1496,22 @@ async function dashboard(){
   const maintBeds = (bedRows||[]).filter(b=>b.status==='maintenance').length;
   const cards=[['Total Patients',counts.patients,icons.patients,true],['Appointments',counts.appointments,icons.appointments,false],['Doctors',counts.doctors,icons.doctors,false],['Beds',counts.beds,icons.beds,false]];
 
+  // Smart Alerts (Low stock, Expiry <= 30 days, Abnormal Vitals)
+  const alerts = [];
+  const in30Days = Date.now() + 30*86400000;
+  (medRows||[]).forEach(m=>{
+    if(Number(m.quantity)<=10) alerts.push({cls:'crit', title:`Low Stock: ${m.medicine_name}`, msg:`Only ${m.quantity} left`, go:'pharmacy'});
+    if(m.expiry_date && new Date(m.expiry_date).getTime()<=in30Days) alerts.push({cls:'warn', title:`Expiring: ${m.medicine_name}`, msg:`Expiry: ${m.expiry_date}`, go:'pharmacy'});
+  });
+  (vitalRows||[]).forEach(v=>{
+    if(Number(v.temperature)>=38 || (Number(v.oxygen_saturation)>0 && Number(v.oxygen_saturation)<94)){
+      alerts.push({cls:'crit', title:'Abnormal Patient Vitals', msg:`Temp: ${v.temperature||'—'}°C • SpO2: ${v.oxygen_saturation||'—'}%`, go:modules.vitals.roles.includes(profile.role)?'vitals':'patients'});
+    }
+  });
+
+  // OPD Queue (scheduled / confirmed appointments)
+  const queueRows = (recent||[]).filter(r=>['scheduled','confirmed'].includes(r.status)).slice(0,5);
+
   $('pageContent').innerHTML=`
     <section class="dash-hero">
       <div>
@@ -1049,6 +1520,7 @@ async function dashboard(){
       </div>
       <div class="dash-actions">
         <div class="date-pill">${dateLabel()}</div>
+        <button type="button" class="btn light" id="dashScanBtn">Scan QR</button>
         ${visibleModules().some(([k])=>k==='appointments')?'<button type="button" class="btn" data-go="appointments">+ Appointments</button>':''}
       </div>
     </section>
@@ -1079,6 +1551,41 @@ async function dashboard(){
     <div class="content-grid">
       <section class="panel">
         <div class="panel-head">
+          <div><h3>OPD Live Queue</h3><div class="panel-sub">Active token serials — click to advance status</div></div>
+          <button type="button" class="btn light sm" data-go="appointments">All visits</button>
+        </div>
+        <div class="queue-list" id="opdQueueList">
+          ${queueRows.length ? queueRows.map((r,idx)=>`
+            <div class="queue-item">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                <span class="token-badge">#${String(idx+1).padStart(2,'0')}</span>
+                <div style="min-width:0">
+                  <b style="display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.patient?.full_name||'Patient')}</b>
+                  <small style="color:var(--muted);font-size:11px">${esc(r.doctor?.full_name||'Doctor')} • ${esc(new Date(r.appointment_date).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}))}</small>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-shrink:0">
+                <span class="pill ${pillClass(r.status)}">${esc(r.status)}</span>
+                ${r.status==='scheduled'?`<button type="button" class="btn light sm" data-q-id="${r.id}" data-q-next="confirmed">Confirm</button>`:`<button type="button" class="btn sm" data-q-id="${r.id}" data-q-next="completed">Done</button>`}
+              </div>
+            </div>`).join('') : '<div class="empty" style="padding:18px">No pending OPD tokens right now.</div>'}
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h3>Smart Alerts</h3><div class="panel-sub">Pharmacy stock, expiry &amp; critical vitals</div></div></div>
+        <div class="alert-list">
+          ${alerts.length ? alerts.slice(0,5).map(a=>`
+            <div class="alert-item ${a.cls}">
+              <div><b>${esc(a.title)}</b><div style="font-size:11px;color:var(--muted)">${esc(a.msg)}</div></div>
+              <button type="button" class="btn light sm" data-go="${a.go}">View</button>
+            </div>`).join('') : '<div class="empty" style="padding:18px">All pharmacy stock &amp; vitals look normal.</div>'}
+        </div>
+      </section>
+    </div>
+
+    <div class="content-grid">
+      <section class="panel">
+        <div class="panel-head">
           <div><h3>Recent Appointments</h3><div class="panel-sub">Latest scheduled visits</div></div>
           <button type="button" class="btn light sm" data-go="appointments">View all</button>
         </div>
@@ -1096,6 +1603,16 @@ async function dashboard(){
     </section>`;
 
   renderDashboardCharts(chartAppts||[], bedRows||[]);
+  $('dashScanBtn').onclick = openQrScanner;
+
+  $('opdQueueList').onclick = async e => {
+    const btn = e.target.closest('[data-q-id]');
+    if(!btn) return;
+    const {error} = await sb.from('appointments').update({status:btn.dataset.qNext}).eq('id',btn.dataset.qId);
+    if(error){toast(error.message, true);return;}
+    toast('Appointment updated to ' + btn.dataset.qNext);
+    await dashboard();
+  };
 
   let dashboardSearchRun = 0;
   $('dashboardRecentTable').insertAdjacentHTML('afterend','<div id="dashboardSearchResults"></div>');
@@ -1184,12 +1701,89 @@ function appointmentTable(data){
   return `<table><thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Status</th></tr></thead><tbody>${data.map(r=>`<tr><td data-label="Patient"><b>${esc(r.patient?.full_name||r.patient_id)}</b></td><td data-label="Doctor">${esc(r.doctor?.full_name||r.doctor_id)}</td><td data-label="Date">${esc(new Date(r.appointment_date).toLocaleString())}</td><td data-label="Status"><span class="pill ${pillClass(r.status)}">${esc(r.status)}</span></td></tr>`).join('')}</tbody></table>`;
 }
 
+function formatScannedResult(raw){
+  const t = String(raw||'').trim();
+  try{
+    const obj = JSON.parse(t);
+    if(obj && typeof obj === 'object'){
+      return Object.entries(obj).map(([k,v])=>`${k}: ${v}`).join('\n');
+    }
+  }catch(e){}
+  return t;
+}
+
+function openFieldQrScanner(fieldName){
+  openModal({
+    title:'Scan QR / Barcode into ' + fieldName,
+    bodyHtml:`
+      <div id="qrReader"></div>
+      <p style="font-size:11.5px;color:var(--muted);margin:10px 0 8px">Scan a lab machine / report QR or barcode, or enter/paste value below:</p>
+      <div style="display:flex;gap:8px">
+        <input id="manualFieldQr" class="search" style="flex:1" placeholder="Scan or type result…">
+        <button type="button" class="btn" id="manualFieldQrGo">Apply</button>
+      </div>`,
+    buttons:[{label:'Cancel', variant:'ghost', value:null}]
+  });
+  const applyVal = raw => {
+    const val = formatScannedResult(raw);
+    if(!val) return;
+    const target = $('recordForm')?.elements[fieldName];
+    if(target) target.value = (target.value ? target.value + '\n' : '') + val;
+    stopScanner();
+    $('appModal').classList.add('hidden');
+    toast('Scanned value added to ' + fieldName);
+  };
+  $('manualFieldQrGo').onclick = () => applyVal($('manualFieldQr').value);
+  $('manualFieldQr').onkeydown = e => { if(e.key==='Enter'){ e.preventDefault(); applyVal($('manualFieldQr').value); } };
+  setTimeout(()=>$('manualFieldQr')?.focus(), 120);
+  if(window.Html5Qrcode){
+    setTimeout(()=>{
+      if(!$('qrReader')) return;
+      qrScanner = new Html5Qrcode('qrReader');
+      qrScanner.start({facingMode:'environment'},{fps:10,qrbox:{width:210,height:210}}, txt=>applyVal(txt), ()=>{}).catch(()=>{
+        if($('qrReader')) $('qrReader').innerHTML = '<div style="padding:26px;text-align:center;color:#cbd5e1;font-size:12px">Camera unavailable — use USB scanner or type below.</div>';
+      });
+    }, 100);
+  }
+}
+
+function bindVoiceButtons(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  document.querySelectorAll('[data-scan-field]').forEach(btn=>{
+    btn.onclick = () => openFieldQrScanner(btn.dataset.scanField);
+  });
+  document.querySelectorAll('[data-mic]').forEach(btn=>{
+    btn.onclick = () => {
+      if(!SR){toast('Voice typing is not supported in this browser.', true);return;}
+      const target = $('recordForm')?.elements[btn.dataset.mic];
+      if(!target) return;
+      const rec = new SR();
+      rec.lang = 'en-US';
+      rec.interimResults = false;
+      btn.classList.add('listening');
+      rec.onresult = ev => {
+        const txt = ev.results[0]?.[0]?.transcript || '';
+        target.value = (target.value ? target.value + ' ' : '') + txt;
+      };
+      rec.onerror = () => toast('Could not capture voice input.', true);
+      rec.onend = () => btn.classList.remove('listening');
+      rec.start();
+    };
+  });
+}
+
+function autoPatientNumber(){
+  return 'PAT-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random()*9000));
+}
+
 async function modulePage(key,m){
   searchTerm='';
   $('drawerBody').innerHTML = '';
 
   if(m.fields){
+    const tpls = quickTemplates[key] || [];
     $('drawerBody').innerHTML=`
+      ${tpls.length ? `<div class="tpl-bar">${tpls.map((t,i)=>`<button type="button" class="tpl-chip" data-tpl="${i}">⚡ ${esc(t.label)}</button>`).join('')}</div>` : ''}
       <form id="recordForm">
         <input type="hidden" name="record_id">
         ${profile.role==='super_admin'&&key!=='hospitals'?'<div class="field"><label>Hospital *</label><select name="hospital_id" id="recordHospital" required><option value="">Choose hospital…</option></select></div>':''}
@@ -1200,6 +1794,17 @@ async function modulePage(key,m){
           <button class="btn ghost" type="reset" id="resetRecordBtn">Clear</button>
         </div>
       </form>`;
+
+    bindVoiceButtons();
+    document.querySelectorAll('[data-tpl]').forEach(b=>b.onclick=()=>{
+      const t = tpls[Number(b.dataset.tpl)];
+      const form = $('recordForm');
+      if(form.elements[t.field]) form.elements[t.field].value = t.val;
+      if(t.extra){
+        Object.entries(t.extra).forEach(([k,v])=>{ if(form.elements[k]) form.elements[k].value = v; });
+      }
+      toast('Template applied: ' + t.label);
+    });
   }
 
   $('pageContent').innerHTML=`
@@ -1207,6 +1812,7 @@ async function modulePage(key,m){
       <div><h2>${m.label}</h2><p>${m.desc}</p></div>
       <div class="toolbar">
         <input id="tableSearch" class="search" placeholder="Search ${m.label.toLowerCase()}…">
+        <button type="button" class="btn ghost sm" id="exportCsvBtn">⬇ CSV</button>
         <button type="button" class="btn ghost" id="refreshRows">↻ Refresh</button>
         ${m.fields?`<button type="button" class="btn" id="openAddDrawer">+ Add ${esc(m.label.slice(0,-1)||m.label)}</button>`:''}
       </div>
@@ -1235,12 +1841,16 @@ async function modulePage(key,m){
     $('openAddDrawer').onclick=()=>{
       $('recordForm').reset();
       $('recordForm').elements.record_id.value='';
+      if(key==='patients' && $('recordForm').elements.patient_number){
+        $('recordForm').elements.patient_number.value = autoPatientNumber();
+      }
       $('saveRecord').textContent='Save record';
       $('formMsg').textContent='';
       openDrawer('Add '+(m.label.slice(0,-1)||m.label), m.desc);
     };
   }
 
+  $('exportCsvBtn').onclick=()=>exportCsv(`${key}-export.csv`, rows, m.cols);
   $('refreshRows').onclick=()=>loadRows(key,m);
 
   const tableSearch=$('tableSearch');
@@ -1255,6 +1865,18 @@ async function modulePage(key,m){
   bindGlobalSearch(applySearch);
 
   await loadRows(key,m);
+
+  if(pendingPrefill && pendingPrefill.key === key && m.fields){
+    const pre = pendingPrefill.data;
+    pendingPrefill = null;
+    $('recordForm').reset();
+    $('recordForm').elements.record_id.value = '';
+    Object.entries(pre).forEach(([k,v])=>{
+      if($('recordForm').elements[k]) $('recordForm').elements[k].value = v;
+    });
+    $('saveRecord').textContent = 'Save record';
+    openDrawer('Add '+(m.label.slice(0,-1)||m.label), 'Patient auto-selected from QR scan');
+  }
 }
 
 function fieldHTML(f){
@@ -1265,7 +1887,9 @@ function fieldHTML(f){
   else if(type==='select')input=`<select name="${name}" ${required?'required':''}><option value="">Choose…</option>${extra.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')}</select>`;
   else if(['patient','doctor','bed','invoice'].includes(type))input=`<select name="${name}" ${required?'required':''}><option value="">Loading…</option></select>`;
   else input=`<input name="${name}" type="${type}" ${required?'required':''} ${type==='number'?'min="0" step="any"':''}>`;
-  return `<div class="field ${type==='textarea'?'wide':''}"><label>${esc(label)}${required?' *':''}</label>${input}</div>`;
+  const scanBtn = name==='result' ? `<button type="button" class="mic-btn" data-scan-field="${name}" title="Scan QR/Barcode">📷 Scan QR</button>` : '';
+  const mic = type==='textarea' ? `<button type="button" class="mic-btn" data-mic="${name}" title="Voice typing">🎤 Dictate</button>` : '';
+  return `<div class="field ${type==='textarea'?'wide':''}"><label><span>${esc(label)}${required?' *':''}</span><span style="display:inline-flex;gap:6px">${scanBtn}${mic}</span></label>${input}</div>`;
 }
 
 async function fillSelects(key,m){
@@ -1314,6 +1938,13 @@ async function loadRows(key,m){
   const {data,error}=await q;
   if(error){$('recordsTable').innerHTML=`<div class="empty">${esc(error.message)}</div>`;return;}
   rows=data||[];
+  if(key==='laboratory'&&rows.length){
+    let pq=sb.from('patients').select('id,full_name,patient_number');
+    if(profile.role!=='super_admin')pq=pq.eq('hospital_id',profile.hospital_id);
+    const {data:pList}=await pq;
+    const pMap=new Map((pList||[]).map(p=>[String(p.id),p.patient_number?`${p.full_name} (${p.patient_number})`:p.full_name]));
+    rows=rows.map(r=>({...r,patient_name:pMap.get(String(r.patient_id))||r.patient_id}));
+  }
   if(key==='admissions'&&rows.length){
     let bq=sb.from('beds').select('id,bed_number,ward');
     if(profile.role!=='super_admin')bq=bq.eq('hospital_id',profile.hospital_id);
@@ -1359,6 +1990,9 @@ function renderRows(key,m){
   }
 
   const cols=m.cols||[];
+  const canPrintPad = ['laboratory','records','finance'].includes(key);
+  const canClone = ['appointments','laboratory','records'].includes(key);
+
   $('recordsTable').innerHTML=`
     <table>
       <thead>
@@ -1368,35 +2002,59 @@ function renderRows(key,m){
         </tr>
       </thead>
       <tbody>
-        ${filtered.map(r=>`
-          <tr>
+        ${filtered.map(r=>{
+          const vitalWarn = key==='vitals' && (Number(r.temperature)>=38 || (Number(r.oxygen_saturation)>0 && Number(r.oxygen_saturation)<94));
+          const medWarn = key==='pharmacy' && (Number(r.quantity)<=10 || (r.expiry_date && new Date(r.expiry_date).getTime()<=Date.now()+30*86400000));
+          return `
+          <tr style="${vitalWarn||medWarn?'background:rgba(239,68,68,0.05)':''}">
             ${cols.map(c=>{
               const lbl = esc(c.replaceAll('_',' '));
               return c==='status'
                 ? `<td data-label="${lbl}"><span class="pill ${pillClass(r[c])}">${esc(r[c]||'—')}</span></td>`
-                : `<td data-label="${lbl}">${esc(formatValue(c,r[c]))}</td>`;
+                : `<td data-label="${lbl}">${esc(formatValue(c,r[c]))}${(c==='quantity'&&medWarn)?' <span class="pill red">Low</span>':''}${(c==='temperature'&&Number(r.temperature)>=38)?' <span class="pill red">Fever</span>':''}</td>`;
             }).join('')}
             <td data-label="Action">
               ${m.readonly?'—':`<div class="actions">
+                ${key==='patients'?`<button type="button" class="btn light sm" data-qr="${r.id}">QR / Print</button>`:''}
+                ${key==='patients'&&modules.laboratory.roles.includes(profile.role)?`<button type="button" class="btn ghost sm" data-plab="${r.id}">Lab</button>`:''}
+                ${key==='patients'&&r.phone?`<button type="button" class="btn wa sm" data-wa-p="${r.id}">WA</button>`:''}
+                ${canPrintPad?`<button type="button" class="btn ghost sm" data-pad="${r.id}">Print</button>`:''}
+                ${canClone?`<button type="button" class="btn ghost sm" data-clone="${r.id}">Clone</button>`:''}
                 <button type="button" class="btn light sm" data-edit="${r.id}">Edit</button>
                 <button type="button" class="btn danger sm" data-del="${r.id}">Delete</button>
               </div>`}
             </td>
-          </tr>
-        `).join('')}
+          </tr>`;
+        }).join('')}
       </tbody>
     </table>`;
 
+  document.querySelectorAll('[data-qr]').forEach(b=>b.onclick=()=>{
+    const r = rows.find(x=>String(x.id)===String(b.dataset.qr));
+    if(r) printPatientCard(r);
+  });
+  document.querySelectorAll('[data-plab]').forEach(b=>b.onclick=()=>{
+    lookupAndOpenPatientHub(b.dataset.plab);
+  });
+  document.querySelectorAll('[data-wa-p]').forEach(b=>b.onclick=()=>{
+    const r = rows.find(x=>String(x.id)===String(b.dataset.waP));
+    if(r) openWhatsApp(r.phone, `Hello ${r.full_name}, your Patient ID at ${hospital?.name||'Yeasin HMS'} is ${r.patient_number||r.id}.`);
+  });
+  document.querySelectorAll('[data-pad]').forEach(b=>b.onclick=()=>{
+    const r = rows.find(x=>String(x.id)===String(b.dataset.pad));
+    if(r) printOfficialPad(key, r);
+  });
+  document.querySelectorAll('[data-clone]').forEach(b=>b.onclick=()=>editRow(b.dataset.clone, m, true));
   document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>deleteRow(m.table,b.dataset.del,key,m));
-  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editRow(b.dataset.edit,m));
+  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editRow(b.dataset.edit,m,false));
 }
 
-async function editRow(id,m){
+async function editRow(id,m,asClone=false){
   const row=rows.find(r=>String(r.id)===String(id));
   if(!row)return;
   const form=$('recordForm');
   if(!form){toast('This directory is read-only.',true);return;}
-  form.elements.record_id.value=row.id;
+  form.elements.record_id.value=asClone?'':row.id;
   if(form.elements.hospital_id)form.elements.hospital_id.value=row.hospital_id||'';
   for(const f of m.fields){
     const [n,,t]=f;
@@ -1412,9 +2070,9 @@ async function editRow(id,m){
     }
     el.value=v;
   }
-  $('saveRecord').textContent='Update record';
+  $('saveRecord').textContent=asClone?'Save cloned record':'Update record';
   $('formMsg').textContent='';
-  openDrawer('Edit '+(m.label.slice(0,-1)||m.label), 'Update the record details below.');
+  openDrawer((asClone?'Repeat / Clone ':'Edit ')+(m.label.slice(0,-1)||m.label), asClone?'Adjust details and save as a new record.':'Update the record details below.');
 }
 
 function formatValue(k,v){
@@ -1511,7 +2169,8 @@ async function directoryPage(m){
     cols=['full_name','email','phone','role','hospital_name','status'];
   }
 
-  $('pageContent').innerHTML=`<section class="panel"><div class="panel-head"><div><h3>${m.label}</h3><div class="panel-sub">${directoryRows.length} team members</div></div></div><div id="directoryTable"></div></section>`;
+  $('pageContent').innerHTML=`<section class="panel"><div class="panel-head"><div><h3>${m.label}</h3><div class="panel-sub">${directoryRows.length} team members</div></div><button type="button" class="btn ghost sm" id="dirCsvBtn">⬇ CSV</button></div><div id="directoryTable"></div></section>`;
+  $('dirCsvBtn').onclick = () => exportCsv('doctors-staff.csv', directoryRows, cols);
   function renderDirectory(term=''){
     const filtered=rankSearchRows(directoryRows,term);
     $('directoryTable').innerHTML=filtered.length?tableSimple(filtered,cols):'<div class="empty">No matching records found.</div>';
@@ -1549,12 +2208,13 @@ async function usersPage(){
       </form>
     </section>
     <section class="panel">
-      <div class="panel-head"><div><h3>Hospital users</h3><div class="panel-sub">Manage staff and patient accounts</div></div><button type="button" class="btn light sm" id="reloadUsers">↻ Refresh</button></div>
+      <div class="panel-head"><div><h3>Hospital users</h3><div class="panel-sub">Manage staff and patient accounts</div></div><div class="toolbar"><button type="button" class="btn ghost sm" id="usersCsvBtn">⬇ CSV</button><button type="button" class="btn light sm" id="reloadUsers">↻ Refresh</button></div></div>
       <div id="userTable" class="empty">Loading…</div>
     </section>`;
 
   $('userForm').onsubmit=createUser;
   $('reloadUsers').onclick=loadUsers;
+  $('usersCsvBtn').onclick=()=>exportCsv('users.csv', cachedUsers, ['full_name','email','phone','role','status']);
 
   if(profile.role==='super_admin'){
     const select=$('userHospital');
