@@ -216,6 +216,11 @@ html[data-theme="light"] .auth-hosp-mobile .auth-hosp-btn{color:#0369a1;backgrou
 .tpl-chip{background:var(--surface);border:1px solid var(--line);color:var(--ink2);padding:5px 10px;border-radius:999px;font-size:11px;font-weight:600}
 .tpl-chip:hover{border-color:var(--accent);color:var(--accent-text);background:var(--accent-soft)}
 .pos-box{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:16px;box-shadow:var(--glass-edge)}
+.sub-plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:4px}
+.sub-plan-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;box-shadow:var(--shadow-sm)}
+.sub-plan-card.popular{border-color:rgba(56,189,248,.55);background:linear-gradient(155deg,var(--accent-soft),var(--surface))}
+.sub-plan-price{font:800 24px Manrope,sans-serif;color:var(--accent-text);letter-spacing:-.5px}
+.sub-plan-days{font-size:11.5px;font-weight:700;color:var(--muted)}
 .pos-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .pos-head b{font:800 13px Manrope,sans-serif;color:var(--ink)}
 .pos-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
@@ -548,14 +553,12 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
   .top-left{flex:1;min-width:0}
   .top-left h1{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .top-left p{display:none}
-  .top-right{width:100%;order:3;justify-content:space-between;gap:7px;flex-wrap:wrap}
-  .top-right .search-box{width:40px;height:40px;flex:0 0 40px;overflow:hidden;border-radius:11px;cursor:pointer}
+  .top-right{width:100%;order:3;justify-content:space-between;gap:6px;flex-wrap:wrap}
+  .top-right #scanQrBtn{white-space:nowrap;padding:7px 10px;font-size:12px}
+  .top-right .search-box{flex:1 1 100%;width:100%;height:auto;order:10;overflow:visible}
   .top-right .search-box svg{left:12px}
-  .top-right .search-box .search{width:40px;height:40px;padding:0;color:transparent;cursor:pointer;text-indent:999px}
-  .top-right .search-box .search::placeholder{color:transparent}
-  .top-right .search-box.expanded{flex:1 1 100%;width:100%;height:auto;order:10;overflow:visible}
-  .top-right .search-box.expanded .search{width:100%;height:auto;padding:9px 12px 9px 36px;color:var(--ink);cursor:text;text-indent:0}
-  .top-right .search-box.expanded .search::placeholder{color:var(--muted)}
+  .top-right .search-box .search{width:100%;height:auto;padding:9px 12px 9px 36px;color:var(--ink);cursor:text;text-indent:0}
+  .top-right .search-box .search::placeholder{color:var(--muted)}
   .topbar,.panel,.stat,.mobile-nav{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
   .kbd{display:none}
   .user-chip{padding:3px}
@@ -842,6 +845,7 @@ const icons={
   payments:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a2.5 2.5 0 0 0-2.5-2h-1a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-1a2.5 2.5 0 0 1-2.5-2"/><line x1="12" y1="5" x2="12" y2="19"/></svg>',
   expenses:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>',
   hospitals:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v4m-2-2h4"/><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/></svg>',
+  subscriptions:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 6 .9-4.5 4.4 1.1 6.2L12 16.5 6.4 19.5l1.1-6.2L3 8.9 9 8z"/></svg>',
   users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
   qr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="4" height="4"/><rect x="13" y="7" width="4" height="4"/><rect x="7" y="13" width="4" height="4"/><path d="M13 13h4v4h-4"/></svg>',
   menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>',
@@ -869,6 +873,7 @@ const modules={
  payments:{label:'Payments',icon:icons.payments,roles:['super_admin','hospital_admin','accountant'],table:'payments',desc:'Record invoice payments.',fields:[['invoice_id','Invoice','invoice',1],['amount','Amount','number',1],['method','Payment method','select',['cash','card','bank_transfer','mobile_banking']],['reference','Reference','text']],cols:['invoice_id','patient_id','amount','method','reference','created_at']},
  expenses:{label:'Expenses',icon:icons.expenses,roles:['super_admin','hospital_admin','accountant'],table:'expenses',desc:'Record and review hospital expenses.',fields:[['category','Category','text',1],['description','Description','textarea'],['amount','Amount','number',1],['expense_date','Expense date','date']],cols:['category','description','amount','expense_date']},
  hospitals:{label:'Hospitals',icon:icons.hospitals,roles:['super_admin'],table:'hospitals',desc:'Manage hospitals in the network.',fields:[['name','Hospital name','text',1],['slug','Unique slug','text',1],['email','Email','email'],['phone','Phone','tel'],['address','Address','textarea'],['description','Description','textarea']],cols:['name','slug','email','phone','status']},
+ subscriptions:{label:'Subscriptions',icon:icons.subscriptions,roles:['super_admin','hospital_admin'],table:'hospital_subscriptions',desc:'Hospital subscription plans managed by Super Admin.',fields:[['plan_name','Plan','select',['Monthly','Quarterly','Yearly','Custom'],1],['amount','Amount (BDT)','number',1],['start_date','Start date','date',1],['end_date','Expiry date','date',1],['payment_method','Payment method','select',['bKash','Nagad','Bank Transfer','Cash']],['payment_reference','Payment reference / TrxID','text'],['status','Status','select',['active','pending','expired','suspended'],1],['notes','Notes','textarea']],cols:['hospital_id','plan_name','amount','start_date','end_date','payment_method','status']},
  fee_catalog:{label:'Fee Catalog',icon:icons.fee_catalog,roles:['super_admin','hospital_admin','accountant','receptionist'],table:'fee_catalog',desc:'Default prices for Doctor Visits, Lab Tests, Operation/OT & Beds.',fields:[['category','Category','select',['doctor_fee','lab_test','operation_fee','bed_charge','other'],1],['item_name','Service / Item name','text',1],['item_code','Short code','text'],['default_price','Default price (BDT)','number',1],['notes','Notes','textarea']],cols:['category','item_name','item_code','default_price','is_active']},
  ot_records:{label:'OT & Surgery',icon:icons.ot_records,roles:['super_admin','hospital_admin','doctor','nurse','receptionist','accountant'],table:'ot_records',desc:'Operation Theatre schedule, surgeon notes and surgery fees.',fields:[['patient_id','Patient','patient',1],['procedure_name','Operation / Procedure','text',1],['surgeon_name','Surgeon / Doctor','doctor_name'],['anesthesia_type','Anesthesia','select',['General','Spinal','Local','Sedation']],['ot_room','OT Room','ot_room'],['operation_date','Operation date','datetime-local'],['operation_fee','Operation fee (BDT)','number',1],['status','Status','select',['scheduled','in_progress','completed','cancelled']],['notes','OT Notes','textarea']],cols:['patient_id','procedure_name','surgeon_name','ot_room','operation_fee','status','operation_date']},
  doctor_schedules:{label:'Doctor Schedules',icon:icons.doctor_schedules,roles:['super_admin','hospital_admin','doctor','receptionist','patient'],table:'doctor_schedules',desc:'Doctor chamber days, timings, fees and daily patient limits.',fields:[['doctor_name','Doctor','doctor_name',1],['department','Department','text',1],['available_days','Available days','text',1],['time_slot','Time slot','text',1],['consultation_fee','Consultation fee','number',1],['daily_limit','Daily limit','number'],['status','Status','select',['active','on_leave','inactive']]],cols:['doctor_name','department','available_days','time_slot','consultation_fee','status']},
@@ -1126,7 +1131,7 @@ const bnLabels = {
   dashboard:'ড্যাশবোর্ড', patients:'রোগী তালিকা', appointments:'অ্যাপয়েন্টমেন্ট', doctors:'ডাক্তার ও স্টাফ',
   nursing:'নার্সিং কেয়ার', vitals:'রোগীর ভাইটালস', laboratory:'ল্যাবরেটরি', pharmacy:'ফার্মেসি ও স্টক',
   admissions:'ভর্তি ও বেড', beds:'বেড ও OT রুম', referrals:'রেফারেল', records:'মেডিকেল রেকর্ড / Rx',
-  finance:'বিলিং ও ইনভয়েস', payments:'পেমেন্ট', expenses:'খরচ', hospitals:'হাসপাতাল',
+  finance:'বিলিং ও ইনভয়েস', payments:'পেমেন্ট', expenses:'খরচ', hospitals:'হাসপাতাল', subscriptions:'সাবস্ক্রিপশন',
   fee_catalog:'ফি ক্যাটালগ', ot_records:'OT ও সার্জারি', doctor_schedules:'ডাক্তার শিডিউল',
   audit_logs:'অডিট লগ', users:'ইউজার ম্যানেজমেন্ট'
 };
@@ -1720,10 +1725,15 @@ async function loadProfile(u){
   $('notifRoleLabel').textContent=(roleNames[p.role]||p.role)+' Active';
   $('avatar').textContent=(p.full_name||'U').slice(0,1).toUpperCase();
 
+  await checkHospitalSubscription();
   history.replaceState({page:'dashboard'}, '', '#dashboard');
   history.pushState({page:'dashboard'}, '', '#dashboard');
 
-  await openPage('dashboard', false);
+  if(hospSubState.locked){
+    await openPage(p.role==='hospital_admin' ? 'subscriptions' : 'dashboard', false);
+  } else {
+    await openPage('dashboard', false);
+  }
 }
 
 async function login(e){
@@ -1792,7 +1802,255 @@ function rankSearchRows(data,term){
     .map(x=>x.r);
 }
 
+let hospSubState = {checked:false, locked:false, sub:null, daysLeft:null, reason:'', adminContact:null, pendingSub:null};
+const DEFAULT_SUB_PLANS = [
+  {item_name:'Monthly', item_code:'30', default_price:2000, notes:'Full hospital access · 30 days'},
+  {item_name:'Quarterly', item_code:'90', default_price:5500, notes:'Save ৳500 · Full hospital access · 90 days'},
+  {item_name:'Yearly', item_code:'365', default_price:20000, notes:'Best value · Full hospital access · 365 days'}
+];
+let cachedSubPlans = [...DEFAULT_SUB_PLANS];
+
+async function loadSubscriptionPlans(){
+  try{
+    const {data, error} = await sb.from('fee_catalog').select('*').eq('hospital_id', 0).eq('category','subscription_plan').eq('is_active', true).order('default_price',{ascending:true});
+    if(!error && data && data.length){
+      cachedSubPlans = data;
+      try{localStorage.setItem('yhms_sub_plans', JSON.stringify(data));}catch(e){}
+      return cachedSubPlans;
+    }
+  }catch(e){}
+  try{
+    const loc = JSON.parse(localStorage.getItem('yhms_sub_plans')||'[]');
+    if(loc.length){ cachedSubPlans = loc; return cachedSubPlans; }
+  }catch(e){}
+  cachedSubPlans = [...DEFAULT_SUB_PLANS];
+  return cachedSubPlans;
+}
+
+function applyPlanToSubForm(planName){
+  const form = $('recordForm');
+  if(!form) return;
+  const plan = cachedSubPlans.find(p=>p.item_name===planName);
+  const todayStr = new Date().toISOString().slice(0,10);
+  if(form.elements.start_date && !form.elements.start_date.value) form.elements.start_date.value = todayStr;
+  if(plan){
+    if(form.elements.amount) form.elements.amount.value = Number(plan.default_price||0);
+    const days = Math.max(1, Number(plan.item_code||30));
+    const startMs = form.elements.start_date?.value ? new Date(form.elements.start_date.value).getTime() : Date.now();
+    if(form.elements.end_date) form.elements.end_date.value = new Date(startMs + days*86400000).toISOString().slice(0,10);
+  }
+}
+
+async function loadSubCoupons(){
+  try{
+    const {data, error} = await sb.from('fee_catalog').select('*').eq('hospital_id', 0).eq('category','sub_coupon').eq('is_active', true).order('created_at',{ascending:false});
+    if(!error && data) return data;
+  }catch(e){}
+  try{ return JSON.parse(localStorage.getItem('yhms_sub_coupons')||'[]'); }catch(e){ return []; }
+}
+
+window.openManageCouponsModal = async function(){
+  const renderList = async () => {
+    const list = await loadSubCoupons();
+    const el = $('couponListWrap');
+    if(!el) return;
+    el.innerHTML = list.length ? list.map(c=>`
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:var(--surface2);border:1px solid var(--line);margin-bottom:6px">
+        <div><b>${esc(c.item_name)}</b> <span class="pill info">${c.item_code==='percent'?esc(c.default_price)+'% OFF':'৳'+esc(c.default_price)+' OFF'}</span><div style="font-size:11px;color:var(--muted)">${esc(c.notes||'Active coupon')}</div></div>
+        <button type="button" class="btn danger sm" data-del-cpn="${esc(c.id||c.item_name)}">Delete</button>
+      </div>`).join('') : '<div class="empty">No discount coupons yet.</div>';
+    el.querySelectorAll('[data-del-cpn]').forEach(b=>b.onclick=async()=>{
+      const id = b.dataset.delCpn;
+      if(/^\d+$/.test(id)) await sb.from('fee_catalog').delete().eq('id', Number(id));
+      const rem = (await loadSubCoupons()).filter(x=>String(x.id||x.item_name)!==String(id));
+      try{localStorage.setItem('yhms_sub_coupons', JSON.stringify(rem));}catch(e){}
+      toast('Coupon deleted.');
+      renderList();
+    });
+  };
+  openModal({
+    title: 'Manage Subscription Discount Coupons',
+    wide: true,
+    bodyHtml: `
+      <div style="display:grid;grid-template-columns:1fr 110px 100px auto;gap:8px;margin-bottom:12px;align-items:end">
+        <div class="field" style="margin:0"><label>Coupon Code *</label><input id="newCpnCode" placeholder="e.g. EID20"></div>
+        <div class="field" style="margin:0"><label>Type</label><select id="newCpnType"><option value="flat">৳ Flat</option><option value="percent">% Percent</option></select></div>
+        <div class="field" style="margin:0"><label>Value *</label><input id="newCpnVal" type="number" min="1" placeholder="500"></div>
+        <button type="button" class="btn" id="addCpnBtn">+ Add</button>
+      </div>
+      <div id="couponListWrap"><div class="empty">Loading coupons…</div></div>`,
+    buttons: [{label:'Close', variant:'light', value:true}]
+  });
+  await renderList();
+  $('addCpnBtn').onclick = async () => {
+    const code = $('newCpnCode').value.trim().toUpperCase();
+    const type = $('newCpnType').value;
+    const val = Number($('newCpnVal').value||0);
+    if(!code || val <= 0){ toast('Enter coupon code and positive value.', true); return; }
+    const row = {hospital_id:0, category:'sub_coupon', item_name:code, item_code:type, default_price:val, notes:'Hospital subscription discount', is_active:true};
+    const {error} = await sb.from('fee_catalog').insert(row);
+    if(error){
+      const cur = await loadSubCoupons(); cur.unshift(row);
+      try{localStorage.setItem('yhms_sub_coupons', JSON.stringify(cur));}catch(e){}
+    }
+    $('newCpnCode').value=''; $('newCpnVal').value='';
+    toast('Coupon added: ' + code);
+    await renderList();
+  };
+};
+
+window.openManagePlansModal = async function(){
+  const plans = await loadSubscriptionPlans();
+  const rowsHtml = plans.map((p,i)=>`
+    <div style="display:grid;grid-template-columns:1fr 90px 110px;gap:8px;margin-bottom:8px;align-items:center">
+      <div>
+        <input class="search" style="width:100%;margin-bottom:4px" data-mp-name="${i}" value="${esc(p.item_name)}" placeholder="Plan name">
+        <input class="search" style="width:100%;font-size:11.5px;padding:6px 10px" data-mp-notes="${i}" value="${esc(p.notes||'')}" placeholder="Short description">
+      </div>
+      <input type="number" min="1" class="search" style="width:100%" data-mp-days="${i}" value="${esc(p.item_code||30)}" title="Days" placeholder="Days">
+      <input type="number" min="0" class="search" style="width:100%" data-mp-price="${i}" value="${esc(p.default_price||0)}" title="Price (BDT)" placeholder="৳ Price">
+    </div>`).join('');
+  const saved = await openModal({
+    title: 'Set Subscription Plans & Prices',
+    wide: true,
+    bodyHtml: `
+      <p style="font-size:12px;color:var(--muted);margin:0 0 12px">Set Monthly, Quarterly &amp; Yearly prices and duration (days). Hospital Admins will see these plans immediately.</p>
+      <div style="display:grid;grid-template-columns:1fr 90px 110px;gap:8px;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:6px">
+        <span>PLAN NAME &amp; DETAILS</span><span>DAYS</span><span>PRICE (৳)</span>
+      </div>
+      <div id="mpRows">${rowsHtml}</div>`,
+    buttons: [
+      {label:'Cancel', variant:'ghost', value:null},
+      {label:'Save Plans', variant:'', onClick:()=>{
+        return plans.map((p,i)=>({
+          hospital_id: 0,
+          category: 'subscription_plan',
+          item_name: document.querySelector(`[data-mp-name="${i}"]`)?.value.trim() || p.item_name,
+          item_code: String(Math.max(1, Number(document.querySelector(`[data-mp-days="${i}"]`)?.value||30))),
+          default_price: Math.max(0, Number(document.querySelector(`[data-mp-price="${i}"]`)?.value||0)),
+          notes: document.querySelector(`[data-mp-notes="${i}"]`)?.value.trim() || '',
+          is_active: true
+        }));
+      }}
+    ]
+  });
+  if(!saved) return;
+  try{
+    await sb.from('fee_catalog').delete().eq('hospital_id', 0).eq('category','subscription_plan');
+    const {error} = await sb.from('fee_catalog').insert(saved);
+    if(error) throw error;
+    try{localStorage.setItem('yhms_sub_plans', JSON.stringify(saved));}catch(e){}
+    toast('Subscription plans updated!');
+    await openPage('subscriptions', false);
+  }catch(err){
+    try{localStorage.setItem('yhms_sub_plans', JSON.stringify(saved));}catch(e){}
+    toast(err.message || 'Saved locally.', true);
+    await openPage('subscriptions', false);
+  }
+};
+let subPopupShown = false;
+async function checkHospitalSubscription(){
+  hospSubState = {checked:true, locked:false, sub:null, daysLeft:null, reason:'', adminContact:null, pendingSub:null};
+  if(!profile || profile.role==='super_admin' || !profile.hospital_id) return hospSubState;
+  try{
+    const {data, error} = await sb.from('hospital_subscriptions').select('*').eq('hospital_id', profile.hospital_id).order('end_date',{ascending:false}).limit(10);
+    if(error) return hospSubState;
+    const list = data || [];
+    const today = new Date().toISOString().slice(0,10);
+    const activeValid = list.find(s => s.status==='active' && (!s.end_date || s.end_date >= today));
+    const pendingSub = list.find(s => s.status==='pending');
+    const latest = activeValid || pendingSub || list[0] || null;
+    hospSubState.sub = latest;
+    hospSubState.pendingSub = pendingSub || null;
+    if(latest?.end_date){
+      hospSubState.daysLeft = Math.ceil((new Date(latest.end_date).getTime() - new Date(today).getTime()) / 86400000);
+    }
+    if(!activeValid){
+      hospSubState.locked = true;
+      if(!list.length){
+        hospSubState.reason = 'No active subscription plan has been purchased for this hospital yet.';
+      } else if(pendingSub){
+        hospSubState.reason = 'Your subscription request (' + pendingSub.plan_name + ') is pending Super Admin approval.';
+      } else if(latest?.status==='suspended'){
+        hospSubState.reason = 'Your hospital subscription is suspended by Super Admin.';
+      } else {
+        hospSubState.reason = 'Your hospital subscription has expired.';
+      }
+      if(profile.role !== 'hospital_admin'){
+        const {data:adm} = await sb.from('profiles').select('full_name,phone,email').eq('hospital_id', profile.hospital_id).eq('role','hospital_admin').eq('status','active').limit(1).maybeSingle();
+        hospSubState.adminContact = adm || null;
+      }
+    }
+  }catch(e){}
+  return hospSubState;
+}
+
+async function openHospitalAdminPlanPopup(){
+  const plans = await loadSubscriptionPlans();
+  const pendingNote = hospSubState.pendingSub
+    ? `<div style="padding:10px 12px;border-radius:12px;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.4);font-size:12.5px;margin-bottom:12px">⏳ <b>Pending Approval:</b> ${esc(hospSubState.pendingSub.plan_name)} (৳${Number(hospSubState.pendingSub.amount||0).toLocaleString()}) — Ref: ${esc(hospSubState.pendingSub.payment_reference||'—')}. Wait for Super Admin approval or submit another request.</div>`
+    : '';
+  openModal({
+    title: 'Hospital Subscription Required',
+    wide: true,
+    bodyHtml: `
+      <p style="font-size:13px;color:var(--muted);margin:0 0 12px">${esc(hospSubState.reason)} Select a plan below to activate your hospital (staff &amp; doctors do not need separate subscriptions):</p>
+      ${pendingNote}
+      <div class="sub-plans-grid">
+        ${plans.map((p,i)=>`
+          <div class="sub-plan-card ${i===1?'popular':''}">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                <b style="font-size:15px">${esc(p.item_name)}</b>
+                <span class="sub-plan-days">${esc(p.item_code||30)} Days</span>
+              </div>
+              <div class="sub-plan-price">৳${Number(p.default_price||0).toLocaleString()}</div>
+              <p style="font-size:12px;color:var(--muted);margin:6px 0 0">${esc(p.notes||'')}</p>
+            </div>
+            <button type="button" class="btn ${i===1?'':'light'} sm" data-modal-pick-plan="${esc(p.item_name)}">Buy ${esc(p.item_name)}</button>
+          </div>`).join('')}
+      </div>`,
+    buttons: [{label:'Close', variant:'ghost', value:null}]
+  });
+  document.querySelectorAll('[data-modal-pick-plan]').forEach(mb=>{
+    mb.onclick = () => {
+      const pName = mb.dataset.modalPickPlan;
+      $('appModal')?.classList.add('hidden');
+      document.querySelector(`[data-pick-plan="${pName}"]`)?.click();
+    };
+  });
+}
+
 async function openPage(key, pushHistory = true){
+  if(hospSubState.locked && profile?.role !== 'super_admin'){
+    if(profile?.role === 'hospital_admin' && key !== 'subscriptions'){
+      toast('Please buy or renew a hospital subscription plan first.', true);
+      key = 'subscriptions';
+    } else if(profile?.role !== 'hospital_admin'){
+      active = 'dashboard';
+      nav();
+      setPage('Subscription Required', 'Contact your Hospital Admin');
+      const adm = hospSubState.adminContact;
+      const contactHtml = adm ? `
+        <div style="margin:14px auto;padding:12px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);max-width:360px;text-align:left;font-size:12.5px">
+          <b>Hospital Admin:</b> ${esc(adm.full_name)}<br>
+          ${adm.phone ? `📞 <a href="tel:${esc(adm.phone)}">${esc(adm.phone)}</a><br>` : ''}
+          ${adm.email ? `✉️ <a href="mailto:${esc(adm.email)}">${esc(adm.email)}</a>` : ''}
+        </div>` : '';
+      const lockHtml = `<section class="panel" style="max-width:560px;margin:30px auto;text-align:center;padding:32px">
+        <div class="pill red" style="margin-bottom:12px">Subscription Required</div>
+        <h2 style="margin:0 0 8px">Hospital Plan Not Active</h2>
+        <p style="color:var(--muted);font-size:13.5px;margin:0 0 10px">${esc(hospSubState.reason)} Please contact your <b>Hospital Admin</b> to purchase or renew the hospital plan from Super Admin.</p>
+        ${contactHtml}
+      </section>`;
+      $('pageContent').innerHTML = lockHtml;
+      if(!subPopupShown){
+        subPopupShown = true;
+        showInfoModal('Subscription Required', `<p style="margin:0 0 8px">${esc(hospSubState.reason)} Please contact your <b>Hospital Admin</b> to activate the plan.</p>${contactHtml}`);
+      }
+      return;
+    }
+  }
   active=key;
   nav();
   closeSidebar();
@@ -1891,7 +2149,140 @@ function renderDashboardCharts(recentRows, bedRows){
   }
 }
 
+async function renderSuperAdminDashboard(){
+  setPage('Super Admin Network','Hospitals, subscriptions, staff & system audit');
+  const [hospRes, subRes, profRes, patRes, auditRes] = await Promise.all([
+    sb.from('hospitals').select('*').order('id',{ascending:true}),
+    sb.from('hospital_subscriptions').select('*').order('created_at',{ascending:false}).limit(200).then(r=>r).catch(()=>({data:[]})),
+    sb.from('profiles').select('id,hospital_id,role,status').neq('role','super_admin'),
+    sb.from('patients').select('id,hospital_id'),
+    sb.from('audit_logs').select('*').order('created_at',{ascending:false}).limit(8).then(r=>r).catch(()=>({data:[]}))
+  ]);
+  const hospitalsList = hospRes.data || [];
+  const subsList = subRes.data || [];
+  const staffList = (profRes.data || []).filter(p=>p.role!=='patient');
+  const patList = patRes.data || [];
+  const auditList = auditRes.data || [];
+  const today = new Date().toISOString().slice(0,10);
+
+  const activeSubs = subsList.filter(s=>s.status==='active' && (!s.end_date || s.end_date>=today));
+  const pendingSubs = subsList.filter(s=>s.status==='pending');
+  const subRevenue = subsList.filter(s=>s.status==='active'||s.status==='expired').reduce((sum,s)=>sum+Number(s.amount||0),0);
+
+  const cards = [
+    ['Total Hospitals', hospitalsList.length, icons.hospitals, true, `${hospitalsList.filter(h=>h.status==='active').length} active`],
+    ['Active Subscriptions', activeSubs.length, icons.subscriptions, false, `${pendingSubs.length} pending approval`],
+    ['Total Doctors & Staff', staffList.length, icons.doctors, false, `${staffList.filter(s=>s.role==='doctor').length} doctors`],
+    ['Subscription Revenue', '৳'+subRevenue.toLocaleString(), icons.finance, false, 'All hospital plans']
+  ];
+
+  const hospRowsHtml = hospitalsList.map(h => {
+    const hStaff = staffList.filter(s=>String(s.hospital_id)===String(h.id)).length;
+    const hPats = patList.filter(p=>String(p.hospital_id)===String(h.id)).length;
+    const hSub = subsList.find(s=>String(s.hospital_id)===String(h.id));
+    const subBadge = hSub
+      ? `<span class="pill ${hSub.status==='active'?'':(hSub.status==='pending'?'warn':'red')}">${esc(hSub.plan_name)} • ${esc(hSub.status)}${hSub.end_date?' ('+esc(hSub.end_date)+')':''}</span>`
+      : '<span class="pill info">No Plan Yet</span>';
+    return `<tr>
+      <td data-label="Hospital"><b>${esc(h.name)}</b><br><small style="color:var(--muted)">${esc(h.phone||h.email||'—')}</small></td>
+      <td data-label="Staff">${hStaff}</td>
+      <td data-label="Patients">${hPats}</td>
+      <td data-label="Subscription">${subBadge}</td>
+      <td data-label="Status"><span class="pill ${pillClass(h.status)}">${esc(h.status||'active')}</span></td>
+    </tr>`;
+  }).join('');
+
+  $('pageContent').innerHTML = `
+    <section class="dash-hero">
+      <div>
+        <h2>Good ${new Date().getHours()<12?'morning':new Date().getHours()<18?'afternoon':'evening'}, ${esc(profile.full_name.split(' ')[0])}!</h2>
+        <p>Super Admin Network Control · Manage all hospitals, admins &amp; subscriptions.</p>
+      </div>
+      <div class="dash-actions">
+        <div class="date-pill">${dateLabel()}</div>
+        <button type="button" class="btn light" data-go="hospitals">+ Hospitals</button>
+        <button type="button" class="btn" data-go="subscriptions">★ Subscriptions</button>
+      </div>
+    </section>
+
+    <div class="stats">${cards.map(([l,n,i,feat,sub])=>`<div class="stat ${feat?'featured':''}"><div class="stat-head">${l}<span class="stat-icon">${i}</span></div><strong>${n}</strong><small>${esc(sub)}</small></div>`).join('')}</div>
+
+    ${pendingSubs.length ? `
+    <section class="panel" style="border-color:rgba(245,158,11,.45)">
+      <div class="panel-head">
+        <div><h3>⏳ Pending Subscription Requests (${pendingSubs.length})</h3><div class="panel-sub">Submitted by Hospital Admins awaiting Super Admin approval</div></div>
+        <button type="button" class="btn light sm" data-go="subscriptions">Manage All</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Hospital</th><th>Plan</th><th>Amount</th><th>Method / Ref</th><th>Action</th></tr></thead>
+          <tbody>
+            ${pendingSubs.map(s=>{
+              const hName = hospitalsList.find(h=>String(h.id)===String(s.hospital_id))?.name || ('Hospital #'+s.hospital_id);
+              return `<tr>
+                <td data-label="Hospital"><b>${esc(hName)}</b></td>
+                <td data-label="Plan">${esc(s.plan_name)} (${esc(s.start_date||'')} → ${esc(s.end_date||'')})</td>
+                <td data-label="Amount"><b>৳${Number(s.amount||0).toLocaleString()}</b></td>
+                <td data-label="Method / Ref">${esc(s.payment_method||'—')} • ${esc(s.payment_reference||'—')}</td>
+                <td data-label="Action"><button type="button" class="btn sm" data-sa-approve="${s.id}">✓ Approve</button></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </section>` : ''}
+
+    <div class="content-grid">
+      <section class="panel">
+        <div class="panel-head">
+          <div><h3>Hospital Network Directory</h3><div class="panel-sub">${hospitalsList.length} registered hospital(s)</div></div>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="btn light sm" data-go="users">Users</button>
+            <button type="button" class="btn sm" data-go="hospitals">Manage Hospitals</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          ${hospitalsList.length ? `<table><thead><tr><th>Hospital</th><th>Staff</th><th>Patients</th><th>Subscription</th><th>Status</th></tr></thead><tbody>${hospRowsHtml}</tbody></table>` : '<div class="empty">No hospitals added yet.</div>'}
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-head">
+          <div><h3>Recent Audit Logs</h3><div class="panel-sub">Latest network activity</div></div>
+          <button type="button" class="btn light sm" data-go="audit_logs">All Logs</button>
+        </div>
+        <div class="alert-list">
+          ${auditList.length ? auditList.map(a=>`<div class="alert-item"><div><b>${esc(a.action)} • ${esc(a.table_name)}</b><div style="font-size:11.5px;color:var(--muted)">${esc(a.user_name||'User')} (${esc(a.user_role||'')})</div></div><small style="color:var(--muted)">${esc(new Date(a.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}))}</small></div>`).join('') : '<div class="empty">No recent audit logs.</div>'}
+        </div>
+      </section>
+    </div>`;
+
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openPage(b.dataset.go, true));
+  document.querySelectorAll('[data-sa-approve]').forEach(b=>b.onclick=async()=>{
+    const sid = b.dataset.saApprove;
+    const {error} = await sb.from('hospital_subscriptions').update({status:'active', approved_by:user.id}).eq('id', sid);
+    if(error){ toast(error.message, true); return; }
+    toast('Subscription approved & activated!');
+    await renderSuperAdminDashboard();
+  });
+
+  bindGlobalSearch(term=>{
+    const drop = $('globalSearchDrop');
+    if(!drop) return;
+    if(!term){ drop.innerHTML=''; drop.classList.add('hidden'); return; }
+    drop.classList.remove('hidden');
+    const matched = rankSearchRows(hospitalsList, term).slice(0,8);
+    drop.innerHTML = matched.length
+      ? `<div class="search-drop-group"><div class="search-drop-title">Hospitals (${matched.length})</div>` +
+        matched.map(h=>`<div class="search-drop-item" data-drop-page="hospitals"><div><b>${esc(h.name)}</b><small>${esc(h.phone||h.address||h.status)}</small></div><span class="pill info">Open</span></div>`).join('') + '</div>'
+      : '<div style="padding:12px;text-align:center;font-size:12px;color:var(--muted)">No matching hospitals found.</div>';
+    drop.onclick = e => {
+      if(e.target.closest('[data-drop-page]')){ drop.classList.add('hidden'); openPage('hospitals', true); }
+    };
+  });
+}
+
 async function dashboard(){
+  if(profile.role === 'super_admin') return renderSuperAdminDashboard();
   setPage('Dashboard','Hospital overview and daily activity');
   const counts={patients:0,appointments:0,doctors:0,beds:0};
   const hospitalFilter=q=>profile.role==='super_admin'?q:q.eq('hospital_id',profile.hospital_id);
@@ -2497,6 +2888,18 @@ async function modulePage(key,m){
         </div>
         <div id="posSummary" class="pos-summary"></div>
       </div>` : '';
+    const subCouponHtml = key==='subscriptions' ? `
+      <div id="subCouponBox" class="pos-box">
+        <div class="pos-head">
+          <b>🎟 Discount Coupon</b>
+          <span id="subCouponBadge" style="font-size:11.5px;color:var(--muted)">${profile.role==='hospital_admin'?'Price & dates are locked to plan':'Super Admin can also edit Amount directly'}</span>
+        </div>
+        <div style="display:flex;gap:8px">
+          <input id="subCouponCode" class="search" style="flex:1;text-transform:uppercase" placeholder="Enter coupon code (e.g. EID20)…">
+          <button type="button" class="btn light sm" id="applySubCouponBtn">Apply</button>
+        </div>
+        <div id="subCouponMsg" style="font-size:11.5px;margin-top:6px"></div>
+      </div>` : '';
     const rxHtml = key==='records' ? `
       <div id="rxBuilderBox" class="pos-box">
         <div class="pos-head">
@@ -2534,7 +2937,7 @@ async function modulePage(key,m){
         </div>
       </div>` : '';
     $('drawerBody').innerHTML=`
-      ${posHtml}${rxHtml}
+      ${posHtml}${rxHtml}${subCouponHtml}
       ${tpls.length ? `<div class="tpl-bar">${tpls.map((t,i)=>`<button type="button" class="tpl-chip" data-tpl="${i}">⚡ ${esc(t.label)}</button>`).join('')}</div>` : ''}
       <form id="recordForm">
         <input type="hidden" name="record_id">
@@ -2560,7 +2963,49 @@ async function modulePage(key,m){
     });
   }
 
+  let subBannerHtml = '';
+  if(key==='subscriptions'){
+    const plans = await loadSubscriptionPlans();
+    const plansCardsHtml = `
+      <section class="panel">
+        <div class="panel-head">
+          <div><h3>★ Subscription Plans</h3><div class="panel-sub">${profile.role==='super_admin'?'Configure Monthly / Quarterly / Yearly prices — Hospital Admins pick from these cards':'Choose a plan below and submit your payment TrxID'}</div></div>
+          ${profile.role==='super_admin'?'<div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn light sm" id="manageSubCouponsBtn">🎟 Manage Coupons</button><button type="button" class="btn light sm" id="manageSubPlansBtn">⚙ Set Plan Prices</button></div>':''}
+        </div>
+        <div class="sub-plans-grid">
+          ${plans.map((p,i)=>`
+            <div class="sub-plan-card ${i===1?'popular':''}">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                  <b style="font-size:15px">${esc(p.item_name)}</b>
+                  <span class="sub-plan-days">${esc(p.item_code||30)} Days</span>
+                </div>
+                <div class="sub-plan-price">৳${Number(p.default_price||0).toLocaleString()}</div>
+                <p style="font-size:12px;color:var(--muted);margin:6px 0 0">${esc(p.notes||'')}</p>
+              </div>
+              <button type="button" class="btn ${i===1?'':'light'} sm" data-pick-plan="${esc(p.item_name)}">${profile.role==='super_admin'?'Assign This Plan':'Subscribe / Renew'}</button>
+            </div>`).join('')}
+        </div>
+      </section>`;
+    if(profile.role==='hospital_admin'){
+      await checkHospitalSubscription();
+      const s = hospSubState.sub;
+      const dLeft = hospSubState.daysLeft;
+      subBannerHtml = `<section class="panel" style="border-color:${hospSubState.locked?'rgba(239,68,68,.5)':'rgba(56,189,248,.35)'}">
+        <div class="panel-head" style="margin-bottom:0">
+          <div>
+            <h3>${s ? `${esc(s.plan_name)} Plan — ${hospSubState.locked?'Expired / Inactive':'Active'}` : 'No Active Subscription Assigned'}</h3>
+            <div class="panel-sub">${s ? `Expires: ${esc(s.end_date||'—')} ${dLeft!=null?(dLeft>=0?`(${dLeft} day(s) remaining)`:`(Expired ${Math.abs(dLeft)} day(s) ago)`):''}` : 'Choose a plan below and submit your payment TrxID to activate.'}</div>
+          </div>
+          <button type="button" class="btn" id="reqRenewSubBtn">↻ Request / Renew Plan</button>
+        </div>
+      </section>` + plansCardsHtml;
+    } else {
+      subBannerHtml = plansCardsHtml;
+    }
+  }
   $('pageContent').innerHTML=`
+    ${subBannerHtml}
     <div class="section-title">
       <div><h2>${m.label}</h2><p>${m.desc}</p></div>
       <div class="toolbar">
@@ -2569,7 +3014,7 @@ async function modulePage(key,m){
         ${['payments','finance'].includes(key)?'<button type="button" class="btn light sm" id="dailyClosingBtn">📊 Daily Closing</button>':''}
         <button type="button" class="btn ghost sm" id="exportCsvBtn">⬇ CSV</button>
         <button type="button" class="btn ghost" id="refreshRows">↻ Refresh</button>
-        ${m.fields?`<button type="button" class="btn" id="openAddDrawer">+ Add ${esc(m.label.endsWith('s')?m.label.slice(0,-1):m.label)}</button>`:''}
+        ${(m.fields && !(key==='subscriptions' && profile.role==='hospital_admin'))?`<button type="button" class="btn" id="openAddDrawer">+ Add ${esc(m.label.endsWith('s')?m.label.slice(0,-1):m.label)}</button>`:''}
       </div>
     </div>
     <section class="panel">
@@ -2585,6 +3030,10 @@ async function modulePage(key,m){
       </div>
     </section>`;
 
+  if(key==='subscriptions' && profile.role==='hospital_admin' && hospSubState.locked && !subPopupShown){
+    subPopupShown = true;
+    setTimeout(()=>openHospitalAdminPlanPopup(), 120);
+  }
   if(m.fields){
     await fillSelects(key,m);
     if(key==='payments' && $('payScanInvBtn')){
@@ -2652,7 +3101,72 @@ async function modulePage(key,m){
       $('saveRecord').textContent='Save record';
       $('formMsg').textContent='';
     };
-    $('openAddDrawer').onclick=()=>{
+    if(key==='subscriptions'){
+      if($('manageSubPlansBtn')) $('manageSubPlansBtn').onclick = openManagePlansModal;
+      if($('manageSubCouponsBtn')) $('manageSubCouponsBtn').onclick = openManageCouponsModal;
+      const lockHospitalAdminFields = () => {
+        const f = $('recordForm');
+        if(!f) return;
+        const isHA = profile.role==='hospital_admin';
+        ['amount','start_date','end_date'].forEach(n=>{ if(f.elements[n]) f.elements[n].readOnly = isHA; });
+        if(f.elements.status) f.elements.status.disabled = isHA;
+      };
+      if($('applySubCouponBtn')){
+        $('applySubCouponBtn').onclick = async () => {
+          const code = ($('subCouponCode')?.value||'').trim().toUpperCase();
+          const msgEl = $('subCouponMsg');
+          if(!code){ toast('Enter a coupon code first.', true); return; }
+          const coupons = await loadSubCoupons();
+          const cpn = coupons.find(c=>String(c.item_name||'').toUpperCase()===code);
+          if(!cpn){
+            if(msgEl){ msgEl.textContent='Invalid or inactive coupon code.'; msgEl.style.color='var(--red)'; }
+            toast('Invalid coupon code.', true);
+            return;
+          }
+          const f = $('recordForm');
+          const planName = f?.elements.plan_name?.value || 'Monthly';
+          const plan = cachedSubPlans.find(p=>p.item_name===planName);
+          const basePrice = Number(plan?.default_price ?? f?.elements.amount?.value ?? 0);
+          const disc = cpn.item_code==='percent' ? Math.round(basePrice * (Number(cpn.default_price||0)/100)) : Number(cpn.default_price||0);
+          const finalAmt = Math.max(0, basePrice - disc);
+          if(f?.elements.amount) f.elements.amount.value = finalAmt;
+          if(f?.elements.notes){
+            const cleanNotes = f.elements.notes.value.replace(/\n?Coupon:.*$/gm,'').trim();
+            f.elements.notes.value = (cleanNotes ? cleanNotes + '\n' : '') + `Coupon: ${code} (-৳${disc})`;
+          }
+          if(msgEl){ msgEl.textContent=`Applied ${code}: -৳${disc.toLocaleString()} (Final: ৳${finalAmt.toLocaleString()})`; msgEl.style.color='var(--green)'; }
+          toast(`Coupon ${code} applied! Saved ৳${disc}`);
+        };
+      }
+      const openSubWithPlan = (planName) => {
+        $('recordForm').reset();
+        $('recordForm').elements.record_id.value='';
+        if($('subCouponCode')) $('subCouponCode').value='';
+        if($('subCouponMsg')) $('subCouponMsg').textContent='';
+        const todayStr = new Date().toISOString().slice(0,10);
+        if($('recordForm').elements.start_date) $('recordForm').elements.start_date.value = todayStr;
+        if($('recordForm').elements.plan_name && planName) $('recordForm').elements.plan_name.value = planName;
+        applyPlanToSubForm(planName || $('recordForm').elements.plan_name?.value || 'Monthly');
+        if($('recordForm').elements.status){
+          $('recordForm').elements.status.value = profile.role==='hospital_admin' ? 'pending' : 'active';
+        }
+        lockHospitalAdminFields();
+        $('saveRecord').textContent = profile.role==='hospital_admin' ? 'Submit Renewal Request' : 'Save Subscription';
+        $('formMsg').textContent='';
+        openDrawer(profile.role==='hospital_admin' ? 'Request / Renew Subscription' : 'Assign Hospital Subscription',
+          profile.role==='hospital_admin' ? 'Apply a coupon if you have one, then enter TrxID for Super Admin approval.' : 'Select hospital, give discount if needed, and confirm.');
+      };
+      document.querySelectorAll('[data-pick-plan]').forEach(b=>b.onclick=()=>openSubWithPlan(b.dataset.pickPlan));
+      if($('recordForm')?.elements.plan_name){
+        $('recordForm').elements.plan_name.addEventListener('change', e => {
+          applyPlanToSubForm(e.target.value);
+          if($('subCouponCode')) $('subCouponCode').value='';
+          if($('subCouponMsg')) $('subCouponMsg').textContent='';
+        });
+      }
+      if($('reqRenewSubBtn')) $('reqRenewSubBtn').onclick = () => openSubWithPlan('Monthly');
+    }
+    if($('openAddDrawer')) $('openAddDrawer').onclick=()=>{
       $('recordForm').reset();
       $('recordForm').elements.record_id.value='';
       if(key==='patients' && $('recordForm').elements.patient_number){
@@ -2812,6 +3326,11 @@ async function loadRows(key,m){
     return;
   }
   rows=data||[];
+  if(key==='subscriptions'&&rows.length){
+    const {data:hList}=await sb.from('hospitals').select('id,name');
+    const hMap=new Map((hList||[]).map(h=>[String(h.id),h.name]));
+    rows=rows.map(r=>({...r, hospital_id:hMap.get(String(r.hospital_id))||r.hospital_id, _raw_hospital_id:r.hospital_id}));
+  }
   if(key==='laboratory'&&rows.length){
     let pq=sb.from('patients').select('id,full_name,patient_number');
     if(profile.role!=='super_admin')pq=pq.eq('hospital_id',profile.hospital_id);
@@ -2894,6 +3413,8 @@ function renderRows(key,m){
                 ${key==='patients'&&r.phone?`<button type="button" class="btn wa sm" data-wa-p="${r.id}">WA</button>`:''}
                 ${key==='pharmacy'?`<button type="button" class="btn light sm" data-med-qr="${r.id}">QR</button>`:''}
                 ${key==='ot_records'?`<button type="button" class="btn light sm" data-bill-ot="${r.id}">Bill OT</button>`:''}
+                ${key==='subscriptions'&&profile.role==='super_admin'&&r.status!=='active'?`<button type="button" class="btn sm" data-sub-approve="${r.id}">✓ Approve</button>`:''}
+                ${key==='subscriptions'&&profile.role==='super_admin'?`<button type="button" class="btn light sm" data-sub-renew="${r.id}">+30d</button>`:''}
                 ${canPrintPad?`<button type="button" class="btn ghost sm" data-pad="${r.id}">${key==='records'?'Rx Print':'Print'}</button>`:''}
                 ${canClone?`<button type="button" class="btn ghost sm" data-clone="${r.id}">Clone</button>`:''}
                 <button type="button" class="btn light sm" data-edit="${r.id}">Edit</button>
@@ -2929,6 +3450,22 @@ function renderRows(key,m){
     if(r) printOfficialPad(key, r);
   });
   document.querySelectorAll('[data-clone]').forEach(b=>b.onclick=()=>editRow(b.dataset.clone, m, true));
+  document.querySelectorAll('[data-sub-approve]').forEach(b=>b.onclick=async()=>{
+    const {error}=await sb.from('hospital_subscriptions').update({status:'active',approved_by:user.id}).eq('id',b.dataset.subApprove);
+    if(error){toast(error.message,true);return;}
+    toast('Subscription approved & activated!');
+    await loadRows(key,m);
+  });
+  document.querySelectorAll('[data-sub-renew]').forEach(b=>b.onclick=async()=>{
+    const r = rows.find(x=>String(x.id)===String(b.dataset.subRenew));
+    if(!r) return;
+    const base = (r.end_date && r.end_date > new Date().toISOString().slice(0,10)) ? new Date(r.end_date) : new Date();
+    const nextEnd = new Date(base.getTime() + 30*86400000).toISOString().slice(0,10);
+    const {error}=await sb.from('hospital_subscriptions').update({status:'active',end_date:nextEnd,approved_by:user.id}).eq('id',r.id);
+    if(error){toast(error.message,true);return;}
+    toast('Extended subscription by 30 days (to ' + nextEnd + ')');
+    await loadRows(key,m);
+  });
   document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>deleteRow(m.table,b.dataset.del,key,m));
   document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editRow(b.dataset.edit,m,false));
 }
@@ -2939,7 +3476,8 @@ async function editRow(id,m,asClone=false){
   const form=$('recordForm');
   if(!form){toast('This directory is read-only.',true);return;}
   form.elements.record_id.value=asClone?'':row.id;
-  if(form.elements.hospital_id)form.elements.hospital_id.value=row.hospital_id||'';
+  if(form.elements.hospital_id)form.elements.hospital_id.value=row._raw_hospital_id||row.hospital_id||'';
+  if(key==='subscriptions' && form.elements.status) form.elements.status.disabled = (profile.role==='hospital_admin');
   for(const f of m.fields){
     const [n,,t]=f;
     const el=form.elements[n];
@@ -3003,6 +3541,14 @@ async function saveRecord(e,key,m){
     else if(['doctor','hospital_admin'].includes(profile.role))payload.requested_by=user.id;
   }
   if(key==='finance')payload.created_by=user.id;
+  if(key==='subscriptions'){
+    if(profile.role==='hospital_admin'){
+      payload.status = 'pending';
+      payload.requested_by = user.id;
+    } else if(profile.role==='super_admin' && payload.status==='active'){
+      payload.approved_by = user.id;
+    }
+  }
   if(key==='payments'){
     const {data:invoice}=await sb.from('invoices').select('patient_id').eq('id',payload.invoice_id).single();
     payload.patient_id=invoice?.patient_id;
