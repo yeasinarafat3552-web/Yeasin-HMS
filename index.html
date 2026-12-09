@@ -36,7 +36,7 @@
   --muted:#94a3b8;
   --line:rgba(255,255,255,.16);
   --line-soft:rgba(255,255,255,.08);
-  --glass-blur:blur(26px) saturate(180%);
+  --glass-blur:blur(12px) saturate(150%);
   --glass-edge:inset 0 1px 0 rgba(255,255,255,.26),inset 1px 0 0 rgba(255,255,255,.09),inset 0 -1px 0 rgba(0,0,0,.22);
   --green:#34d399;
   --orange:#fbbf24;
@@ -92,7 +92,7 @@ html[data-theme="light"] body{
     linear-gradient(145deg,#dbeafe 0%,#eff6ff 52%,#e0f2fe 100%);
 }
 button,input,select,textarea{font:inherit}
-button{cursor:pointer;border:0;transition:all .18s cubic-bezier(.4,0,.2,1)}
+button{cursor:pointer;border:0;transition:transform .14s ease,background-color .14s ease,opacity .14s ease}
 .hidden{display:none!important}
 
 /* Custom Brand Logo */
@@ -202,7 +202,7 @@ html[data-theme="light"] .auth-hosp-mobile .auth-hosp-btn{color:#0369a1;backgrou
 .input-wrap{position:relative;display:flex;align-items:center}
 .field input,.field select,.field textarea,.search{
   width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:11px;
-  background:var(--surface2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);outline:none;color:var(--ink);font-size:13.5px;transition:border-color .15s,box-shadow .15s;
+  background:var(--surface2);outline:none;color:var(--ink);font-size:13.5px;transition:border-color .15s,box-shadow .15s;
 }
 .field input:hover,.field select:hover,.field textarea:hover,.search:hover{border-color:#94a3b8}
 .field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:var(--accent);box-shadow:0 0 0 3.5px rgba(56,189,248,.22)}
@@ -250,9 +250,9 @@ html[data-theme="light"] .auth-hosp-mobile .auth-hosp-btn{color:#0369a1;backgrou
 .btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px -4px rgba(56,189,248,.58)}
 .btn:active{transform:translateY(0)}
 .btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
-.btn.light{background:var(--accent-soft);color:var(--accent-text);box-shadow:inset 0 1px 0 rgba(255,255,255,.15);border:1px solid rgba(56,189,248,.28);backdrop-filter:blur(12px)}
+.btn.light{background:var(--accent-soft);color:var(--accent-text);box-shadow:inset 0 1px 0 rgba(255,255,255,.15);border:1px solid rgba(56,189,248,.28)}
 .btn.light:hover{filter:brightness(.97);transform:none}
-.btn.ghost{background:var(--surface);border:1px solid var(--line);color:var(--ink2);box-shadow:none;backdrop-filter:blur(12px)}
+.btn.ghost{background:var(--surface);border:1px solid var(--line);color:var(--ink2);box-shadow:none}
 .btn.ghost:hover{background:var(--surface2);transform:none}
 .btn.danger{background:rgba(239,68,68,.1);color:#ef4444;box-shadow:none;border:1px solid rgba(239,68,68,.24)}
 .btn.danger:hover{background:rgba(239,68,68,.18);transform:none}
@@ -314,9 +314,24 @@ html[data-theme="light"] .auth-hosp-mobile .auth-hosp-btn{color:#0369a1;backgrou
 .top-left p{font-size:12px;color:var(--muted);margin:3px 0 0}
 .top-right{display:flex;align-items:center;gap:9px}
 
-.search-box{position:relative;display:flex;align-items:center}
-.search-box svg{position:absolute;left:12px;width:15px;height:15px;color:var(--muted);pointer-events:none}
-.search{width:min(250px,25vw);background:var(--surface);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:9px 34px 9px 36px;border-radius:11px;border:1px solid var(--line);font-size:13px;box-shadow:var(--shadow-sm)}
+.search-box{position:relative;display:flex;align-items:center;transition:width .22s ease,flex .22s ease}
+.search-box svg{position:absolute;left:12px;width:15px;height:15px;color:var(--muted);pointer-events:none;z-index:2}
+.search{width:min(220px,22vw);background:var(--surface);padding:9px 34px 9px 36px;border-radius:11px;border:1px solid var(--line);font-size:13px;box-shadow:var(--shadow-sm);transition:width .22s ease}
+.search-box.expanded .search,.search:focus{width:min(310px,30vw)}
+.search-drop{
+  position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:60;
+  background:var(--surface-solid);border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 20px 44px rgba(2,6,23,.42);padding:10px;max-height:62vh;overflow-y:auto
+}
+.search-drop-group{margin-bottom:8px}
+.search-drop-group:last-child{margin-bottom:0}
+.search-drop-title{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);padding:4px 8px}
+.search-drop-item{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:8px 10px;border-radius:10px;cursor:pointer;font-size:12.5px;color:var(--ink)
+}
+.search-drop-item:hover{background:var(--accent-soft)}
+.search-drop-item small{display:block;font-size:11px;color:var(--muted)}
 .kbd{position:absolute;right:10px;font-size:10px;font-weight:700;color:var(--muted);background:var(--surface2);border:1px solid var(--line);padding:2px 6px;border-radius:6px;pointer-events:none}
 
 .icon-btn{
@@ -410,7 +425,7 @@ html[data-theme="light"] .auth-hosp-mobile .auth-hosp-btn{color:#0369a1;backgrou
 .quick small{display:block;color:var(--muted);font-size:10.5px}
 
 /* Tables & Pills */
-.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px;background:var(--surface2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px;background:var(--surface2)}
 table{width:100%;border-collapse:collapse;min-width:560px}
 th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line-soft);font-size:12.5px}
 th{font-size:10.5px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;background:var(--surface2);font-weight:700}
@@ -533,9 +548,15 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
   .top-left{flex:1;min-width:0}
   .top-left h1{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .top-left p{display:none}
-  .top-right{width:100%;order:3;justify-content:space-between;gap:8px}
-  .top-right .search-box{flex:1}
-  .top-right .search{width:100%;padding:9px 12px 9px 34px}
+  .top-right{width:100%;order:3;justify-content:space-between;gap:7px;flex-wrap:wrap}
+  .top-right .search-box{width:40px;height:40px;flex:0 0 40px;overflow:hidden;border-radius:11px;cursor:pointer}
+  .top-right .search-box svg{left:12px}
+  .top-right .search-box .search{width:40px;height:40px;padding:0;color:transparent;cursor:pointer;text-indent:999px}
+  .top-right .search-box .search::placeholder{color:transparent}
+  .top-right .search-box.expanded{flex:1 1 100%;width:100%;height:auto;order:10;overflow:visible}
+  .top-right .search-box.expanded .search{width:100%;height:auto;padding:9px 12px 9px 36px;color:var(--ink);cursor:text;text-indent:0}
+  .top-right .search-box.expanded .search::placeholder{color:var(--muted)}
+  .topbar,.panel,.stat,.mobile-nav{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
   .kbd{display:none}
   .user-chip{padding:3px}
   .user-chip .meta{display:none}
@@ -554,7 +575,7 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
   table,thead,tbody,th,td,tr{display:block;min-width:0}
   thead{display:none}
   tbody{display:grid;gap:10px}
-  tbody tr{background:var(--surface);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow-sm)}
+  tbody tr{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow-sm)}
   tbody td{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line-soft);text-align:right;font-size:12.5px}
   tbody td:last-child{border-bottom:0;padding-top:10px}
   tbody td:before{content:attr(data-label);font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;text-align:left;flex-shrink:0}
@@ -734,9 +755,9 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
         </div>
       </div>
       <div class="top-right">
-        <div class="search-box">
+        <div class="search-box" id="globalSearchBox">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input id="globalSearch" type="search" class="search" placeholder="Search records…">
+          <input id="globalSearch" type="search" class="search" placeholder="Search records…" autocomplete="off">
           <span class="kbd">/</span>
         </div>
         <button type="button" class="btn light sm" id="scanQrBtn" title="Scan Patient Barcode / QR">
@@ -763,6 +784,7 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
           <div class="meta"><b id="userName">User</b><small id="userRole">Role</small></div>
         </div>
       </div>
+      <div id="globalSearchDrop" class="search-drop hidden"></div>
     </header>
     <div id="pageContent"></div>
   </main>
@@ -1735,9 +1757,23 @@ async function login(e){
 function bindGlobalSearch(handler){
   const input=$('globalSearch');
   if(!input)return;
-  input.oninput=e=>{
-    handler(String(e.target.value||'').trim().toLowerCase());
-  };
+  const run = () => handler(String(input.value||'').trim().toLowerCase());
+  input.oninput = run;
+  input.onsearch = run;
+}
+
+if($('globalSearchBox') && $('globalSearch')){
+  const box = $('globalSearchBox');
+  const inp = $('globalSearch');
+  const expand = () => { box.classList.add('expanded'); inp.focus(); };
+  box.addEventListener('click', expand);
+  inp.addEventListener('focus', () => box.classList.add('expanded'));
+  document.addEventListener('click', e => {
+    if(!e.target.closest('.topbar')){
+      $('globalSearchDrop')?.classList.add('hidden');
+      if(!inp.value.trim()) box.classList.remove('expanded');
+    }
+  });
 }
 
 function rankSearchRows(data,term){
@@ -1762,6 +1798,8 @@ async function openPage(key, pushHistory = true){
   closeSidebar();
   closeDrawer();
   if($('globalSearch')) $('globalSearch').value = '';
+  $('globalSearchBox')?.classList.remove('expanded');
+  $('globalSearchDrop')?.classList.add('hidden');
 
   if(pushHistory){
     history.pushState({page:key}, '', '#' + key);
@@ -2000,74 +2038,68 @@ async function dashboard(){
   };
 
   let dashboardSearchRun = 0;
-  $('dashboardRecentTable').insertAdjacentHTML('afterend','<div id="dashboardSearchResults"></div>');
+  let dashSearchCache = null;
 
   bindGlobalSearch(async term=>{
     const run = ++dashboardSearchRun;
     const filteredRecent = (recent||[]).filter(r=>JSON.stringify(r).toLowerCase().includes(term));
     $('dashboardRecentTable').innerHTML = appointmentTable(filteredRecent);
 
-    const output = $('dashboardSearchResults');
-    if(!term){output.innerHTML='';return;}
-    output.innerHTML='<div class="panel" style="margin-top:12px"><p style="font-size:12px;color:var(--muted);margin:0">Searching records...</p></div>';
+    const drop = $('globalSearchDrop');
+    if(!drop) return;
+    if(!term){ drop.innerHTML=''; drop.classList.add('hidden'); return; }
+    drop.classList.remove('hidden');
 
-    async function getRecords(table, page, extraFilter){
-      let q=sb.from(table).select('*').limit(1000);
-      if(profile.role!=='super_admin') q=q.eq('hospital_id',profile.hospital_id);
-      if(extraFilter) q=extraFilter(q);
-      const {data,error}=await q;
-      if(error) return {page, rows:[], error:error.message};
-      return {page, rows:data||[], error:null};
+    if(!dashSearchCache){
+      drop.innerHTML='<div style="padding:10px;font-size:12px;color:var(--muted)">Searching records…</div>';
+      async function getRecords(table, page, cols, extraFilter){
+        let q=sb.from(table).select(cols).limit(500);
+        if(profile.role!=='super_admin') q=q.eq('hospital_id',profile.hospital_id);
+        if(extraFilter) q=extraFilter(q);
+        const {data,error}=await q;
+        if(error) return {page, rows:[], error:error.message};
+        return {page, rows:data||[], error:null};
+      }
+      const allowedPatIds = profile.role==='doctor' ? await getDoctorAllowedPatientIds() : null;
+      const jobs=[
+        getRecords('patients','patients','id,full_name,patient_number,phone', q=>{
+          if(allowedPatIds) return allowedPatIds.length ? q.in('id', allowedPatIds) : q.eq('id', -1);
+          return q;
+        }),
+        getRecords('profiles','doctors','id,full_name,email,phone,status', q=>q.eq('role','doctor')),
+        getRecords('appointments','appointments','id,patient_id,appointment_date,status,reason', q=>{
+          if(profile.role==='doctor') return q.eq('doctor_id',user.id);
+          return q;
+        }),
+        getRecords('beds','beds','id,bed_number,ward,bed_type,status')
+      ];
+      if(profile.role==='patient'){
+        const {data:p}=await sb.from('patients').select('id').eq('user_id',user.id).maybeSingle();
+        jobs[2]=getRecords('appointments','appointments','id,patient_id,appointment_date,status,reason', q=>q.eq('patient_id',p?p.id:-1));
+      }
+      dashSearchCache = await Promise.all(jobs);
+      if(run!==dashboardSearchRun) return;
     }
-
-    const jobs=[
-      getRecords('patients','patients'),
-      getRecords('profiles','doctors',q=>q.eq('role','doctor')),
-      getRecords('appointments','appointments',q=>{
-        if(profile.role==='doctor') return q.eq('doctor_id',user.id);
-        return q;
-      }),
-      getRecords('beds','beds')
-    ];
-
-    if(profile.role==='patient'){
-      const {data:p}=await sb.from('patients').select('id').eq('user_id',user.id).maybeSingle();
-      jobs[2]=getRecords('appointments','appointments',q=>q.eq('patient_id',p?p.id:-1));
-    }
-
-    const results=await Promise.all(jobs);
-    if(run!==dashboardSearchRun) return;
 
     const labels={patients:'Patients',doctors:'Doctors',appointments:'Appointments',beds:'Beds'};
     let html='';
-
-    for(const result of results){
-      const matched=rankSearchRows(result.rows,term);
-      if(result.error){html+=`<p class="empty">${esc(labels[result.page])}: ${esc(result.error)}</p>`;continue;}
+    for(const result of dashSearchCache){
+      const matched=rankSearchRows(result.rows,term).slice(0,6);
       if(!matched.length) continue;
-
-      html+=`
-        <section class="panel" style="margin-top:14px">
-          <div class="panel-head"><h3>${labels[result.page]} (${matched.length})</h3></div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Record</th><th>Details</th><th>Action</th></tr></thead>
-              <tbody>
-                ${matched.map(r=>{
-                  const name=r.full_name||r.patient_name||r.name||r.title||r.id||'Record';
-                  const details=[r.email,r.phone,r.status,r.appointment_date,r.date,r.bed_number].filter(Boolean).join(' • ');
-                  return `<tr><td data-label="Record"><b>${esc(String(name))}</b></td><td data-label="Details">${esc(String(details||'-'))}</td><td data-label="Action"><button type="button" class="btn light sm" data-dashboard-page="${result.page}">Open</button></td></tr>`;
-                }).join('')}
-              </tbody>
-            </table>
-          </div>
-        </section>`;
+      html+=`<div class="search-drop-group"><div class="search-drop-title">${labels[result.page]} (${matched.length})</div>` +
+        matched.map(r=>{
+          const name=r.full_name||r.bed_number||r.reason||('Record #'+r.id);
+          const details=[r.patient_number,r.phone,r.email,r.ward,r.status,r.appointment_date].filter(Boolean).join(' • ');
+          const patAttr = result.page==='patients' ? `data-drop-pat="${esc(r.id)}"` : `data-drop-page="${result.page}"`;
+          return `<div class="search-drop-item" ${patAttr}><div><b>${esc(String(name))}</b><small>${esc(String(details||'Open'))}</small></div><span class="pill info">${result.page==='patients'?'View 360°':'Open'}</span></div>`;
+        }).join('') + `</div>`;
     }
-
-    output.innerHTML=html||'<div class="panel" style="margin-top:12px"><div class="empty">No matching records found.</div></div>';
-    output.onclick=e=>{
-      const btn=e.target.closest('[data-dashboard-page]');
-      if(btn) openPage(btn.dataset.dashboardPage, true);
+    drop.innerHTML = html || '<div style="padding:12px;text-align:center;font-size:12px;color:var(--muted)">No matching records found.</div>';
+    drop.onclick = e => {
+      const patEl = e.target.closest('[data-drop-pat]');
+      if(patEl){ drop.classList.add('hidden'); lookupAndOpenPatientHub(patEl.dataset.dropPat); return; }
+      const pageEl = e.target.closest('[data-drop-page]');
+      if(pageEl){ drop.classList.add('hidden'); openPage(pageEl.dataset.dropPage, true); }
     };
   });
 
