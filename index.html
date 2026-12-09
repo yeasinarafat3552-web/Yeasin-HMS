@@ -497,7 +497,16 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
 
 /* QR & Print Styles */
 #qrReader{width:100%;border-radius:14px;overflow:hidden;background:#000;min-height:220px}
-.print-pad{background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:14px;padding:22px}
+.print-pad{position:relative;overflow:hidden;background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:14px;padding:22px}
+.print-pad>*:not(.pad-watermark){position:relative;z-index:1}
+.pad-watermark{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:0;font:800 32px Manrope,sans-serif;color:rgba(15,23,42,.065);text-transform:uppercase;letter-spacing:2px;transform:rotate(-26deg);text-align:center;padding:20px;line-height:1.25;user-select:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printArea table{width:100%!important;border-collapse:collapse!important;display:table!important;background:transparent!important}
+#printArea thead{display:table-header-group!important}
+#printArea tbody{display:table-row-group!important}
+#printArea tr{display:table-row!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+#printArea th,#printArea td{display:table-cell!important;color:#0f172a!important;text-align:left!important;padding:6px 8px!important;border-bottom:1px solid #cbd5e1!important;font-size:12px!important}
+#printArea th{font-weight:800!important;color:#334155!important;background:#f8fafc!important}
+#printArea td:before{display:none!important;content:none!important}
 .print-pad-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border-bottom:2px solid #059669;padding-bottom:14px;margin-bottom:16px}
 .print-pad-head h2{margin:0;font:800 19px Manrope,sans-serif;color:#063d35}
 .print-pad-head p{margin:3px 0 0;font-size:11.5px;color:#475569}
@@ -524,10 +533,23 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
 
 .mobile-nav{display:none}
 
+@page{size:auto;margin:10mm}
 @media print{
-  body *{visibility:hidden!important}
-  #printArea,#printArea *{visibility:visible!important}
-  #printArea{position:fixed!important;left:0;top:0;width:100%;border:0!important;padding:16px!important;box-shadow:none!important}
+  html,body{background:#fff!important;color:#0f172a!important;margin:0!important;padding:0!important;height:auto!important;overflow:visible!important}
+  body > *:not(#appModal){display:none!important}
+  #appModal{position:static!important;display:block!important;background:#fff!important;padding:0!important;margin:0!important;inset:auto!important;backdrop-filter:none!important}
+  #appModal .modal-card{position:static!important;width:100%!important;max-width:100%!important;max-height:none!important;overflow:visible!important;border:0!important;box-shadow:none!important;background:#fff!important;padding:0!important;margin:0!important;backdrop-filter:none!important}
+  #appModal .modal-head,#appModal .modal-foot{display:none!important}
+  #appModal .modal-body{padding:0!important;margin:0!important;overflow:visible!important}
+  #printArea{position:static!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;border:0!important;padding:6px!important;margin:0!important;box-shadow:none!important;background:#fff!important;color:#0f172a!important;overflow:visible!important;page-break-inside:avoid}
+  #printArea *{max-width:100%!important;box-sizing:border-box!important;word-break:break-word!important;overflow-wrap:anywhere!important}
+  #printArea .print-pad-head{flex-wrap:wrap!important}
+  #printArea .pad-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #printArea svg{max-width:185px!important;height:auto!important}
+  #printArea .qr-mini img,#printArea .qr-mini canvas{width:56px!important;height:56px!important}
+  #printArea table{width:100%!important;table-layout:fixed!important}
+  #printArea.thermal-pad{width:76mm!important;max-width:76mm!important;margin:0 auto!important}
+  #printArea.thermal-pad .pad-grid{grid-template-columns:1fr!important}
 }
 
 @media(max-width:1080px){
@@ -1155,17 +1177,23 @@ function renderBarcodeInto(elId, codeText){
   const el = $(elId);
   if(!el) return;
   const val = String(codeText || 'YHMS');
+  el.innerHTML = `<svg id="${elId}_svg"></svg><div id="${elId}_qr" class="qr-mini"></div>`;
   if(window.JsBarcode){
-    el.innerHTML = `<svg id="${elId}_svg"></svg>`;
     try{
       JsBarcode('#'+elId+'_svg', val, {
-        format:'CODE128', width:1.7, height:46, displayValue:true,
-        fontSize:11, margin:4, background:'#ffffff', lineColor:'#0f172a'
+        format:'CODE128', width:1.28, height:68, displayValue:true,
+        fontSize:10, margin:4, background:'#ffffff', lineColor:'#000000'
       });
-      return;
+    }catch(e){}
+  } else {
+    el.querySelector('svg').outerHTML = `<div style="font-family:monospace;font-weight:800;font-size:11px;padding:4px 8px;border:1px solid #0f172a;color:#0f172a">${esc(val)}</div>`;
+  }
+  const qrEl = $(elId+'_qr');
+  if(qrEl && window.QRCode){
+    try{
+      new QRCode(qrEl, {text:val, width:56, height:56, colorDark:'#000000', colorLight:'#ffffff', correctLevel:QRCode.CorrectLevel.M});
     }catch(e){}
   }
-  el.innerHTML = `<div style="font-family:monospace;font-weight:800;font-size:12px;padding:6px 10px;border:1px solid #0f172a;color:#0f172a">${esc(val)}</div>`;
 }
 
 async function getDoctorAllowedPatientIds(){
@@ -1262,6 +1290,7 @@ async function printPatientCard(patient){
     wide:true,
     bodyHtml:`
       <div id="printArea" class="print-pad">
+        <div class="pad-watermark">${esc(hospital?.name || 'Yeasin HMS')}</div>
         <div class="print-pad-head">
           <div>
             <h2>${esc(hospital?.name || 'Yeasin HMS')}</h2>
@@ -1286,6 +1315,7 @@ async function printPatientCard(patient){
           <span>Printed: ${esc(new Date().toLocaleString())}</span>
           <span class="sig-line">Reception / Authorized</span>
         </div>
+        <div style="text-align:center;font-size:10px;color:#64748b;margin-top:12px;padding-top:6px;border-top:1px dashed #cbd5e1">Yeasin HMS — Hospital Management</div>
       </div>`,
     buttons:[
       {label:'WhatsApp', variant:'wa', onClick:()=>{
@@ -1349,6 +1379,7 @@ async function printOfficialPad(type, row){
     wide:true,
     bodyHtml:`
       <div id="printArea" class="print-pad">
+        <div class="pad-watermark">${esc(hospital?.name || 'Yeasin HMS')}</div>
         <div class="print-pad-head">
           <div>
             <h2>${esc(hospital?.name || 'Yeasin HMS')}</h2>
@@ -1368,6 +1399,7 @@ async function printOfficialPad(type, row){
           <span>Issued by: ${esc(profile.full_name)}</span>
           <span class="sig-line">Authorized Signature</span>
         </div>
+        <div style="text-align:center;font-size:10px;color:#64748b;margin-top:12px;padding-top:6px;border-top:1px dashed #cbd5e1">Yeasin HMS — Hospital Management</div>
       </div>`,
     buttons:[
       ...(p?.phone?[{label:'WhatsApp', variant:'wa', onClick:()=>{
@@ -1429,7 +1461,7 @@ function openQrScanner(onScan){
       qrScanner = new Html5Qrcode('qrReader');
       qrScanner.start(
         {facingMode:'environment'},
-        {fps:10, qrbox:{width:210, height:210}},
+        {fps:12, qrbox:{width:250, height:120}, aspectRatio:1.77},
         decoded => handleCode(decoded),
         ()=>{}
       ).catch(()=>{
