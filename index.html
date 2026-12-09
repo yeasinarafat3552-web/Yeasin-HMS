@@ -1,68 +1,95 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#063d35">
+<meta name="theme-color" content="#0b111b">
 <title>Yeasin HMS — Hospital Management</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23059669'/%3E%3Cstop offset='55%25' stop-color='%230d9488'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='4' y='4' width='56' height='56' rx='13' fill='none' stroke='%23ffffff' stroke-opacity='0.24' stroke-width='1.5'/%3E%3Cpath d='M27 15h10v12h12v10H37v12H27V37H15V27h12z' fill='%23fff'/%3E%3Cpath d='M18 32h7l3-6 4 12 3-6h11' fill='none' stroke='%230d9488' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='glassBg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23263547'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3ClinearGradient id='iceRim' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.75'/%3E%3Cstop offset='50%25' stop-color='%237dd3fc' stop-opacity='0.45'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8' stop-opacity='0.25'/%3E%3C/linearGradient%3E%3ClinearGradient id='iceGlow' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='100%25' stop-color='%237dd3fc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23glassBg)'/%3E%3Crect x='2.5' y='2.5' width='59' height='59' rx='15.5' fill='none' stroke='url(%23iceRim)' stroke-width='2'/%3E%3Cpath d='M16 41c-3 0-4-4-1-6l8-5' fill='none' stroke='%237dd3fc' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M16 41c4 5 11 5 15 0l2-4 2.5 6 2.5-7 2 3h7' fill='none' stroke='%2338bdf8' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M36 22v-4c0-3 2-5 5-5h6' fill='none' stroke='%237dd3fc' stroke-width='2.1' stroke-linecap='round'/%3E%3Ccircle cx='49' cy='13' r='3.5' fill='none' stroke='%237dd3fc' stroke-width='2'/%3E%3Ccircle cx='49' cy='13' r='1.4' fill='%23e0f2fe'/%3E%3Ctext x='32' y='35' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='15.5' letter-spacing='0.6' fill='url(%23iceGlow)'%3EYHMS%3C/text%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --side-bg:linear-gradient(180deg,#05352e 0%,#08473d 55%,#0b584b 100%);
-  --side-border:rgba(255,255,255,.08);
-  --accent:#059669;
-  --accent2:#0d9488;
-  --accent-soft:#ecfdf5;
-  --accent-text:#047857;
-  --cyan:#0ea5e9;
-  --bg:#f2f6f5;
-  --surface:#ffffff;
-  --surface2:#f8fbfa;
-  --ink:#0f2420;
-  --ink2:#334e48;
-  --muted:#647c76;
-  --line:#e1ebe7;
-  --line-soft:#edf3f1;
-  --green:#10b981;
-  --orange:#f59e0b;
-  --red:#ef4444;
-  --shadow-sm:0 1px 2px rgba(5,53,46,.04),0 4px 12px rgba(5,53,46,.03);
-  --shadow:0 10px 28px -6px rgba(5,53,46,.07),0 4px 10px -2px rgba(5,53,46,.03);
-  --shadow-lg:0 22px 48px -12px rgba(5,53,46,.16);
-  --radius:18px;
+  --side-bg:linear-gradient(165deg,rgba(46,54,68,.52) 0%,rgba(22,28,38,.64) 100%);
+  --side-border:rgba(255,255,255,.16);
+  --side-ink:#f8fafc;
+  --side-muted:#cbd5e1;
+  --side-label:#7dd3fc;
+  --accent:#38bdf8;
+  --accent2:#0284c7;
+  --accent-soft:rgba(56,189,248,.16);
+  --accent-text:#7dd3fc;
+  --cyan:#38bdf8;
+  --bg:#0b1019;
+  --surface:rgba(36,43,56,.46);
+  --surface2:rgba(52,61,78,.38);
+  --surface-solid:#18202c;
+  --ink:#f8fafc;
+  --ink2:#e2e8f0;
+  --muted:#94a3b8;
+  --line:rgba(255,255,255,.16);
+  --line-soft:rgba(255,255,255,.08);
+  --glass-blur:blur(26px) saturate(180%);
+  --glass-edge:inset 0 1px 0 rgba(255,255,255,.26),inset 1px 0 0 rgba(255,255,255,.09),inset 0 -1px 0 rgba(0,0,0,.22);
+  --green:#34d399;
+  --orange:#fbbf24;
+  --red:#f87171;
+  --shadow-sm:0 6px 20px rgba(0,0,0,.28);
+  --shadow:0 16px 40px -8px rgba(0,0,0,.48);
+  --shadow-lg:0 28px 64px -12px rgba(0,0,0,.68);
+  --radius:22px;
 }
-html[data-theme="dark"]{
-  --side-bg:linear-gradient(180deg,#080d10 0%,#0c1419 100%);
-  --side-border:#1b262d;
-  --accent:#10b981;
-  --accent2:#14b8a6;
-  --accent-soft:rgba(16,185,129,.14);
-  --accent-text:#34d399;
-  --bg:#090d10;
-  --surface:#11171b;
-  --surface2:#161e24;
-  --ink:#eef5f3;
-  --ink2:#cbd9d5;
-  --muted:#859b95;
-  --line:#1e2a31;
-  --line-soft:#192329;
-  --shadow-sm:0 1px 3px rgba(0,0,0,.25);
-  --shadow:0 10px 28px -6px rgba(0,0,0,.45);
-  --shadow-lg:0 22px 48px -12px rgba(0,0,0,.65);
+html[data-theme="light"]{
+  --side-bg:linear-gradient(165deg,rgba(255,255,255,.68) 0%,rgba(235,245,255,.58) 100%);
+  --side-border:rgba(255,255,255,.78);
+  --side-ink:#0f172a;
+  --side-muted:#475569;
+  --side-label:#0284c7;
+  --accent:#0284c7;
+  --accent2:#0369a1;
+  --accent-soft:rgba(14,165,233,.13);
+  --accent-text:#0369a1;
+  --bg:#dce9f7;
+  --surface:rgba(255,255,255,.56);
+  --surface2:rgba(244,249,255,.52);
+  --surface-solid:#f1f7fe;
+  --ink:#0f172a;
+  --ink2:#334155;
+  --muted:#64748b;
+  --line:rgba(255,255,255,.72);
+  --line-soft:rgba(15,23,42,.07);
+  --glass-edge:inset 0 1.5px 0 rgba(255,255,255,.92),inset 1px 0 0 rgba(255,255,255,.55);
+  --shadow-sm:0 4px 16px rgba(15,35,66,.06);
+  --shadow:0 14px 36px -6px rgba(15,35,66,.11);
+  --shadow-lg:0 24px 56px -12px rgba(15,35,66,.18);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{
-  margin:0;background:var(--bg);color:var(--ink);
+  margin:0;background-color:var(--bg);color:var(--ink);
+  background-image:
+    radial-gradient(circle at 14% 16%,rgba(56,189,248,.22),transparent 38%),
+    radial-gradient(circle at 84% 18%,rgba(99,102,241,.18),transparent 42%),
+    radial-gradient(circle at 72% 82%,rgba(14,165,233,.16),transparent 40%),
+    radial-gradient(circle at 22% 84%,rgba(45,212,191,.12),transparent 38%),
+    linear-gradient(145deg,#070b12 0%,#0e1726 52%,#0a111c 100%);
+  background-attachment:fixed;
   font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
-  -webkit-font-smoothing:antialiased;transition:background .2s,color .2s;
+  -webkit-font-smoothing:antialiased;transition:background-color .25s,color .25s;
+}
+html[data-theme="light"] body{
+  background-image:
+    radial-gradient(circle at 14% 16%,rgba(56,189,248,.34),transparent 42%),
+    radial-gradient(circle at 86% 20%,rgba(129,140,248,.24),transparent 44%),
+    radial-gradient(circle at 74% 84%,rgba(45,212,191,.22),transparent 42%),
+    linear-gradient(145deg,#dbeafe 0%,#eff6ff 52%,#e0f2fe 100%);
 }
 button,input,select,textarea{font:inherit}
 button{cursor:pointer;border:0;transition:all .18s cubic-bezier(.4,0,.2,1)}
@@ -71,48 +98,101 @@ button{cursor:pointer;border:0;transition:all .18s cubic-bezier(.4,0,.2,1)}
 /* Custom Brand Logo */
 .brand{display:inline-flex;align-items:center;gap:12px;font:800 20px Manrope,sans-serif;letter-spacing:-.6px;user-select:none}
 .brand-logo{
-  width:42px;height:42px;border-radius:13px;flex-shrink:0;position:relative;display:grid;place-items:center;
-  background:linear-gradient(135deg,#059669 0%,#0d9488 55%,#0ea5e9 100%);
-  box-shadow:0 8px 20px -4px rgba(5,150,105,.45),inset 0 1px 1px rgba(255,255,255,.35);
+  width:54px;height:54px;border-radius:15px;flex-shrink:0;position:relative;display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 25%,rgba(56,189,248,.22),rgba(8,15,29,.94) 72%);
+  border:1.5px solid rgba(125,211,252,.58);
+  box-shadow:0 10px 26px -6px rgba(56,189,248,.48),inset 0 1.5px 1px rgba(255,255,255,.42),inset 0 -1px 2px rgba(56,189,248,.28);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
 }
-.brand-logo:after{content:'';position:absolute;inset:2px;border-radius:11px;border:1px solid rgba(255,255,255,.22);pointer-events:none}
-.brand-logo svg{width:24px;height:24px;display:block}
+.brand-logo:after{content:'';position:absolute;inset:2px;border-radius:12px;border:1px solid rgba(255,255,255,.18);pointer-events:none}
+.brand-logo svg{width:42px;height:42px;display:block;filter:drop-shadow(0 1px 6px rgba(56,189,248,.5))}
 .brand-text{display:flex;align-items:center;gap:6px;line-height:1}
-.brand-text span{background:linear-gradient(135deg,#34d399,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand-light .brand-text span{background:linear-gradient(135deg,#059669,#0ea5e9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-text span{background:linear-gradient(135deg,#e0f2fe,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-light .brand-text span{background:linear-gradient(135deg,#0284c7,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* Auth Screen */
-.auth{min-height:100vh;display:grid;grid-template-columns:1.08fr .92fr;background:var(--surface)}
+.auth{min-height:100vh;display:grid;grid-template-columns:1.08fr .92fr;background:transparent}
 .auth-art{
   background:
-    radial-gradient(circle at 18% 20%,rgba(16,185,129,.28),transparent 42%),
-    radial-gradient(circle at 85% 82%,rgba(14,165,233,.22),transparent 45%),
-    linear-gradient(150deg,#03231e 0%,#063d35 52%,#0a594c 100%);
+    radial-gradient(circle at 18% 20%,rgba(56,189,248,.22),transparent 44%),
+    radial-gradient(circle at 85% 82%,rgba(99,102,241,.18),transparent 46%),
+    linear-gradient(155deg,rgba(22,30,44,.74) 0%,rgba(13,19,30,.82) 100%);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
   color:white;padding:44px 52px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;
+  border-right:1px solid rgba(255,255,255,.14);
 }
 .auth-art:before{
   content:'';position:absolute;inset:0;
-  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
   background-size:44px 44px;mask-image:radial-gradient(circle at center,black 40%,transparent 85%);pointer-events:none;
 }
-.auth-art-bg{position:absolute;right:-60px;bottom:-60px;width:420px;height:420px;opacity:.08;pointer-events:none}
+.auth-art-bg{position:absolute;right:-60px;bottom:-60px;width:420px;height:420px;opacity:.07;pointer-events:none}
 .auth-hero{position:relative;z-index:1;margin:auto 0}
 .auth-badge{
   display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;
-  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);
-  font-size:12px;font-weight:600;color:#a7f3d0;backdrop-filter:blur(8px);margin-bottom:22px;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);
+  font-size:12px;font-weight:600;color:#bae6fd;backdrop-filter:blur(14px);margin-bottom:22px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
 }
-.auth-badge i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;display:block}
+.auth-badge i{width:7px;height:7px;border-radius:50%;background:#38bdf8;box-shadow:0 0 12px #38bdf8;display:block}
 .auth-art h1{font:800 clamp(34px,4vw,52px) Manrope,sans-serif;line-height:1.08;letter-spacing:-1.4px;max-width:560px;margin:0 0 16px}
-.auth-art h1 em{font-style:normal;background:linear-gradient(120deg,#6ee7b7,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
-.auth-art p{color:#d1fae5;opacity:.86;line-height:1.75;max-width:470px;font-size:15px;margin:0}
+.auth-art h1 em{font-style:normal;background:linear-gradient(120deg,#e0f2fe,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.auth-art p{color:#cbd5e1;opacity:.9;line-height:1.75;max-width:470px;font-size:15px;margin:0}
 .auth-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;position:relative;z-index:1;margin-top:32px}
-.auth-feat{padding:14px 15px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);backdrop-filter:blur(8px)}
-.auth-feat b{display:block;font-size:12px;color:#fff;margin-bottom:4px}
-.auth-feat span{font-size:11px;color:#a7f3d0;opacity:.8;line-height:1.4;display:block}
+.auth-feat{padding:14px 15px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.auth-feat b{display:block;font-size:12px;color:#f8fafc;margin-bottom:4px}
+.auth-feat span{font-size:11px;color:#bae6fd;opacity:.85;line-height:1.4;display:block}
+.auth-hosp-card{
+  position:relative;z-index:1;margin-top:22px;padding:16px 18px;border-radius:18px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);
+  box-shadow:0 12px 30px -8px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.24);
+}
+.auth-hosp-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.auth-hosp-name{font:800 15px Manrope,sans-serif;color:#f8fafc;letter-spacing:-.2px;display:flex;align-items:center;gap:8px}
+.auth-hosp-pill{font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(56,189,248,.16);border:1px solid rgba(125,211,252,.32);color:#bae6fd}
+.auth-hosp-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.auth-hosp-btn{
+  display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:5px 11px;border-radius:999px;
+  background:linear-gradient(135deg,rgba(56,189,248,.24),rgba(14,165,233,.18));
+  border:1px solid rgba(125,211,252,.44);color:#e0f2fe;cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28);
+}
+.auth-hosp-btn:hover{background:linear-gradient(135deg,rgba(56,189,248,.38),rgba(14,165,233,.3));transform:translateY(-1px)}
+html[data-theme="light"] .auth-hosp-mobile .auth-hosp-btn{color:#0369a1;background:rgba(14,165,233,.14);border-color:rgba(2,132,199,.32)}
+.hosp-list-grid{display:grid;gap:10px;margin-top:12px;max-height:52vh;overflow-y:auto;padding-right:2px}
+.hosp-list-item{
+  padding:14px 16px;border-radius:14px;background:var(--surface2);border:1px solid var(--line);
+  display:grid;gap:6px;transition:border-color .15s,transform .15s;
+}
+.hosp-list-item:hover{border-color:var(--accent)}
+.hosp-list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hosp-list-head b{font:800 14px Manrope,sans-serif;color:var(--ink)}
+.hosp-list-meta{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:var(--ink2)}
+.hosp-list-meta a{color:var(--accent-text);text-decoration:none}
+.hosp-list-meta a:hover{text-decoration:underline}
+.auth-hosp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;font-size:12px}
+.auth-hosp-item{display:flex;align-items:flex-start;gap:7px;color:#cbd5e1;min-width:0}
+.auth-hosp-item.wide{grid-column:1/-1}
+.auth-hosp-item svg{width:14px;height:14px;color:#7dd3fc;flex-shrink:0;margin-top:2px}
+.auth-hosp-item span,.auth-hosp-item a{color:#e2e8f0;text-decoration:none;word-break:break-word;line-height:1.4}
+.auth-hosp-item a:hover{color:#7dd3fc;text-decoration:underline}
+.auth-hosp-mobile{display:none;width:min(420px,100%);margin-top:14px}
+@media(max-width:760px){
+  .auth-panel{flex-direction:column}
+  .auth-hosp-mobile{display:block}
+  .auth-hosp-mobile .auth-hosp-card{margin-top:0;background:var(--surface);border-color:var(--line);box-shadow:var(--shadow),var(--glass-edge)}
+  .auth-hosp-mobile .auth-hosp-name{color:var(--ink)}
+  .auth-hosp-mobile .auth-hosp-item,.auth-hosp-mobile .auth-hosp-item span,.auth-hosp-mobile .auth-hosp-item a{color:var(--ink2)}
+  .auth-hosp-mobile .auth-hosp-grid{grid-template-columns:1fr}
+}
 
-.auth-panel{display:flex;align-items:center;justify-content:center;padding:36px 24px;background:var(--bg)}
-.auth-box{width:min(420px,100%);background:var(--surface);padding:38px 34px;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow-lg)}
+.auth-panel{display:flex;align-items:center;justify-content:center;padding:36px 24px;background:transparent}
+.auth-box{
+  width:min(420px,100%);background:var(--surface);padding:38px 34px;border-radius:26px;
+  border:1px solid var(--line);box-shadow:var(--shadow-lg),var(--glass-edge);
+  backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+}
 .auth-box h2{font:800 27px Manrope,sans-serif;letter-spacing:-.7px;margin:0 0 6px}
 .sub{color:var(--muted);margin:0 0 26px;font-size:14px}
 
@@ -122,10 +202,10 @@ button{cursor:pointer;border:0;transition:all .18s cubic-bezier(.4,0,.2,1)}
 .input-wrap{position:relative;display:flex;align-items:center}
 .field input,.field select,.field textarea,.search{
   width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:11px;
-  background:var(--surface);outline:none;color:var(--ink);font-size:13.5px;transition:border-color .15s,box-shadow .15s;
+  background:var(--surface2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);outline:none;color:var(--ink);font-size:13.5px;transition:border-color .15s,box-shadow .15s;
 }
 .field input:hover,.field select:hover,.field textarea:hover,.search:hover{border-color:#94a3b8}
-.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:var(--accent);box-shadow:0 0 0 3.5px rgba(16,185,129,.16)}
+.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:var(--accent);box-shadow:0 0 0 3.5px rgba(56,189,248,.22)}
 .pw-toggle{position:absolute;right:10px;background:transparent;color:var(--muted);padding:6px;border-radius:8px;display:grid;place-items:center}
 .pw-toggle:hover{color:var(--ink);background:var(--line-soft)}
 .mic-btn{background:var(--accent-soft);color:var(--accent-text);padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:4px}
@@ -135,19 +215,44 @@ button{cursor:pointer;border:0;transition:all .18s cubic-bezier(.4,0,.2,1)}
 .tpl-bar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:10px;background:var(--surface2);border:1px dashed var(--line);border-radius:12px}
 .tpl-chip{background:var(--surface);border:1px solid var(--line);color:var(--ink2);padding:5px 10px;border-radius:999px;font-size:11px;font-weight:600}
 .tpl-chip:hover{border-color:var(--accent);color:var(--accent-text);background:var(--accent-soft)}
+.pos-box{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:16px;box-shadow:var(--glass-edge)}
+.pos-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.pos-head b{font:800 13px Manrope,sans-serif;color:var(--ink)}
+.pos-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+.pos-tab{padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;background:var(--surface);border:1px solid var(--line);color:var(--ink2)}
+.pos-tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.pos-chips{display:flex;gap:6px;flex-wrap:wrap;max-height:110px;overflow-y:auto;margin-bottom:10px}
+.pos-items{display:grid;gap:7px;margin-bottom:10px}
+.pos-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:12px}
+.pos-row-title{font-weight:700;color:var(--ink);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pos-qty{display:inline-flex;align-items:center;gap:5px}
+.pos-qty button{width:22px;height:22px;border-radius:6px;background:var(--surface2);border:1px solid var(--line);color:var(--ink);font-weight:800;display:grid;place-items:center;padding:0}
+.pos-price-inp{width:70px;padding:4px 6px;border-radius:7px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-size:11.5px;text-align:right}
+.pos-disc{display:grid;grid-template-columns:1fr 90px 1fr;gap:8px;align-items:center;padding-top:9px;border-top:1px dashed var(--line);font-size:12px}
+.pos-summary{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px}
+.barcode-box{padding:8px 12px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+.barcode-box svg{max-width:210px;height:auto;display:block}
+.thermal-pad{max-width:302px!important;margin:0 auto!important;padding:14px 12px!important;font-family:'Courier New',monospace!important;font-size:11.5px!important;border-style:dashed!important}
+.thermal-pad .print-pad-head{flex-direction:column;align-items:center;text-align:center;gap:6px;padding-bottom:8px;margin-bottom:8px}
+.thermal-pad .pad-grid{grid-template-columns:1fr;gap:4px;margin-bottom:8px;font-size:11px}
+.thermal-pad .pad-section{padding:7px 8px;margin-bottom:8px;font-size:11px}
+.thermal-pad .pad-sign{margin-top:12px;font-size:10px}
+.day-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.day-chip{padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;background:var(--surface2);border:1px solid var(--line);color:var(--ink2)}
+.day-chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  background:linear-gradient(135deg,#059669,#0d9488);color:white;
-  padding:10px 16px;border-radius:11px;font-weight:700;font-size:13px;
-  box-shadow:0 6px 16px -3px rgba(5,150,105,.38),inset 0 1px 0 rgba(255,255,255,.22);
+  background:linear-gradient(135deg,#38bdf8,#0284c7);color:#ffffff;
+  padding:10px 16px;border-radius:12px;font-weight:700;font-size:13px;
+  box-shadow:0 8px 22px -4px rgba(56,189,248,.46),inset 0 1px 0 rgba(255,255,255,.38);
 }
-.btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px -4px rgba(5,150,105,.48)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px -4px rgba(56,189,248,.58)}
 .btn:active{transform:translateY(0)}
 .btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
-.btn.light{background:var(--accent-soft);color:var(--accent-text);box-shadow:none;border:1px solid rgba(16,185,129,.22)}
+.btn.light{background:var(--accent-soft);color:var(--accent-text);box-shadow:inset 0 1px 0 rgba(255,255,255,.15);border:1px solid rgba(56,189,248,.28);backdrop-filter:blur(12px)}
 .btn.light:hover{filter:brightness(.97);transform:none}
-.btn.ghost{background:var(--surface);border:1px solid var(--line);color:var(--ink2);box-shadow:none}
+.btn.ghost{background:var(--surface);border:1px solid var(--line);color:var(--ink2);box-shadow:none;backdrop-filter:blur(12px)}
 .btn.ghost:hover{background:var(--surface2);transform:none}
 .btn.danger{background:rgba(239,68,68,.1);color:#ef4444;box-shadow:none;border:1px solid rgba(239,68,68,.24)}
 .btn.danger:hover{background:rgba(239,68,68,.18);transform:none}
@@ -162,45 +267,47 @@ button{cursor:pointer;border:0;transition:all .18s cubic-bezier(.4,0,.2,1)}
 /* App Layout */
 .app{min-height:100vh;display:grid;grid-template-columns:266px minmax(0,1fr)}
 .sidebar{
-  background:var(--side-bg);color:#d7ebe6;padding:22px 14px;min-height:100vh;
-  position:sticky;top:0;height:100vh;overflow:auto;z-index:35;
-  border-right:1px solid var(--side-border);display:flex;flex-direction:column;
+  background:var(--side-bg);color:var(--side-ink);padding:20px 14px;margin:14px 0 14px 14px;border-radius:24px;
+  position:sticky;top:14px;height:calc(100vh - 28px);overflow:auto;z-index:35;
+  border:1px solid var(--side-border);display:flex;flex-direction:column;
+  box-shadow:var(--shadow),var(--glass-edge);
+  backdrop-filter:blur(28px) saturate(185%);-webkit-backdrop-filter:blur(28px) saturate(185%);
 }
 .sidebar::-webkit-scrollbar{width:5px}
 .sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:99px}
-.side-brand{padding:2px 8px 20px;color:white;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:10px}
-.side-brand small{display:block;color:#6ee7b7;font-size:9px;letter-spacing:1.8px;margin-top:4px;font-weight:700;opacity:.85}
+.side-brand{padding:2px 8px 20px;color:var(--side-ink);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--side-border);margin-bottom:10px}
+.side-brand small{display:block;color:var(--side-label);font-size:9px;letter-spacing:1.8px;margin-top:4px;font-weight:700;opacity:.9}
 .close-sidebar{display:none;background:rgba(255,255,255,.1);color:white;width:34px;height:34px;border-radius:9px;font-size:15px}
 .sidebar-backdrop{display:none;position:fixed;inset:0;background:rgba(3,20,17,.6);backdrop-filter:blur(4px);z-index:30}
 .sidebar-backdrop.open{display:block}
 
-.nav-label{font-size:10px;color:#84b5aa;letter-spacing:1.6px;padding:10px 12px 8px;font-weight:800;opacity:.75}
+.nav-label{font-size:10px;color:var(--side-label);letter-spacing:1.6px;padding:10px 12px 8px;font-weight:800;opacity:.8}
 #navItems{flex:1}
 .nav-btn{
   width:100%;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:11px;
-  color:#b6d5cd;background:transparent;text-align:left;font-weight:600;font-size:13px;margin:3px 0;position:relative;
+  color:var(--side-muted);background:transparent;text-align:left;font-weight:600;font-size:13px;margin:3px 0;position:relative;
 }
 .nav-btn .ico{width:20px;height:20px;display:grid;place-items:center;flex-shrink:0;opacity:.85}
 .nav-btn .ico svg{width:17px;height:17px}
-.nav-btn:hover{background:rgba(255,255,255,.08);color:#ffffff}
+.nav-btn:hover{background:rgba(255,255,255,.10);color:var(--side-ink)}
 .nav-btn.active{
-  background:linear-gradient(90deg,rgba(16,185,129,.26) 0%,rgba(14,165,233,.1) 100%);
-  color:#ffffff;font-weight:700;box-shadow:inset 0 0 0 1px rgba(110,231,183,.25);
+  background:linear-gradient(90deg,rgba(56,189,248,.24) 0%,rgba(255,255,255,.08) 100%);
+  color:var(--side-ink);font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 0 0 1px rgba(125,211,252,.32);
 }
 .nav-btn.active:before{
   content:'';position:absolute;left:0;top:8px;bottom:8px;width:3.5px;border-radius:0 4px 4px 0;
-  background:linear-gradient(180deg,#34d399,#38bdf8);
+  background:linear-gradient(180deg,#e0f2fe,#38bdf8);
 }
-.nav-btn.active .ico{opacity:1;color:#6ee7b7}
-.side-bottom{margin-top:16px;border-top:1px solid rgba(255,255,255,.08);padding-top:12px}
+.nav-btn.active .ico{opacity:1;color:var(--accent-text)}
+.side-bottom{margin-top:16px;border-top:1px solid var(--side-border);padding-top:12px}
 
 .main{min-width:0;padding:0 30px 48px}
 .topbar{
-  position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  padding:15px 30px;margin:0 -30px 22px;
-  background:color-mix(in srgb,var(--bg) 84%,transparent);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);
+  position:sticky;top:14px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:14px 22px;margin:14px 0 22px;border-radius:20px;
+  background:var(--surface);
+  backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);
+  border:1px solid var(--line);box-shadow:var(--shadow-sm),var(--glass-edge);
 }
 .top-left{display:flex;align-items:center;gap:12px}
 .top-left h1{font:800 21px Manrope,sans-serif;letter-spacing:-.5px;margin:0}
@@ -209,11 +316,11 @@ button{cursor:pointer;border:0;transition:all .18s cubic-bezier(.4,0,.2,1)}
 
 .search-box{position:relative;display:flex;align-items:center}
 .search-box svg{position:absolute;left:12px;width:15px;height:15px;color:var(--muted);pointer-events:none}
-.search{width:min(250px,25vw);background:var(--surface);padding:9px 34px 9px 36px;border-radius:11px;border:1px solid var(--line);font-size:13px;box-shadow:var(--shadow-sm)}
+.search{width:min(250px,25vw);background:var(--surface);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:9px 34px 9px 36px;border-radius:11px;border:1px solid var(--line);font-size:13px;box-shadow:var(--shadow-sm)}
 .kbd{position:absolute;right:10px;font-size:10px;font-weight:700;color:var(--muted);background:var(--surface2);border:1px solid var(--line);padding:2px 6px;border-radius:6px;pointer-events:none}
 
 .icon-btn{
-  width:40px;height:40px;border-radius:11px;background:var(--surface);border:1px solid var(--line);
+  width:40px;height:40px;border-radius:11px;background:var(--surface);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);
   color:var(--ink2);display:grid;place-items:center;flex-shrink:0;box-shadow:var(--shadow-sm);position:relative;
 }
 .icon-btn:hover{border-color:var(--accent);color:var(--accent)}
@@ -222,11 +329,11 @@ button{cursor:pointer;border:0;transition:all .18s cubic-bezier(.4,0,.2,1)}
 
 .user-chip{
   display:flex;align-items:center;gap:10px;padding:4px 12px 4px 5px;
-  background:var(--surface);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow-sm);
+  background:var(--surface);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow-sm);
 }
 .avatar{
   width:34px;height:34px;border-radius:50%;
-  background:linear-gradient(135deg,#059669,#0ea5e9);color:white;
+  background:linear-gradient(135deg,#38bdf8,#0284c7);color:#ffffff;
   display:grid;place-items:center;font:800 13px Manrope,sans-serif;flex-shrink:0;
 }
 .user-chip b{font-size:12.5px;display:block;line-height:1.2}
@@ -238,7 +345,7 @@ button{cursor:pointer;border:0;transition:all .18s cubic-bezier(.4,0,.2,1)}
 .dash-hero p{font-size:13px;color:var(--muted);margin:4px 0 0}
 .dash-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .date-pill{
-  font-size:12px;font-weight:600;color:var(--ink2);background:var(--surface);
+  font-size:12px;font-weight:600;color:var(--ink2);background:var(--surface);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   border:1px solid var(--line);padding:9px 14px;border-radius:11px;box-shadow:var(--shadow-sm);
   display:inline-flex;align-items:center;gap:7px;
 }
@@ -246,12 +353,14 @@ button{cursor:pointer;border:0;transition:all .18s cubic-bezier(.4,0,.2,1)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:20px}
 .stat{
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;
-  box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .18s,box-shadow .18s;
+  box-shadow:var(--shadow),var(--glass-edge);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+  position:relative;overflow:hidden;transition:transform .18s,box-shadow .18s;
 }
 .stat:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
 .stat.featured{
-  background:linear-gradient(135deg,#059669 0%,#0d9488 60%,#0284c7 100%);
-  border-color:transparent;color:white;box-shadow:0 16px 32px -10px rgba(5,150,105,.45);
+  background:linear-gradient(135deg,rgba(56,189,248,.34) 0%,rgba(14,165,233,.24) 55%,rgba(99,102,241,.28) 100%);
+  border-color:rgba(125,211,252,.42);color:white;
+  box-shadow:0 18px 38px -10px rgba(14,165,233,.36),inset 0 1.5px 0 rgba(255,255,255,.38);
 }
 .stat.featured .stat-head,.stat.featured small{color:rgba(255,255,255,.84)}
 .stat.featured strong{color:#ffffff}
@@ -274,7 +383,7 @@ button{cursor:pointer;border:0;transition:all .18s cubic-bezier(.4,0,.2,1)}
 .bed-stat span{font-size:10.5px;color:var(--muted);font-weight:600}
 
 .content-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);gap:18px}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:18px;box-shadow:var(--shadow);min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:18px;box-shadow:var(--shadow),var(--glass-edge);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);min-width:0}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;flex-wrap:wrap}
 .panel h3{font:800 15px Manrope,sans-serif;letter-spacing:-.2px;margin:0}
 .panel-sub{font-size:11.5px;color:var(--muted);margin-top:3px}
@@ -301,7 +410,7 @@ button{cursor:pointer;border:0;transition:all .18s cubic-bezier(.4,0,.2,1)}
 .quick small{display:block;color:var(--muted);font-size:10.5px}
 
 /* Tables & Pills */
-.table-wrap{overflow:auto;border:1px solid var(--line-soft);border-radius:13px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px;background:var(--surface2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 table{width:100%;border-collapse:collapse;min-width:560px}
 th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line-soft);font-size:12.5px}
 th{font-size:10.5px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;background:var(--surface2);font-weight:700}
@@ -312,7 +421,7 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
 
 .pill{
   display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 10px;
-  background:rgba(16,185,129,.12);color:var(--accent-text);font-size:10.5px;font-weight:700;text-transform:capitalize;
+  background:rgba(56,189,248,.16);color:var(--accent-text);font-size:10.5px;font-weight:700;text-transform:capitalize;
 }
 .pill:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
 .pill.warn{background:rgba(245,158,11,.14);color:#d97706}
@@ -333,8 +442,9 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
 /* Slide-Over Drawer for Forms */
 .drawer-backdrop{position:fixed;inset:0;background:rgba(3,20,17,.55);backdrop-filter:blur(4px);z-index:55}
 .drawer{
-  position:fixed;top:0;right:0;bottom:0;width:min(540px,100%);background:var(--surface);
-  border-left:1px solid var(--line);box-shadow:var(--shadow-lg);z-index:56;
+  position:fixed;top:0;right:0;bottom:0;width:min(540px,100%);background:color-mix(in srgb,var(--surface-solid) 80%,transparent);
+  backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);
+  border-left:1px solid var(--line);box-shadow:var(--shadow-lg),var(--glass-edge);z-index:56;
   display:flex;flex-direction:column;transform:translateX(100%);transition:transform .24s cubic-bezier(.4,0,.2,1);
 }
 .drawer.open{transform:translateX(0)}
@@ -345,14 +455,14 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
 
 /* Toast & Modal */
 .toast{
-  position:fixed;right:22px;bottom:22px;background:#0f2420;color:white;
-  padding:13px 18px;border-radius:12px;box-shadow:var(--shadow-lg);z-index:85;
-  font-size:12.5px;font-weight:500;max-width:360px;border:1px solid rgba(255,255,255,.12);
+  position:fixed;right:22px;bottom:22px;background:rgba(24,32,46,.82);backdrop-filter:blur(22px);color:#f8fafc;
+  padding:13px 18px;border-radius:14px;box-shadow:var(--shadow-lg),var(--glass-edge);z-index:85;
+  font-size:12.5px;font-weight:600;max-width:360px;border:1px solid rgba(125,211,252,.35);
 }
 .toast.error{background:#991b1b}
 
 .modal-backdrop{position:fixed;inset:0;background:rgba(3,20,17,.55);backdrop-filter:blur(4px);z-index:75;display:grid;place-items:center;padding:18px}
-.modal-card{width:min(520px,100%);background:var(--surface);border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow-lg);padding:24px;max-height:90vh;overflow-y:auto}
+.modal-card{width:min(520px,100%);background:color-mix(in srgb,var(--surface-solid) 82%,transparent);backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);border-radius:20px;border:1px solid var(--line);box-shadow:var(--shadow-lg),var(--glass-edge);padding:24px;max-height:90vh;overflow-y:auto}
 .modal-card.wide{width:min(720px,100%)}
 .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .modal-head h3{font:800 17px Manrope,sans-serif;margin:0}
@@ -386,7 +496,7 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
 .hub-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
 
 .popover-wrap{position:relative}
-.notif-pop{position:absolute;right:0;top:48px;width:290px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg);padding:14px;z-index:45}
+.notif-pop{position:absolute;right:0;top:48px;width:290px;background:color-mix(in srgb,var(--surface-solid) 84%,transparent);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg),var(--glass-edge);padding:14px;z-index:45}
 .notif-pop h4{font:800 13px Manrope,sans-serif;margin:0 0 10px}
 .notif-item{padding:9px 10px;border-radius:10px;background:var(--surface2);border:1px solid var(--line);font-size:11.5px;color:var(--ink2);margin-bottom:7px}
 .notif-item:last-child{margin-bottom:0}
@@ -414,12 +524,12 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
   .auth-panel{padding:20px 14px}
   .auth-box{padding:26px 20px}
   .app{display:block}
-  .sidebar{position:fixed;left:-285px;top:0;width:272px;transition:left .25s ease;box-shadow:12px 0 35px rgba(0,0,0,.35)}
+  .sidebar{position:fixed;left:-295px;top:0;margin:0;height:100vh;border-radius:0 24px 24px 0;width:272px;transition:left .25s ease;box-shadow:12px 0 35px rgba(0,0,0,.45)}
   .sidebar.open{left:0}
   .close-sidebar{display:grid;place-items:center}
   .mobile-head{display:block}
   .main{padding:0 14px calc(86px + env(safe-area-inset-bottom))}
-  .topbar{padding:12px 14px;margin:0 -14px 16px;gap:10px}
+  .topbar{padding:12px 14px;margin:10px 0 16px;border-radius:16px;gap:10px}
   .top-left{flex:1;min-width:0}
   .top-left h1{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .top-left p{display:none}
@@ -444,7 +554,7 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
   table,thead,tbody,th,td,tr{display:block;min-width:0}
   thead{display:none}
   tbody{display:grid;gap:10px}
-  tbody tr{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow-sm)}
+  tbody tr{background:var(--surface);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow-sm)}
   tbody td{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line-soft);text-align:right;font-size:12.5px}
   tbody td:last-child{border-bottom:0;padding-top:10px}
   tbody td:before{content:attr(data-label);font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;text-align:left;flex-shrink:0}
@@ -480,9 +590,15 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
     </svg>
     <div class="brand">
       <div class="brand-logo">
-        <svg viewBox="0 0 24 24" fill="none">
-          <path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z" fill="#ffffff"/>
-          <path d="M4.5 12h3.2l1.6-3.2 2.4 6.4 1.6-3.2h6.2" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <svg viewBox="0 0 44 44" fill="none">
+          <defs>
+            <linearGradient id="yhG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#e0f2fe"/></linearGradient>
+          </defs>
+          <path d="M12 10.5h12a2.5 2.5 0 0 1 2.5 2.5" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="30" cy="10.5" r="2.2" stroke="#7dd3fc" stroke-width="1.6"/>
+          <circle cx="30" cy="10.5" r="0.9" fill="#38bdf8"/>
+          <text x="22" y="26" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="12.2" letter-spacing="0.4" fill="url(#yhG1)" stroke="#060d1a" stroke-width="2.2" paint-order="stroke">YHMS</text>
+          <path d="M6 34h8l2-3.8 2.4 6.2 2.2-5 1.8 2.6H38" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
       <div class="brand-text">YEASIN <span>HMS</span></div>
@@ -491,6 +607,35 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
       <div class="auth-badge"><i></i> Unified Clinical &amp; Operations Suite</div>
       <h1>Smarter care.<br><em>Better health.</em></h1>
       <p>A connected hospital management workspace for clinical teams, front desk, pharmacy, laboratory and hospital administration.</p>
+    </div>
+    <div id="loginHospCard" class="auth-hosp-card">
+      <div class="auth-hosp-top">
+        <div class="auth-hosp-name">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v4m-2-2h4"/><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/></svg>
+          <span id="lhName">Yeasin Hospital &amp; Diagnostic</span>
+        </div>
+        <div class="auth-hosp-actions">
+          <span id="lhBadge" class="auth-hosp-pill">Hospital Info</span>
+          <button type="button" class="auth-hosp-btn" onclick="openLoginHospitalsModal()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/></svg>
+            <span class="lhAllCount">Hospitals</span>
+          </button>
+        </div>
+      </div>
+      <div class="auth-hosp-grid">
+        <div class="auth-hosp-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a id="lhPhone" href="tel:+8801600000000">24/7 Emergency &amp; OPD</a>
+        </div>
+        <div class="auth-hosp-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <a id="lhEmail" href="mailto:info@yeasinhms.com">info@yeasinhms.com</a>
+        </div>
+        <div class="auth-hosp-item wide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span id="lhAddress">Chattogram, Bangladesh</span>
+        </div>
+      </div>
     </div>
     <div class="auth-features">
       <div class="auth-feat"><b>QR Smart Cards</b><span>Instant scan across departments</span></div>
@@ -503,10 +648,16 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
     <div class="auth-box">
       <div class="brand brand-light" style="color:var(--ink);margin-bottom:28px">
         <div class="brand-logo">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z" fill="#ffffff"/>
-            <path d="M4.5 12h3.2l1.6-3.2 2.4 6.4 1.6-3.2h6.2" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+          <svg viewBox="0 0 44 44" fill="none">
+          <defs>
+            <linearGradient id="yhG2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#e0f2fe"/></linearGradient>
+          </defs>
+          <path d="M12 10.5h12a2.5 2.5 0 0 1 2.5 2.5" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="30" cy="10.5" r="2.2" stroke="#7dd3fc" stroke-width="1.6"/>
+          <circle cx="30" cy="10.5" r="0.9" fill="#38bdf8"/>
+          <text x="22" y="26" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="12.2" letter-spacing="0.4" fill="url(#yhG2)" stroke="#060d1a" stroke-width="2.2" paint-order="stroke">YHMS</text>
+          <path d="M6 34h8l2-3.8 2.4 6.2 2.2-5 1.8 2.6H38" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
         </div>
         <div class="brand-text">YEASIN <span>HMS</span></div>
       </div>
@@ -531,6 +682,7 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
       </form>
       <p style="font-size:11px;color:var(--muted);margin-top:24px;text-align:center">Secure access • Role-based workspace</p>
     </div>
+    <div id="loginHospMobile" class="auth-hosp-mobile"></div>
   </div>
 </div>
 
@@ -539,11 +691,17 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
   <aside id="sidebar" class="sidebar">
     <div class="side-brand">
       <div class="brand" style="font-size:18px">
-        <div class="brand-logo" style="width:36px;height:36px;border-radius:10px">
-          <svg viewBox="0 0 24 24" fill="none" style="width:20px;height:20px">
-            <path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z" fill="#ffffff"/>
-            <path d="M4.5 12h3.2l1.6-3.2 2.4 6.4 1.6-3.2h6.2" stroke="#0d9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+        <div class="brand-logo" style="width:42px;height:42px;border-radius:12px">
+          <svg viewBox="0 0 44 44" fill="none" style="width:36px;height:36px">
+          <defs>
+            <linearGradient id="yhG3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#e0f2fe"/></linearGradient>
+          </defs>
+          <path d="M12 10.5h12a2.5 2.5 0 0 1 2.5 2.5" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="30" cy="10.5" r="2.2" stroke="#7dd3fc" stroke-width="1.6"/>
+          <circle cx="30" cy="10.5" r="0.9" fill="#38bdf8"/>
+          <text x="22" y="26" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="12.2" letter-spacing="0.4" fill="url(#yhG3)" stroke="#060d1a" stroke-width="2.2" paint-order="stroke">YHMS</text>
+          <path d="M6 34h8l2-3.8 2.4 6.2 2.2-5 1.8 2.6H38" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
         </div>
         <div>
           <div class="brand-text">YEASIN <span>HMS</span></div>
@@ -581,10 +739,11 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
           <input id="globalSearch" type="search" class="search" placeholder="Search records…">
           <span class="kbd">/</span>
         </div>
-        <button type="button" class="btn light sm" id="scanQrBtn" title="Scan Patient QR Code">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="4" height="4"/><rect x="13" y="7" width="4" height="4"/><rect x="7" y="13" width="4" height="4"/><path d="M13 13h4v4h-4"/></svg>
-          <span>Scan QR</span>
+        <button type="button" class="btn light sm" id="scanQrBtn" title="Scan Patient Barcode / QR">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M11 8v8M14 8v8M17 8v8"/></svg>
+          <span id="scanBtnLbl">Scan Barcode</span>
         </button>
+        <button type="button" class="btn ghost sm" id="langToggle" title="Switch English / বাংলা" style="font-weight:800;padding:7px 10px">বাং</button>
         <button type="button" class="icon-btn" id="themeToggle" title="Toggle Dark/Light Mode" aria-label="Toggle theme">
           <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
@@ -663,7 +822,11 @@ const icons={
   hospitals:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v4m-2-2h4"/><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/></svg>',
   users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
   qr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="4" height="4"/><rect x="13" y="7" width="4" height="4"/><rect x="7" y="13" width="4" height="4"/><path d="M13 13h4v4h-4"/></svg>',
-  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>'
+  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>',
+  fee_catalog:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>',
+  ot_records:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M5 10h14"/><path d="M7 10v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9"/><path d="M9 14h6"/></svg>',
+  doctor_schedules:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  audit_logs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>'
 };
 
 const roleNames={super_admin:'Super Admin',hospital_admin:'Hospital Admin',doctor:'Doctor',receptionist:'Receptionist',nurse:'Nurse',pharmacist:'Pharmacist',lab_technician:'Lab Technician',accountant:'Accountant',patient:'Patient'};
@@ -677,13 +840,17 @@ const modules={
  laboratory:{label:'Laboratory',icon:icons.laboratory,roles:['super_admin','hospital_admin','doctor','lab_technician'],table:'lab_orders',desc:'Manage test requests and results.',fields:[['patient_id','Patient','patient',1],['test_name','Test name','text',1],['status','Status','select',['requested','sample_collected','processing','completed','cancelled']],['result','Result','textarea'],['notes','Notes','textarea']],cols:['patient_name','test_name','status','result','created_at']},
  pharmacy:{label:'Pharmacy & Stock',icon:icons.pharmacy,roles:['super_admin','hospital_admin','pharmacist'],table:'medicines',desc:'Medicine catalogue, batch and stock control.',fields:[['medicine_name','Medicine name','text',1],['strength','Strength','text'],['batch_number','Batch number','text'],['quantity','Quantity','number',1],['unit_price','Unit price','number'],['expiry_date','Expiry date','date']],cols:['medicine_name','strength','batch_number','quantity','unit_price','expiry_date']},
  admissions:{label:'Admissions & Beds',icon:icons.admissions,roles:['super_admin','hospital_admin','doctor','receptionist','nurse'],table:'admissions',desc:'Inpatient admissions and bed allocation.',fields:[['patient_id','Patient','patient',1],['bed_id','Bed','bed',1],['admission_date','Admission date','date',1],['discharge_date','Discharge date','date'],['reason','Admission reason','textarea'],['status','Status','select',['admitted','discharged','transferred']]],cols:['patient_id','bed_number','admission_date','discharge_date','status']},
- beds:{label:'Bed Management',icon:icons.beds,roles:['super_admin','hospital_admin','receptionist','nurse'],table:'beds',desc:'Ward, bed type and availability.',fields:[['bed_number','Bed number','text',1],['ward','Ward','text'],['bed_type','Bed type','select',['General','Private','ICU','Cabin']],['status','Status','select',['available','occupied','maintenance']],['notes','Notes','textarea']],cols:['bed_number','ward','bed_type','status']},
- referrals:{label:'Referrals',icon:icons.referrals,roles:['doctor'],table:'referrals',desc:'Refer patients to another doctor or department.',fields:[['patient_id','Patient','patient',1],['referred_to','Referred doctor / department','text',1],['reason','Reason','textarea',1],['notes','Notes','textarea']],cols:['patient_id','referred_to','reason','created_at']},
+ beds:{label:'Bed Management',icon:icons.beds,roles:['super_admin','hospital_admin','receptionist','nurse'],table:'beds',desc:'Ward, bed type and availability.',fields:[['bed_number','Bed number','text',1],['ward','Ward','text'],['bed_type','Bed type','select',['General','Private','ICU','Cabin','OT Room']],['status','Status','select',['available','occupied','maintenance']],['notes','Notes','textarea']],cols:['bed_number','ward','bed_type','status']},
+ referrals:{label:'Referrals',icon:icons.referrals,roles:['doctor'],table:'referrals',desc:'Refer patients to another doctor or department.',fields:[['patient_id','Patient','patient',1],['referred_to','Referred doctor','doctor_name',1],['reason','Reason','textarea',1],['notes','Notes','textarea']],cols:['patient_id','referred_to','reason','created_at']},
  records:{label:'Medical Records',icon:icons.records,roles:['doctor'],table:'medical_records',desc:'Clinical notes and follow-up records.',fields:[['patient_id','Patient','patient',1],['diagnosis','Diagnosis','textarea',1],['prescription','Prescription','textarea'],['treatment','Treatment notes','textarea'],['medical_history','Medical history','textarea'],['follow_up_date','Follow-up date','date']],cols:['patient_id','diagnosis','prescription','follow_up_date','created_at']},
  finance:{label:'Billing & Accounts',icon:icons.finance,roles:['super_admin','hospital_admin','accountant'],table:'invoices',desc:'Patient invoices and payment status.',fields:[['patient_id','Patient','patient',1],['description','Description','textarea',1],['amount','Amount','number',1],['due_date','Due date','date'],['status','Status','select',['unpaid','partially_paid','paid','cancelled']]],cols:['patient_id','description','amount','paid_amount','status','due_date']},
  payments:{label:'Payments',icon:icons.payments,roles:['super_admin','hospital_admin','accountant'],table:'payments',desc:'Record invoice payments.',fields:[['invoice_id','Invoice','invoice',1],['amount','Amount','number',1],['method','Payment method','select',['cash','card','bank_transfer','mobile_banking']],['reference','Reference','text']],cols:['invoice_id','patient_id','amount','method','reference','created_at']},
  expenses:{label:'Expenses',icon:icons.expenses,roles:['super_admin','hospital_admin','accountant'],table:'expenses',desc:'Record and review hospital expenses.',fields:[['category','Category','text',1],['description','Description','textarea'],['amount','Amount','number',1],['expense_date','Expense date','date']],cols:['category','description','amount','expense_date']},
  hospitals:{label:'Hospitals',icon:icons.hospitals,roles:['super_admin'],table:'hospitals',desc:'Manage hospitals in the network.',fields:[['name','Hospital name','text',1],['slug','Unique slug','text',1],['email','Email','email'],['phone','Phone','tel'],['address','Address','textarea'],['description','Description','textarea']],cols:['name','slug','email','phone','status']},
+ fee_catalog:{label:'Fee Catalog',icon:icons.fee_catalog,roles:['super_admin','hospital_admin','accountant','receptionist'],table:'fee_catalog',desc:'Default prices for Doctor Visits, Lab Tests, Operation/OT & Beds.',fields:[['category','Category','select',['doctor_fee','lab_test','operation_fee','bed_charge','other'],1],['item_name','Service / Item name','text',1],['item_code','Short code','text'],['default_price','Default price (BDT)','number',1],['notes','Notes','textarea']],cols:['category','item_name','item_code','default_price','is_active']},
+ ot_records:{label:'OT & Surgery',icon:icons.ot_records,roles:['super_admin','hospital_admin','doctor','nurse','receptionist','accountant'],table:'ot_records',desc:'Operation Theatre schedule, surgeon notes and surgery fees.',fields:[['patient_id','Patient','patient',1],['procedure_name','Operation / Procedure','text',1],['surgeon_name','Surgeon / Doctor','doctor_name'],['anesthesia_type','Anesthesia','select',['General','Spinal','Local','Sedation']],['ot_room','OT Room','ot_room'],['operation_date','Operation date','datetime-local'],['operation_fee','Operation fee (BDT)','number',1],['status','Status','select',['scheduled','in_progress','completed','cancelled']],['notes','OT Notes','textarea']],cols:['patient_id','procedure_name','surgeon_name','ot_room','operation_fee','status','operation_date']},
+ doctor_schedules:{label:'Doctor Schedules',icon:icons.doctor_schedules,roles:['super_admin','hospital_admin','doctor','receptionist','patient'],table:'doctor_schedules',desc:'Doctor chamber days, timings, fees and daily patient limits.',fields:[['doctor_name','Doctor','doctor_name',1],['department','Department','text',1],['available_days','Available days','text',1],['time_slot','Time slot','text',1],['consultation_fee','Consultation fee','number',1],['daily_limit','Daily limit','number'],['status','Status','select',['active','on_leave','inactive']]],cols:['doctor_name','department','available_days','time_slot','consultation_fee','status']},
+ audit_logs:{label:'Audit Logs',icon:icons.audit_logs,roles:['super_admin','hospital_admin'],table:'audit_logs',desc:'Security trail of record creations, edits and deletions.',readonly:true,cols:['user_name','user_role','action','table_name','details','created_at']},
  users:{label:'User Management',icon:icons.users,roles:['super_admin','hospital_admin'],table:'profiles',desc:'Create and manage staff and patient accounts.',users:true,cols:['full_name','email','phone','role','status']}
 };
 
@@ -703,6 +870,13 @@ const quickTemplates = {
     {label:'Hypertension', field:'diagnosis', val:'Essential Hypertension (Follow-up)', extra:{prescription:'Continue antihypertensive, low-salt diet, regular BP check'}},
     {label:'URI / Cough', field:'diagnosis', val:'Upper Respiratory Tract Infection', extra:{prescription:'Tab. Fexofenadine 120mg — 0+0+1 (7 days)\nWarm saline gargle'}}
   ],
+  payments: [
+    {label:'Consultation Fee', field:'reference', val:'Consultation Fee'},
+    {label:'Lab Test', field:'reference', val:'Lab Test Payment'},
+    {label:'Medicine / Pharmacy', field:'reference', val:'Medicine / Pharmacy'},
+    {label:'Bed / Admission', field:'reference', val:'Bed / Admission Fee'},
+    {label:'Advance Deposit', field:'reference', val:'Advance Deposit'}
+  ],
   nursing: [
     {label:'Vitals Stable', field:'note', val:'Patient vitals stable, scheduled medication administered on time.'},
     {label:'IV Checked', field:'note', val:'IV cannula checked, site clean and patent.'},
@@ -718,7 +892,7 @@ function applyTheme(theme){
     ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
     : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
 }
-try{if(localStorage.getItem('yhms_theme')==='dark')applyTheme('dark');}catch(e){}
+try{applyTheme(localStorage.getItem('yhms_theme')==='light'?'light':'dark');}catch(e){applyTheme('dark');}
 $('themeToggle').addEventListener('click', ()=>{
   const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
   applyTheme(next);
@@ -879,6 +1053,28 @@ function renderQrInto(elId, text, size=104){
   }
 }
 
+async function downloadPrintArea(filename){
+  const area = $('printArea');
+  if(!area) return;
+  if(!window.html2canvas){
+    toast('Download library unavailable — using Print / Save as PDF instead.', true);
+    window.print();
+    return;
+  }
+  try{
+    const canvas = await html2canvas(area, {scale:2, backgroundColor:'#ffffff', useCORS:true});
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = filename || 'yeasin-hms-document.png';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    toast('Downloaded ' + (filename || 'document'));
+  }catch(e){
+    toast('Could not generate download — try Print / Save as PDF.', true);
+  }
+}
+
 /* WhatsApp Share Helper */
 function openWhatsApp(phone, message){
   const digits = String(phone||'').replace(/[^\d]/g,'');
@@ -902,21 +1098,150 @@ function exportCsv(filename, data, cols){
   toast('Exported ' + filename);
 }
 
+let appLang = 'en';
+try{ appLang = localStorage.getItem('yhms_lang') || 'en'; }catch(e){}
+const bnLabels = {
+  dashboard:'ড্যাশবোর্ড', patients:'রোগী তালিকা', appointments:'অ্যাপয়েন্টমেন্ট', doctors:'ডাক্তার ও স্টাফ',
+  nursing:'নার্সিং কেয়ার', vitals:'রোগীর ভাইটালস', laboratory:'ল্যাবরেটরি', pharmacy:'ফার্মেসি ও স্টক',
+  admissions:'ভর্তি ও বেড', beds:'বেড ও OT রুম', referrals:'রেফারেল', records:'মেডিকেল রেকর্ড / Rx',
+  finance:'বিলিং ও ইনভয়েস', payments:'পেমেন্ট', expenses:'খরচ', hospitals:'হাসপাতাল',
+  fee_catalog:'ফি ক্যাটালগ', ot_records:'OT ও সার্জারি', doctor_schedules:'ডাক্তার শিডিউল',
+  audit_logs:'অডিট লগ', users:'ইউজার ম্যানেজমেন্ট'
+};
+function tLabel(key, fallback){
+  return (appLang==='bn' && bnLabels[key]) ? bnLabels[key] : fallback;
+}
+function applyLanguageUI(){
+  const btn = $('langToggle');
+  if(btn) btn.textContent = appLang==='bn' ? 'EN' : 'বাং';
+  if($('scanBtnLbl')) $('scanBtnLbl').textContent = appLang==='bn' ? 'বারকোড স্ক্যান' : 'Scan Barcode';
+  if($('globalSearch')) $('globalSearch').placeholder = appLang==='bn' ? 'রেকর্ড খুঁজুন…' : 'Search records…';
+  document.querySelectorAll('#navItems .nav-btn').forEach(b=>{
+    const k = b.dataset.page;
+    const lblSpan = b.querySelector('.nav-txt');
+    if(k && lblSpan && modules[k]) lblSpan.textContent = tLabel(k, modules[k].label);
+    else if(k==='dashboard' && lblSpan) lblSpan.textContent = tLabel('dashboard', 'Dashboard');
+  });
+}
+
+function renderBarcodeInto(elId, codeText){
+  const el = $(elId);
+  if(!el) return;
+  const val = String(codeText || 'YHMS');
+  if(window.JsBarcode){
+    el.innerHTML = `<svg id="${elId}_svg"></svg>`;
+    try{
+      JsBarcode('#'+elId+'_svg', val, {
+        format:'CODE128', width:1.7, height:46, displayValue:true,
+        fontSize:11, margin:4, background:'#ffffff', lineColor:'#0f172a'
+      });
+      return;
+    }catch(e){}
+  }
+  el.innerHTML = `<div style="font-family:monospace;font-weight:800;font-size:12px;padding:6px 10px;border:1px solid #0f172a;color:#0f172a">${esc(val)}</div>`;
+}
+
+async function getDoctorAllowedPatientIds(){
+  if(profile?.role !== 'doctor') return null;
+  const [apptRes, refRes] = await Promise.all([
+    sb.from('appointments').select('patient_id').eq('doctor_id', user.id),
+    sb.from('referrals').select('patient_id,referred_to').eq('hospital_id', profile.hospital_id)
+  ]);
+  const ids = new Set();
+  (apptRes?.data||[]).forEach(a=>{ if(a.patient_id!=null) ids.add(String(a.patient_id)); });
+  const myName = String(profile.full_name||'').trim().toLowerCase();
+  (refRes?.data||[]).forEach(r=>{
+    const to = String(r.referred_to||'').trim().toLowerCase();
+    if(r.patient_id!=null && myName && (to === myName || to.includes(myName) || myName.includes(to))){
+      ids.add(String(r.patient_id));
+    }
+  });
+  return [...ids];
+}
+
+async function openInvoicePaymentFromBarcode(invId){
+  if(!modules.payments.roles.includes(profile.role)){
+    toast('Only Accountant or Admin can collect invoice payments.', true);
+    return;
+  }
+  const {data:inv, error} = await sb.from('invoices').select('*').eq('id', invId).maybeSingle();
+  if(error || !inv){
+    toast('Invoice not found for barcode: YHMS-INV:' + invId, true);
+    return;
+  }
+  const {data:pays} = await sb.from('payments').select('amount').eq('invoice_id', inv.id);
+  const totalPaid = Math.max(Number(inv.paid_amount||0), (pays||[]).reduce((s,x)=>s+Number(x.amount||0),0));
+  const rem = Math.max(0, Number(inv.amount||0) - totalPaid);
+  if(inv.status === 'paid' || (Number(inv.amount||0) > 0 && rem <= 0)){
+    toast('This invoice is already fully paid!');
+  }
+  await openModuleWithPrefill('payments', {invoice_id: inv.id, amount: rem || inv.amount});
+}
+
+async function loadPatientServicesToPos(pid){
+  if(!pid){ toast('Select a patient first.', true); return; }
+  const hf = q => profile.role==='super_admin' ? q : q.eq('hospital_id', profile.hospital_id);
+  const [labRes, otRes, recRes, admRes] = await Promise.all([
+    hf(sb.from('lab_orders').select('*').eq('patient_id', pid).order('created_at',{ascending:false}).limit(20)),
+    hf(sb.from('ot_records').select('*').eq('patient_id', pid).order('created_at',{ascending:false}).limit(10)).then(r=>r).catch(()=>({data:[]})),
+    hf(sb.from('medical_records').select('*').eq('patient_id', pid).order('created_at',{ascending:false}).limit(5)),
+    hf(sb.from('admissions').select('*,bed:beds(bed_number,bed_type)').eq('patient_id', pid).eq('status','admitted').limit(5))
+  ]);
+  let added = 0;
+  const docFee = posCatalog.find(f=>f.category==='doctor_fee');
+  if(docFee && !posCart.some(c=>c.type==='doctor_fee')){
+    addToPosCart({type:'doctor_fee', ref_id:docFee.id, name:docFee.item_name, price:Number(docFee.default_price||500)});
+    added++;
+  }
+  (labRes?.data||[]).forEach(l=>{
+    if(l.status==='cancelled') return;
+    const fee = posCatalog.find(f=>f.category==='lab_test' && f.item_name.toLowerCase().includes(String(l.test_name||'').toLowerCase().split(' ')[0]));
+    addToPosCart({type:'lab_test', ref_id:l.id, name:'Lab: '+l.test_name, price:Number(fee?.default_price||500)});
+    added++;
+  });
+  (otRes?.data||[]).forEach(o=>{
+    if(o.status==='cancelled') return;
+    addToPosCart({type:'operation_fee', ref_id:o.id, name:'OT: '+o.procedure_name, price:Number(o.operation_fee||0)});
+    added++;
+  });
+  (recRes?.data||[]).slice(0,1).forEach(r=>{
+    const rxText = String(r.prescription||'').toLowerCase();
+    posMeds.forEach(m=>{
+      if(rxText.includes(String(m.medicine_name||'').toLowerCase())){
+        addToPosCart({type:'medicine', ref_id:m.id, name:m.medicine_name+(m.strength?' '+m.strength:''), price:Number(m.unit_price||0)});
+        added++;
+      }
+    });
+  });
+  (admRes?.data||[]).forEach(a=>{
+    const bFee = posCatalog.find(f=>f.category==='bed_charge');
+    addToPosCart({type:'bed_charge', ref_id:a.bed_id, name:'Bed: '+(a.bed?.bed_number||'Ward'), price:Number(bFee?.default_price||800)});
+    added++;
+  });
+  toast(added ? `Loaded ${added} patient service(s) into POS Cart!` : 'No recent unbilled services found for this patient.');
+}
+
+window.autoBillPatient = async function(pid){
+  $('appModal')?.classList.add('hidden');
+  await openModuleWithPrefill('finance', {patient_id: pid});
+  setTimeout(()=>loadPatientServicesToPos(pid), 350);
+};
+
 /* Print Patient Smart Card / Summary */
 async function printPatientCard(patient){
-  const qrVal = 'YHMS:' + patient.id;
+  const barcodeVal = 'YHMS:' + patient.id;
   openModal({
-    title:'Patient Smart Card & QR',
+    title:'Patient Smart Barcode Pass',
     wide:true,
     bodyHtml:`
       <div id="printArea" class="print-pad">
         <div class="print-pad-head">
           <div>
             <h2>${esc(hospital?.name || 'Yeasin HMS')}</h2>
-            <p>Patient Smart ID Card &amp; Department Access Pass</p>
-            <p style="margin-top:6px"><b>ID:</b> ${esc(patient.patient_number || patient.id)}</p>
+            <p>Paperless Patient Smart Pass (All Departments)</p>
+            <p style="margin-top:6px"><b>Patient ID:</b> ${esc(patient.patient_number || patient.id)}</p>
           </div>
-          <div id="patientQrBox" class="qr-box"></div>
+          <div id="patientBarcodeBox" class="barcode-box"></div>
         </div>
         <div class="pad-grid">
           <div><span>Patient Name</span><b>${esc(patient.full_name)}</b></div>
@@ -927,12 +1252,12 @@ async function printPatientCard(patient){
           <div><span>Emergency Contact</span><b>${esc(patient.emergency_contact || '—')}</b></div>
         </div>
         <div class="pad-section">
-          <h4>Scan Instructions</h4>
-          Authorized hospital departments (Reception, Doctor, Nurse, Lab, Pharmacy, Billing) can scan this QR code inside Yeasin HMS to open this patient's records automatically.
+          <h4>Paperless Hospital Pass</h4>
+          Present this Barcode at Doctor Chamber, Laboratory, Pharmacy, OT &amp; Billing. Staff can scan this single Barcode to view prescriptions, enter test results, and auto-bill all services.
         </div>
         <div class="pad-sign">
           <span>Printed: ${esc(new Date().toLocaleString())}</span>
-          <span class="sig-line">Authorized Signature</span>
+          <span class="sig-line">Reception / Authorized</span>
         </div>
       </div>`,
     buttons:[
@@ -940,11 +1265,12 @@ async function printPatientCard(patient){
         openWhatsApp(patient.phone, `Hello ${patient.full_name}, your Patient ID at ${hospital?.name||'Yeasin HMS'} is ${patient.patient_number||patient.id}.`);
         return false;
       }},
+      {label:'Download PNG', variant:'light', onClick:()=>{downloadPrintArea(`patient-pass-${patient.patient_number||patient.id}.png`);return false;}},
       {label:'Print / PDF', variant:'', onClick:()=>{window.print();return false;}},
       {label:'Close', variant:'ghost', value:true}
     ]
   });
-  setTimeout(()=>renderQrInto('patientQrBox', qrVal, 108), 50);
+  setTimeout(()=>renderBarcodeInto('patientBarcodeBox', barcodeVal), 50);
 }
 
 /* Official Pad Print for Lab, Records, Invoices */
@@ -969,14 +1295,26 @@ async function printOfficialPad(type, row){
       ${row.treatment?`<div class="pad-section"><h4>Treatment Notes</h4>${esc(row.treatment)}</div>`:''}
       ${row.follow_up_date?`<div class="pad-section"><h4>Follow-up Date</h4><b>${esc(row.follow_up_date)}</b></div>`:''}`;
   } else if(type==='finance'){
+    const rawDesc = String(row.description || '');
+    const [itemsPart, summaryPart] = rawDesc.split('|').map(s=>s.trim());
+    const itemLines = itemsPart ? itemsPart.split(',').map(s=>s.trim()).filter(Boolean) : [];
+    const totalAmt = Number(row.amount || 0);
+    const paidAmt = Number(row.paid_amount || 0);
+    const dueAmt = Math.max(0, totalAmt - paidAmt);
+    const itemsTable = itemLines.length ? `
+      <table style="width:100%;border-collapse:collapse;margin-top:6px;font-size:12px">
+        <thead><tr style="border-bottom:1.5px solid #cbd5e1;text-align:left"><th style="padding:5px 4px">#</th><th style="padding:5px 4px">Service / Item Details</th></tr></thead>
+        <tbody>${itemLines.map((ln,i)=>`<tr style="border-bottom:1px solid #e2e8f0"><td style="padding:5px 4px;width:28px">${i+1}</td><td style="padding:5px 4px">${esc(ln)}</td></tr>`).join('')}</tbody>
+      </table>` : `<div>${esc(rawDesc)}</div>`;
     bodySections = `
-      <div class="pad-section"><h4>Description</h4>${esc(row.description)}</div>
+      <div class="pad-section"><h4>Itemized Services &amp; Charges</h4>${itemsTable}${summaryPart?`<div style="margin-top:6px;font-size:11.5px;color:#475569;font-weight:700">${esc(summaryPart)}</div>`:''}</div>
       <div class="pad-grid">
-        <div><span>Total Amount</span><b>${esc(row.amount)}</b></div>
-        <div><span>Paid Amount</span><b>${esc(row.paid_amount ?? 0)}</b></div>
-        <div><span>Status</span><b>${esc(row.status)}</b></div>
-        <div><span>Due Date</span><b>${esc(row.due_date || '—')}</b></div>
-      </div>`;
+        <div><span>Net Total</span><b>৳${totalAmt.toLocaleString()}</b></div>
+        <div><span>Paid Amount</span><b>৳${paidAmt.toLocaleString()}</b></div>
+        <div><span>Due Balance</span><b style="color:${dueAmt>0?'#dc2626':'#059669'}">৳${dueAmt.toLocaleString()}</b></div>
+        <div><span>Status / Due Date</span><b>${esc(row.status)} ${row.due_date?'• '+esc(row.due_date):''}</b></div>
+      </div>
+      <div style="margin-top:10px;font-size:11px;color:#475569;text-align:center;font-weight:700">Scan the Barcode above at the Payment Counter to pay this Invoice</div>`;
   }
 
   openModal({
@@ -990,7 +1328,7 @@ async function printOfficialPad(type, row){
             <p>${esc(titleMap[type] || 'Official Document')}</p>
             <p style="margin-top:4px">${esc(hospital?.phone || '')} ${hospital?.email ? '• '+esc(hospital.email) : ''}</p>
           </div>
-          <div style="text-align:center"><div id="padQrBox" class="qr-box"></div><div style="font-size:9px;color:#64748b;margin-top:3px;font-weight:700">VERIFICATION QR</div></div>
+          <div style="text-align:center"><div id="padQrBox" class="barcode-box"></div><div style="font-size:9px;color:#64748b;margin-top:3px;font-weight:700">BARCODE VERIFICATION</div></div>
         </div>
         <div class="pad-grid">
           <div><span>Patient</span><b>${esc(p?.full_name || row.patient_id)}</b></div>
@@ -1014,24 +1352,26 @@ async function printOfficialPad(type, row){
         openWhatsApp(p.phone, msg);
         return false;
       }}]:[]),
+      ...(type==='finance'?[{label:'🧾 80mm Thermal / A4', variant:'light', onClick:()=>{ $('printArea')?.classList.toggle('thermal-pad'); return false; }}]:[]),
+      {label:'Download PNG', variant:'light', onClick:()=>{downloadPrintArea(`${type}-${row.id}.png`);return false;}},
       {label:'Print / PDF', variant:'', onClick:()=>{window.print();return false;}},
       {label:'Close', variant:'ghost', value:true}
     ]
   });
-  setTimeout(()=>renderQrInto('padQrBox', qrVal, 84), 50);
+  setTimeout(()=>renderBarcodeInto('padQrBox', type==='finance' ? ('YHMS-INV:'+row.id) : (type==='laboratory' ? ('YHMS-LAB:'+row.id) : qrVal)), 50);
 }
 
 /* QR Scanner Modal + Department Patient 360 Hub */
-$('scanQrBtn').addEventListener('click', openQrScanner);
+$('scanQrBtn').addEventListener('click', () => openQrScanner());
 
-function openQrScanner(){
+function openQrScanner(onScan){
   openModal({
-    title:'Scan Patient QR / Barcode',
+    title: onScan ? 'Scan Barcode / ID for Billing' : 'Scan Patient Barcode / ID',
     bodyHtml:`
       <div id="qrReader"></div>
-      <p style="font-size:11.5px;color:var(--muted);margin:10px 0 8px">Point your mobile/PC camera at the patient's QR card, or use a USB scanner / type Patient ID below:</p>
+      <p style="font-size:11.5px;color:var(--muted);margin:10px 0 8px">Point your mobile/PC camera at the Barcode, or use a USB scanner / type Patient ID or Medicine code below:</p>
       <div style="display:flex;gap:8px">
-        <input id="manualQrInput" class="search" style="flex:1" placeholder="Scan or enter Patient ID (e.g. PAT-...)…">
+        <input id="manualQrInput" class="search" style="flex:1" placeholder="Scan or enter Barcode / Patient ID (e.g. PAT-...)…">
         <button type="button" class="btn" id="manualQrGo">Find</button>
       </div>`,
     buttons:[{label:'Close', variant:'ghost', value:true}]
@@ -1042,7 +1382,14 @@ function openQrScanner(){
     if(!code) return;
     stopScanner();
     $('appModal').classList.add('hidden');
-    await lookupAndOpenPatientHub(code);
+    if(typeof onScan === 'function'){
+      await onScan(code);
+    } else if(/^YHMS-INV:/i.test(code)){
+      const invId = code.replace(/^YHMS-INV:/i,'').trim();
+      await openInvoicePaymentFromBarcode(invId);
+    } else {
+      await lookupAndOpenPatientHub(code);
+    }
   };
 
   $('manualQrGo').onclick = () => handleCode($('manualQrInput').value);
@@ -1068,21 +1415,43 @@ function openQrScanner(){
 }
 
 async function lookupAndOpenPatientHub(code){
-  const clean = code.replace(/^YHMS:/i,'').trim();
-  let q = sb.from('patients').select('*');
-  if(profile.role!=='super_admin') q = q.eq('hospital_id', profile.hospital_id);
+  let clean = String(code||'').trim();
+  if(/^YHMS-LAB\|/i.test(clean)){
+    const m = clean.match(/\bID:([^|]+)/i);
+    if(m) clean = m[1].trim();
+  }
+  clean = clean.replace(/^YHMS:/i,'').trim();
+  const baseQ = () => {
+    let q = sb.from('patients').select('*');
+    if(profile.role!=='super_admin') q = q.eq('hospital_id', profile.hospital_id);
+    return q;
+  };
   const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(clean);
-  const {data:p, error} = isUuid
-    ? await q.eq('id', clean).maybeSingle()
-    : await q.eq('patient_number', clean).maybeSingle();
+  const isNum = /^\d+$/.test(clean);
+  let p = null, error = null;
+  if(isUuid || isNum){
+    const res = await baseQ().eq('id', isNum ? Number(clean) : clean).maybeSingle();
+    p = res.data; error = res.error;
+  }
+  if(!p && !error){
+    const res2 = await baseQ().eq('patient_number', clean).maybeSingle();
+    p = res2.data; error = res2.error;
+  }
 
   if(error || !p){
     toast('Patient not found for code: ' + clean, true);
     return;
   }
+  if(profile.role === 'doctor'){
+    const allowedIds = await getDoctorAllowedPatientIds();
+    if(allowedIds && !allowedIds.includes(String(p.id))){
+      toast('Access denied: This patient is not in your appointments or referrals.', true);
+      return;
+    }
+  }
 
   // Fetch only modules this role can access
-  const allowedKeys = ['appointments','laboratory','vitals','records','nursing','admissions','finance']
+  const allowedKeys = ['records','laboratory','ot_records','vitals','appointments','nursing','admissions','finance']
     .filter(k => modules[k].roles.includes(profile.role));
 
   const fetched = {};
@@ -1149,6 +1518,7 @@ async function lookupAndOpenPatientHub(code){
         <div><span>Patient ID</span><b>${esc(p.patient_number || p.id)}</b></div>
         <div><span>Phone</span><b>${esc(p.phone || '—')}</b></div>
         <div><span>Blood Group / Gender</span><b>${esc(p.blood_group || '—')} • ${esc(p.gender || '—')}</b></div>
+        ${(fetched.records?.[0]?.prescription)?`<div><span>Latest Rx / Medicines</span><b style="white-space:pre-wrap;text-align:right;max-width:65%">${esc(fetched.records[0].prescription)}</b></div>`:''}
       </div>
       ${quickLabHtml}
       <div class="hub-actions">
@@ -1159,7 +1529,8 @@ async function lookupAndOpenPatientHub(code){
       </div>
       <div id="hubTabBody"></div>`,
     buttons:[
-      {label:'Print QR Card', variant:'ghost', onClick:()=>{ $('appModal').classList.add('hidden'); printPatientCard(p); return false; }},
+      ...(modules.finance.roles.includes(profile.role)?[{label:'🧾 Auto-Bill All Services', variant:'', onClick:()=>{ autoBillPatient(p.id); return false; }}]:[]),
+      {label:'Print Barcode Pass', variant:'ghost', onClick:()=>{ $('appModal').classList.add('hidden'); printPatientCard(p); return false; }},
       {label:'WhatsApp', variant:'wa', onClick:()=>{ openWhatsApp(p.phone, `Hello ${p.full_name}, regarding your visit at ${hospital?.name||'Yeasin HMS'}.`); return false; }},
       {label:'Close', variant:'light', value:true}
     ]
@@ -1253,7 +1624,7 @@ async function lookupAndOpenPatientHub(code){
 
 function nav(){
   const items=[['dashboard',icons.dashboard,'Dashboard'],...visibleModules().map(([k,m])=>[k,m.icon,m.label])];
-  $('navItems').innerHTML=items.map(([k,i,l])=>`<button type="button" class="nav-btn ${active===k?'active':''}" data-page="${k}"><span class="ico">${i}</span>${esc(l)}</button>`).join('');
+  $('navItems').innerHTML=items.map(([k,i,l])=>`<button type="button" class="nav-btn ${active===k?'active':''}" data-page="${k}"><span class="ico">${i}</span><span class="nav-txt">${esc(tLabel(k,l))}</span></button>`).join('');
   document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>openPage(b.dataset.page, true));
 
   const vis = visibleModules();
@@ -1289,6 +1660,7 @@ async function startApp(){
     if(!window.supabase){return;}
     sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
   }
+  loadLoginHospitalInfo();
   const {data:{session}}=await sb.auth.getSession();
   if(session)await loadProfile(session.user);
 }
@@ -1306,7 +1678,19 @@ async function loadProfile(u){
   if(p.hospital_id){
     const {data}=await sb.from('hospitals').select('*').eq('id',p.hospital_id).maybeSingle();
     hospital=data;
+    if(data){
+      try{localStorage.setItem('yhms_hospital_public',JSON.stringify({name:data.name,phone:data.phone,email:data.email,address:data.address}));}catch(e){}
+      renderLoginHospitalInfo(data,'Live');
+    }
   }
+  try{
+    const {data:allH} = await sb.from('hospitals').select('id,name,phone,email,address,description,status').order('id',{ascending:true});
+    if(allH && allH.length){
+      cachedPublicHospitals = allH;
+      localStorage.setItem('yhms_hospitals_list', JSON.stringify(allH));
+      updateLoginHospCount(allH.length);
+    }
+  }catch(e){}
   $('authView').classList.add('hidden');
   $('appView').classList.remove('hidden');
   $('userName').textContent=p.full_name;
@@ -1423,15 +1807,15 @@ function renderDashboardCharts(recentRows, bedRows){
   const tCtx = $('trendCanvas')?.getContext('2d');
   if(tCtx){
     const grad = tCtx.createLinearGradient(0,0,0,220);
-    grad.addColorStop(0,'rgba(16,185,129,0.28)');
-    grad.addColorStop(1,'rgba(16,185,129,0.0)');
+    grad.addColorStop(0,'rgba(56,189,248,0.34)');
+    grad.addColorStop(1,'rgba(56,189,248,0.0)');
     trendChart = new Chart(tCtx, {
       type:'line',
       data:{
         labels,
         datasets:[
-          {label:'Total Visits',data:totalSeries,borderColor:'#059669',backgroundColor:grad,fill:true,tension:0.42,borderWidth:2.5,pointRadius:3,pointBackgroundColor:'#059669'},
-          {label:'Confirmed / Done',data:compSeries,borderColor:'#0ea5e9',backgroundColor:'transparent',tension:0.42,borderWidth:2,borderDash:[4,4],pointRadius:2.5,pointBackgroundColor:'#0ea5e9'}
+          {label:'Total Visits',data:totalSeries,borderColor:'#38bdf8',backgroundColor:grad,fill:true,tension:0.42,borderWidth:2.5,pointRadius:3,pointBackgroundColor:'#7dd3fc'},
+          {label:'Confirmed / Done',data:compSeries,borderColor:'#818cf8',backgroundColor:'transparent',tension:0.42,borderWidth:2,borderDash:[4,4],pointRadius:2.5,pointBackgroundColor:'#a5b4fc'}
         ]
       },
       options:{
@@ -1457,7 +1841,7 @@ function renderDashboardCharts(recentRows, bedRows){
         labels: hasData ? ['Available','Occupied','Maintenance'] : ['No Beds Yet'],
         datasets:[{
           data: hasData ? [avail,occ,maint] : [1],
-          backgroundColor: hasData ? ['#10b981','#0ea5e9','#f59e0b'] : [gridColor],
+          backgroundColor: hasData ? ['#34d399','#38bdf8','#fbbf24'] : [gridColor],
           borderWidth:0,hoverOffset:4
         }]
       },
@@ -1473,13 +1857,14 @@ async function dashboard(){
   setPage('Dashboard','Hospital overview and daily activity');
   const counts={patients:0,appointments:0,doctors:0,beds:0};
   const hospitalFilter=q=>profile.role==='super_admin'?q:q.eq('hospital_id',profile.hospital_id);
-  for(const [k,t,filter] of [['patients','patients',null],['appointments','appointments',null],['doctors','profiles',q=>q.eq('role','doctor')],['beds','beds',null]]){
+  const countDefs = [['patients','patients',null],['appointments','appointments',null],['doctors','profiles',q=>q.eq('role','doctor')],['beds','beds',null]];
+  const countResults = await Promise.all(countDefs.map(([,t,filter])=>{
     let q=sb.from(t).select('id',{count:'exact',head:true});
     q=hospitalFilter(q);
     if(filter)q=filter(q);
-    const r=await q;
-    if(!r.error)counts[k]=r.count||0;
-  }
+    return q;
+  }));
+  countDefs.forEach(([k],idx)=>{ if(!countResults[idx]?.error) counts[k]=countResults[idx]?.count||0; });
   const [{data:recent},{data:chartAppts},{data:rawBedRows},{data:activeAdms},{data:medRows},{data:vitalRows}] = await Promise.all([
     hospitalFilter(sb.from('appointments').select('id,appointment_date,status,reason,patient:patients(full_name,phone),doctor:profiles!appointments_doctor_id_fkey(full_name)').order('appointment_date',{ascending:false}).limit(8)),
     hospitalFilter(sb.from('appointments').select('appointment_date,status').order('appointment_date',{ascending:false}).limit(120)),
@@ -1565,7 +1950,7 @@ async function dashboard(){
                 </div>
               </div>
               <div style="display:flex;gap:6px;flex-shrink:0">
-                <span class="pill ${pillClass(r.status)}">${esc(r.status)}</span>
+                <div style="display:flex;align-items:center;gap:6px"><button type="button" class="btn light sm" onclick="speakToken('${String(idx+1).padStart(2,'0')}','${esc(r.patient?.full_name||'Patient')}')">🔊 Call</button><span class="pill ${pillClass(r.status)}">${esc(r.status)}</span></div>
                 ${r.status==='scheduled'?`<button type="button" class="btn light sm" data-q-id="${r.id}" data-q-next="confirmed">Confirm</button>`:`<button type="button" class="btn sm" data-q-id="${r.id}" data-q-next="completed">Done</button>`}
               </div>
             </div>`).join('') : '<div class="empty" style="padding:18px">No pending OPD tokens right now.</div>'}
@@ -1603,7 +1988,7 @@ async function dashboard(){
     </section>`;
 
   renderDashboardCharts(chartAppts||[], bedRows||[]);
-  $('dashScanBtn').onclick = openQrScanner;
+  $('dashScanBtn').onclick = () => openQrScanner();
 
   $('opdQueueList').onclick = async e => {
     const btn = e.target.closest('[data-q-id]');
@@ -1703,6 +2088,11 @@ function appointmentTable(data){
 
 function formatScannedResult(raw){
   const t = String(raw||'').trim();
+  if(/^YHMS-LAB\|/i.test(t)){
+    const parts = {};
+    t.split('|').slice(1).forEach(seg=>{const i=seg.indexOf(':');if(i>0)parts[seg.slice(0,i).toUpperCase()]=seg.slice(i+1);});
+    return [parts.TEST?`Test: ${parts.TEST}`:'', parts.STATUS?`Status: ${parts.STATUS}`:'', parts.RES?`Result: ${parts.RES}`:''].filter(Boolean).join('\n') || t;
+  }
   try{
     const obj = JSON.parse(t);
     if(obj && typeof obj === 'object'){
@@ -1772,6 +2162,271 @@ function bindVoiceButtons(){
   });
 }
 
+const DEFAULT_FEE_PRESETS = [
+  {id:'p1',category:'doctor_fee',item_name:'OPD Consultation Fee',default_price:500},
+  {id:'p2',category:'doctor_fee',item_name:'Specialist Consultation',default_price:1000},
+  {id:'p3',category:'lab_test',item_name:'CBC (Complete Blood Count)',default_price:450},
+  {id:'p4',category:'lab_test',item_name:'Random Blood Sugar (RBS)',default_price:200},
+  {id:'p5',category:'lab_test',item_name:'ECG / X-Ray Chest',default_price:600},
+  {id:'p6',category:'operation_fee',item_name:'Minor OT / Dressing',default_price:2500},
+  {id:'p7',category:'operation_fee',item_name:'Major Surgery / OT Package',default_price:15000},
+  {id:'p8',category:'bed_charge',item_name:'General Bed (Per Day)',default_price:800},
+  {id:'p9',category:'bed_charge',item_name:'Private Cabin (Per Day)',default_price:2500}
+];
+let posCart = [], posCat = 'doctor_fee', posCatalog = [], posMeds = [], posDiscountVal = 0, posDiscountType = 'flat';
+
+async function logAudit(action, tableName, recordId, details){
+  try{
+    if(!user || !profile) return;
+    await sb.from('audit_logs').insert({
+      hospital_id: profile.hospital_id || null,
+      user_id: user.id,
+      user_name: profile.full_name || user.email,
+      user_role: profile.role,
+      action,
+      table_name: tableName,
+      record_id: String(recordId||''),
+      details: String(details||'')
+    });
+  }catch(e){}
+}
+
+window.speakToken = function(tok, name){
+  try{
+    if(!('speechSynthesis' in window)){toast('Calling Token #'+tok+' — '+name);return;}
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(`Token number ${tok}, ${name}, please proceed to consultation room.`);
+    u.rate = 0.95;
+    window.speechSynthesis.speak(u);
+    toast('Announcing Token #' + tok);
+  }catch(e){ toast('Token #' + tok); }
+};
+
+async function openDailyClosingReport(){
+  const today = new Date();
+  const startIso = new Date(today.getFullYear(), today.getMonth(), today.getDate()).toISOString();
+  const dayStr = today.toISOString().slice(0,10);
+  const hf = q => profile.role==='super_admin' ? q : q.eq('hospital_id', profile.hospital_id);
+  const [payRes, expRes] = await Promise.all([
+    hf(sb.from('payments').select('amount,method,created_at').gte('created_at', startIso)),
+    hf(sb.from('expenses').select('amount,category,expense_date').gte('expense_date', dayStr))
+  ]);
+  const pays = payRes.data || [];
+  const exps = expRes.data || [];
+  const byMethod = {cash:0, card:0, bank_transfer:0, mobile_banking:0};
+  let totalIn = 0;
+  pays.forEach(p=>{
+    const a = Number(p.amount||0);
+    totalIn += a;
+    byMethod[p.method] = (byMethod[p.method]||0) + a;
+  });
+  const totalExp = exps.reduce((s,e)=>s+Number(e.amount||0),0);
+  const net = totalIn - totalExp;
+  showInfoModal('Daily Cash & Closing Report (' + today.toLocaleDateString() + ')', `
+    <div class="modal-kv" style="margin-bottom:12px">
+      <div><span>Cash Collected</span><b>৳${byMethod.cash.toLocaleString()}</b></div>
+      <div><span>Card Payments</span><b>৳${byMethod.card.toLocaleString()}</b></div>
+      <div><span>Mobile Banking (bKash/Nagad)</span><b>৳${byMethod.mobile_banking.toLocaleString()}</b></div>
+      <div><span>Bank Transfer</span><b>৳${byMethod.bank_transfer.toLocaleString()}</b></div>
+      <div><span>Total Collection (${pays.length} txns)</span><b style="color:var(--green)">৳${totalIn.toLocaleString()}</b></div>
+      <div><span>Today's Expenses (${exps.length})</span><b style="color:var(--red)">-৳${totalExp.toLocaleString()}</b></div>
+      <div><span>Net Closing Balance</span><b style="color:var(--accent-text);font-size:15px">৳${net.toLocaleString()}</b></div>
+    </div>
+  `);
+}
+
+function printMedicineQr(med){
+  const qrPayload = 'YHMS-MED:' + med.id;
+  openModal({
+    title: 'Medicine Barcode Label — ' + (med.medicine_name||'Medicine'),
+    bodyHtml: `
+      <div id="printArea" class="print-pad" style="max-width:340px;margin:0 auto;text-align:center">
+        <h3 style="margin:0 0 4px;color:#0f172a">${esc(hospital?.name||'Yeasin HMS Pharmacy')}</h3>
+        <div style="font-size:12px;color:#475569;margin-bottom:10px">${esc(med.medicine_name)} ${esc(med.strength||'')}</div>
+        <div style="display:inline-grid;place-items:center;padding:10px;border:1px solid #cbd5e1;border-radius:10px;background:#fff"><div id="padQr"></div></div>
+        <div style="margin-top:10px;font-weight:800;font-size:15px;color:#0284c7">৳${Number(med.unit_price||0).toLocaleString()}</div>
+        <div style="font-size:11px;color:#64748b">Batch: ${esc(med.batch_number||'N/A')} • Stock: ${esc(med.quantity??0)}</div>
+      </div>`,
+    buttons:[
+      {label:'Download PNG', variant:'light', onClick:async()=>{ await downloadCardImage('printArea', 'Med-QR-'+med.id+'.png'); return false; }},
+      {label:'Print', variant:'primary', onClick:()=>{ window.print(); return false; }},
+      {label:'Close', variant:'ghost', value:true}
+    ]
+  });
+  setTimeout(()=>renderBarcodeInto('padQr', qrPayload), 60);
+}
+
+async function initPosBillingCart(){
+  const box = $('posCartBox');
+  if(!box) return;
+  posCart = [];
+  posDiscountVal = 0;
+  posDiscountType = 'flat';
+  const hf = q => profile.role==='super_admin' ? q : q.eq('hospital_id', profile.hospital_id);
+  const [feeRes, medRes] = await Promise.all([
+    hf(sb.from('fee_catalog').select('*').eq('is_active',true).order('item_name')).then(r=>r).catch(()=>({data:null,error:true})),
+    hf(sb.from('medicines').select('id,medicine_name,strength,unit_price,quantity').order('medicine_name').limit(150))
+  ]);
+  let localFees = [];
+  try{ localFees = JSON.parse(localStorage.getItem('yhms_fee_catalog')||'[]'); }catch(e){}
+  posCatalog = (feeRes?.data && feeRes.data.length) ? feeRes.data : (localFees.length ? localFees : DEFAULT_FEE_PRESETS);
+  posMeds = medRes?.data || [];
+  renderPosChips();
+  renderPosCart();
+}
+
+function renderPosChips(){
+  const el = $('posChips');
+  if(!el) return;
+  if(posCat === 'medicine'){
+    el.innerHTML = posMeds.length
+      ? posMeds.map(m=>`<button type="button" class="tpl-chip" data-add-med="${m.id}">💊 ${esc(m.medicine_name)} (৳${Number(m.unit_price||0)})</button>`).join('')
+      : '<span style="font-size:11.5px;color:var(--muted)">No medicines in stock.</span>';
+    el.querySelectorAll('[data-add-med]').forEach(b=>b.onclick=()=>{
+      const m = posMeds.find(x=>String(x.id)===String(b.dataset.addMed));
+      if(m) addToPosCart({type:'medicine', ref_id:m.id, name:m.medicine_name+(m.strength?' '+m.strength:''), price:Number(m.unit_price||0)});
+    });
+  } else {
+    const items = posCatalog.filter(f=>f.category===posCat);
+    el.innerHTML = items.length
+      ? items.map((f,i)=>`<button type="button" class="tpl-chip" data-add-fee="${i}">+ ${esc(f.item_name)} (৳${Number(f.default_price||0)})</button>`).join('')
+      : '<span style="font-size:11.5px;color:var(--muted)">No items in this category yet. Add in Fee Catalog.</span>';
+    el.querySelectorAll('[data-add-fee]').forEach(b=>b.onclick=()=>{
+      const f = items[Number(b.dataset.addFee)];
+      if(f) addToPosCart({type:f.category, ref_id:f.id, name:f.item_name, price:Number(f.default_price||0)});
+    });
+  }
+}
+
+function addToPosCart(item){
+  const existing = posCart.find(c=>c.name===item.name && c.type===item.type);
+  if(existing){ existing.qty++; }
+  else { posCart.push({...item, qty:1}); }
+  renderPosCart();
+}
+
+function renderPosCart(){
+  const listEl = $('posItems');
+  const sumEl = $('posSummary');
+  if(!listEl || !sumEl) return;
+  if(!posCart.length){
+    listEl.innerHTML = '<div style="font-size:11.5px;color:var(--muted);padding:4px 0">Tap items above or scan QR/Barcode to build invoice automatically.</div>';
+  } else {
+    listEl.innerHTML = posCart.map((c,i)=>`
+      <div class="pos-row">
+        <div class="pos-row-title">${esc(c.name)}</div>
+        <div class="pos-qty">
+          <button type="button" data-pdec="${i}">-</button>
+          <b>${c.qty}</b>
+          <button type="button" data-pinc="${i}">+</button>
+        </div>
+        <input type="number" step="0.01" class="pos-price-inp" data-pprice="${i}" value="${c.price}">
+        <button type="button" class="btn danger sm" style="padding:3px 7px" data-pdel="${i}">✕</button>
+      </div>`).join('');
+    listEl.querySelectorAll('[data-pdec]').forEach(b=>b.onclick=()=>{ const i=Number(b.dataset.pdec); if(posCart[i].qty>1) posCart[i].qty--; else posCart.splice(i,1); renderPosCart(); });
+    listEl.querySelectorAll('[data-pinc]').forEach(b=>b.onclick=()=>{ posCart[Number(b.dataset.pinc)].qty++; renderPosCart(); });
+    listEl.querySelectorAll('[data-pdel]').forEach(b=>b.onclick=()=>{ posCart.splice(Number(b.dataset.pdel),1); renderPosCart(); });
+    listEl.querySelectorAll('[data-pprice]').forEach(inp=>inp.onchange=()=>{ posCart[Number(inp.dataset.pprice)].price = Math.max(0, Number(inp.value||0)); renderPosCart(); });
+  }
+  const subtotal = posCart.reduce((s,c)=>s + (Number(c.price||0) * Number(c.qty||1)), 0);
+  const rawDisc = Math.max(0, Number(posDiscountVal||0));
+  const discAmt = posDiscountType === 'percent' ? Math.min(subtotal, subtotal * (rawDisc/100)) : Math.min(subtotal, rawDisc);
+  const net = Math.max(0, Math.round((subtotal - discAmt) * 100) / 100);
+  sumEl.innerHTML = `
+    <span>Subtotal: <b>৳${subtotal.toLocaleString()}</b> • Discount: <b style="color:var(--orange)">-৳${Math.round(discAmt).toLocaleString()}</b></span>
+    <span style="font-size:14px;color:var(--accent-text)">Net Total: <b>৳${net.toLocaleString()}</b></span>`;
+  const form = $('recordForm');
+  if(form && posCart.length){
+    if(form.elements.amount) form.elements.amount.value = net;
+    if(form.elements.description){
+      const lines = posCart.map(c=>`${c.name} x${c.qty} (৳${(c.price*c.qty).toFixed(0)})`);
+      const discNote = discAmt > 0 ? ` | Subtotal: ৳${subtotal.toFixed(0)}, Discount: -৳${discAmt.toFixed(0)}` : '';
+      form.elements.description.value = lines.join(', ') + discNote;
+    }
+  }
+}
+
+window.scanPosItem = function(){
+  openQrScanner(async raw => {
+    const clean = String(raw||'').trim();
+    if(/^YHMS-MED:/i.test(clean)){
+      const mid = clean.replace(/^YHMS-MED:/i,'').trim();
+      let med = posMeds.find(m=>String(m.id)===mid);
+      if(!med){
+        const {data} = await sb.from('medicines').select('*').eq('id',mid).maybeSingle();
+        med = data;
+      }
+      if(med){ addToPosCart({type:'medicine',ref_id:med.id,name:med.medicine_name,price:Number(med.unit_price||0)}); toast('Added medicine: '+med.medicine_name); }
+      else toast('Medicine not found for Barcode.', true);
+    } else if(/^YHMS-LAB:/i.test(clean)){
+      const lid = clean.replace(/^YHMS-LAB:/i,'').trim();
+      const {data:lab} = await sb.from('lab_orders').select('*').eq('id',lid).maybeSingle();
+      if(lab){
+        const fee = posCatalog.find(f=>f.category==='lab_test' && f.item_name.toLowerCase().includes(String(lab.test_name||'').toLowerCase().split(' ')[0]));
+        addToPosCart({type:'lab_test', ref_id:lab.id, name:'Lab: '+lab.test_name, price:Number(fee?.default_price||500)});
+        const form = $('recordForm');
+        if(form?.elements.patient_id && lab.patient_id) form.elements.patient_id.value = lab.patient_id;
+        toast('Added Lab Test: ' + lab.test_name);
+      } else {
+        toast('Lab order not found.', true);
+      }
+    } else if(/^YHMS-LAB\|/i.test(clean)){
+      const m = clean.match(/TEST:([^|]+)/i);
+      const tname = m ? m[1].trim() : 'Lab Test';
+      const fee = posCatalog.find(f=>f.item_name.toLowerCase().includes(tname.toLowerCase()));
+      addToPosCart({type:'lab_test', ref_id:fee?.id||null, name:tname, price:Number(fee?.default_price||500)});
+      toast('Added Lab Test: ' + tname);
+    } else if(/^YHMS:/i.test(clean) || /^PAT-/i.test(clean)){
+      const pidCode = clean.replace(/^YHMS:/i,'').trim();
+      const form = $('recordForm');
+      const pSel = form?.elements.patient_id;
+      let matchedId = pidCode;
+      if(pSel){
+        const opt = Array.from(pSel.options).find(o=>String(o.value)===pidCode || o.textContent.toLowerCase().includes(pidCode.toLowerCase()));
+        if(opt){ matchedId = opt.value; pSel.value = matchedId; }
+      }
+      if(matchedId){
+        toast('Patient selected — loading services…');
+        await loadPatientServicesToPos(matchedId);
+      } else {
+        toast('Patient not found for: ' + pidCode, true);
+      }
+    } else {
+      const med = posMeds.find(m=>String(m.batch_number||'').toLowerCase()===clean.toLowerCase() || String(m.medicine_name||'').toLowerCase().includes(clean.toLowerCase()));
+      if(med){
+        addToPosCart({type:'medicine',ref_id:med.id,name:med.medicine_name,price:Number(med.unit_price||0)});
+        toast('Added: '+med.medicine_name);
+      } else {
+        const form = $('recordForm');
+        const pSel = form?.elements.patient_id;
+        const opt = pSel ? Array.from(pSel.options).find(o=>String(o.value)===clean || o.textContent.toLowerCase().includes(clean.toLowerCase())) : null;
+        if(opt){
+          pSel.value = opt.value;
+          toast('Patient selected — loading services…');
+          await loadPatientServicesToPos(opt.value);
+        } else {
+          toast('No matching patient or medicine for: ' + clean, true);
+        }
+      }
+    }
+  });
+};
+
+async function initRxMedicineBuilder(){
+  const sel = $('rxMedSelect');
+  if(!sel) return;
+  let q = sb.from('medicines').select('id,medicine_name,strength,quantity').order('medicine_name').limit(250);
+  if(profile.role !== 'super_admin') q = q.eq('hospital_id', profile.hospital_id);
+  const {data, error} = await q;
+  if(error || !data?.length){
+    sel.innerHTML = '<option value="">No medicines found in Pharmacy</option>';
+    return;
+  }
+  sel.innerHTML = '<option value="">Select medicine from Pharmacy…</option>' + data.map(m =>
+    `<option value="${esc(m.medicine_name + (m.strength ? ' ' + m.strength : ''))}">${esc(m.medicine_name)}${m.strength?' '+esc(m.strength):''} (Stock: ${m.quantity??0})</option>`
+  ).join('');
+}
+
 function autoPatientNumber(){
   return 'PAT-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random()*9000));
 }
@@ -1782,7 +2437,72 @@ async function modulePage(key,m){
 
   if(m.fields){
     const tpls = quickTemplates[key] || [];
+    const posHtml = key==='finance' ? `
+      <div id="posCartBox" class="pos-box">
+        <div class="pos-head">
+          <b>🧾 Smart POS Billing Cart</b>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn light sm" id="posLoadPatientBtn">⚡ Load Patient Services</button>
+            <button type="button" class="btn light sm" id="posScanBtn">📷 Scan Barcode</button>
+          </div>
+        </div>
+        <div class="pos-tabs" id="posTabs">
+          <button type="button" class="pos-tab active" data-pcat="doctor_fee">Doctor Fee</button>
+          <button type="button" class="pos-tab" data-pcat="lab_test">Lab Test</button>
+          <button type="button" class="pos-tab" data-pcat="operation_fee">Operation / OT</button>
+          <button type="button" class="pos-tab" data-pcat="medicine">Medicine</button>
+          <button type="button" class="pos-tab" data-pcat="bed_charge">Bed</button>
+        </div>
+        <div id="posChips" class="pos-chips"></div>
+        <div id="posItems" class="pos-items"></div>
+        <div class="pos-disc">
+          <span style="color:var(--muted);font-weight:700">Discount:</span>
+          <select id="posDiscType" style="padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:12px">
+            <option value="flat">৳ Flat</option>
+            <option value="percent">% Percent</option>
+          </select>
+          <input id="posDiscVal" type="number" min="0" step="0.01" value="0" placeholder="0" style="padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:12px">
+        </div>
+        <div id="posSummary" class="pos-summary"></div>
+      </div>` : '';
+    const rxHtml = key==='records' ? `
+      <div id="rxBuilderBox" class="pos-box">
+        <div class="pos-head">
+          <b>💊 Smart Rx Medicine Builder</b>
+          <span style="font-size:11px;color:var(--muted)">From Pharmacy Stock</span>
+        </div>
+        <div style="display:grid;gap:8px">
+          <select id="rxMedSelect" style="padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:12.5px">
+            <option value="">Loading medicines…</option>
+          </select>
+          <div style="display:grid;grid-template-columns:1fr 1fr 90px;gap:7px">
+            <select id="rxDose" style="padding:7px 8px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:12px">
+              <option value="1+0+1">1+0+1</option>
+              <option value="1+1+1">1+1+1</option>
+              <option value="1+0+0">1+0+0 (Morning)</option>
+              <option value="0+0+1">0+0+1 (Night)</option>
+              <option value="0+1+0">0+1+0 (Noon)</option>
+              <option value="SOS">SOS (When needed)</option>
+            </select>
+            <select id="rxTiming" style="padding:7px 8px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:12px">
+              <option value="After meal">After meal</option>
+              <option value="Before meal">Before meal</option>
+              <option value="Anytime">Anytime</option>
+            </select>
+            <select id="rxDays" style="padding:7px 8px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:12px">
+              <option value="3 days">3 days</option>
+              <option value="5 days" selected>5 days</option>
+              <option value="7 days">7 days</option>
+              <option value="10 days">10 days</option>
+              <option value="14 days">14 days</option>
+              <option value="1 month">1 month</option>
+            </select>
+          </div>
+          <button type="button" class="btn light sm" id="addRxMedBtn">+ Add Medicine to Prescription</button>
+        </div>
+      </div>` : '';
     $('drawerBody').innerHTML=`
+      ${posHtml}${rxHtml}
       ${tpls.length ? `<div class="tpl-bar">${tpls.map((t,i)=>`<button type="button" class="tpl-chip" data-tpl="${i}">⚡ ${esc(t.label)}</button>`).join('')}</div>` : ''}
       <form id="recordForm">
         <input type="hidden" name="record_id">
@@ -1791,6 +2511,7 @@ async function modulePage(key,m){
         <div id="formMsg" class="note"></div>
         <div class="toolbar" style="margin-top:16px">
           <button class="btn" id="saveRecord" type="submit">Save record</button>
+          ${key==='finance'?'<button class="btn light" id="saveAndPayBtn" type="button">Save &amp; Collect Payment</button>':''}
           <button class="btn ghost" type="reset" id="resetRecordBtn">Clear</button>
         </div>
       </form>`;
@@ -1812,9 +2533,11 @@ async function modulePage(key,m){
       <div><h2>${m.label}</h2><p>${m.desc}</p></div>
       <div class="toolbar">
         <input id="tableSearch" class="search" placeholder="Search ${m.label.toLowerCase()}…">
+        ${key==='payments'?'<button type="button" class="btn light sm" id="payScanInvBtn">📷 Scan Invoice Barcode</button>':''}
+        ${['payments','finance'].includes(key)?'<button type="button" class="btn light sm" id="dailyClosingBtn">📊 Daily Closing</button>':''}
         <button type="button" class="btn ghost sm" id="exportCsvBtn">⬇ CSV</button>
         <button type="button" class="btn ghost" id="refreshRows">↻ Refresh</button>
-        ${m.fields?`<button type="button" class="btn" id="openAddDrawer">+ Add ${esc(m.label.slice(0,-1)||m.label)}</button>`:''}
+        ${m.fields?`<button type="button" class="btn" id="openAddDrawer">+ Add ${esc(m.label.endsWith('s')?m.label.slice(0,-1):m.label)}</button>`:''}
       </div>
     </div>
     <section class="panel">
@@ -1832,6 +2555,65 @@ async function modulePage(key,m){
 
   if(m.fields){
     await fillSelects(key,m);
+    if(key==='payments' && $('payScanInvBtn')){
+      $('payScanInvBtn').onclick = () => openQrScanner(async raw => {
+        const clean = String(raw||'').trim();
+        const invId = clean.replace(/^YHMS-INV:/i,'').trim();
+        await openInvoicePaymentFromBarcode(invId);
+      });
+    }
+    if(key==='finance'){
+      await initPosBillingCart();
+      $('posScanBtn').onclick = scanPosItem;
+      if($('posLoadPatientBtn')) $('posLoadPatientBtn').onclick = () => loadPatientServicesToPos($('recordForm')?.elements.patient_id?.value);
+      const finPatSel = $('recordForm')?.elements.patient_id;
+      if(finPatSel){
+        finPatSel.addEventListener('change', async () => {
+          posCart = [];
+          renderPosCart();
+          if(finPatSel.value) await loadPatientServicesToPos(finPatSel.value);
+        });
+      }
+      document.querySelectorAll('#posTabs .pos-tab').forEach(tb=>tb.onclick=()=>{
+        document.querySelectorAll('#posTabs .pos-tab').forEach(x=>x.classList.remove('active'));
+        tb.classList.add('active');
+        posCat = tb.dataset.pcat;
+        renderPosChips();
+      });
+      $('posDiscType').onchange = e => { posDiscountType = e.target.value; renderPosCart(); };
+      $('posDiscVal').oninput = e => { posDiscountVal = Number(e.target.value||0); renderPosCart(); };
+      if($('saveAndPayBtn')) $('saveAndPayBtn').onclick = () => saveRecord({preventDefault:()=>{}, _collectPay:true}, key, m);
+    }
+    if($('dailyClosingBtn')) $('dailyClosingBtn').onclick = openDailyClosingReport;
+    if(key==='doctor_schedules'){
+      const inp = $('recordForm')?.elements.available_days;
+      document.querySelectorAll('[data-sday]').forEach(ch=>ch.onclick=()=>{
+        const day = ch.dataset.sday;
+        if(day==='Every Day'){
+          document.querySelectorAll('[data-sday]').forEach(x=>x.classList.remove('active'));
+          ch.classList.add('active');
+          if(inp) inp.value = 'Sat - Fri (Every Day)';
+          return;
+        }
+        document.querySelector('[data-sday="Every Day"]')?.classList.remove('active');
+        ch.classList.toggle('active');
+        const activeDays = [...document.querySelectorAll('[data-sday].active')].map(x=>x.dataset.sday);
+        if(inp) inp.value = activeDays.join(', ');
+      });
+    }
+    if(key==='records'){
+      await initRxMedicineBuilder();
+      if($('addRxMedBtn')) $('addRxMedBtn').onclick = () => {
+        const med = $('rxMedSelect')?.value;
+        if(!med){ toast('Select a medicine first.', true); return; }
+        const line = `• ${med} — ${$('rxDose').value} — ${$('rxTiming').value} (${$('rxDays').value})`;
+        const rxEl = $('recordForm')?.elements.prescription;
+        if(rxEl){
+          rxEl.value = rxEl.value.trim() ? (rxEl.value.trim() + '\n' + line) : line;
+          toast('Added to Rx: ' + med);
+        }
+      };
+    }
     $('recordForm').onsubmit=e=>saveRecord(e,key,m);
     $('resetRecordBtn').onclick=()=>{
       $('recordForm').elements.record_id.value='';
@@ -1885,11 +2667,12 @@ function fieldHTML(f){
   let input='';
   if(type==='textarea')input=`<textarea name="${name}" ${required?'required':''}></textarea>`;
   else if(type==='select')input=`<select name="${name}" ${required?'required':''}><option value="">Choose…</option>${extra.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')}</select>`;
-  else if(['patient','doctor','bed','invoice'].includes(type))input=`<select name="${name}" ${required?'required':''}><option value="">Loading…</option></select>`;
+  else if(['patient','doctor','doctor_name','bed','ot_room','invoice'].includes(type))input=`<select name="${name}" ${required?'required':''}><option value="">Loading…</option></select>`;
   else input=`<input name="${name}" type="${type}" ${required?'required':''} ${type==='number'?'min="0" step="any"':''}>`;
-  const scanBtn = name==='result' ? `<button type="button" class="mic-btn" data-scan-field="${name}" title="Scan QR/Barcode">📷 Scan QR</button>` : '';
+  const scanBtn = ['result','treatment','diagnosis'].includes(name) ? `<button type="button" class="mic-btn" data-scan-field="${name}" title="Scan QR/Barcode">📷 Scan QR</button>` : '';
   const mic = type==='textarea' ? `<button type="button" class="mic-btn" data-mic="${name}" title="Voice typing">🎤 Dictate</button>` : '';
-  return `<div class="field ${type==='textarea'?'wide':''}"><label><span>${esc(label)}${required?' *':''}</span><span style="display:inline-flex;gap:6px">${scanBtn}${mic}</span></label>${input}</div>`;
+  const dayChips = name==='available_days' ? `<div class="day-chips" id="schedDayChips">${['Sat','Sun','Mon','Tue','Wed','Thu','Fri','Every Day'].map(d=>`<button type="button" class="day-chip" data-sday="${d}">${d}</button>`).join('')}</div>` : '';
+  return `<div class="field ${type==='textarea'||name==='available_days'?'wide':''}"><label><span>${esc(label)}${required?' *':''}</span><span style="display:inline-flex;gap:6px">${scanBtn}${mic}</span></label>${dayChips}${input}</div>`;
 }
 
 async function fillSelects(key,m){
@@ -1902,17 +2685,23 @@ async function fillSelects(key,m){
   }
   for(const f of m.fields){
     const [name,label,type]=f;
-    if(!['patient','doctor','bed','invoice'].includes(type))continue;
+    if(!['patient','doctor','doctor_name','bed','ot_room','invoice'].includes(type))continue;
     const el=$('recordForm').elements[name];
     let q;
     if(type==='patient')q=sb.from('patients').select('id,full_name,patient_number').order('full_name').limit(500);
-    if(type==='doctor')q=sb.from('profiles').select('id,full_name').eq('role','doctor').eq('status','active').order('full_name');
+    if(type==='doctor'||type==='doctor_name')q=sb.from('profiles').select('id,full_name').eq('role','doctor').eq('status','active').order('full_name');
     if(type==='bed')q=sb.from('beds').select('id,bed_number,ward').eq('status','available').order('bed_number');
-    if(type==='invoice')q=sb.from('invoices').select('id,description,patient_id').order('created_at',{ascending:false}).limit(300);
+    if(type==='ot_room')q=sb.from('beds').select('id,bed_number,ward,bed_type').eq('bed_type','OT Room').order('bed_number');
+    if(type==='invoice')q=sb.from('invoices').select('id,description,amount,paid_amount,status,patient_id').order('created_at',{ascending:false}).limit(300);
     const hid=profile.role==='super_admin'?Number($('recordHospital')?.value||0):profile.hospital_id;
     if(hid)q=q.eq('hospital_id',hid);
     const {data,error}=await q;
     let items=data||[];
+    if(type==='patient' && profile.role==='doctor'){
+      const allowedIds = await getDoctorAllowedPatientIds();
+      const allowSet = new Set(allowedIds || []);
+      items = items.filter(p => allowSet.has(String(p.id)));
+    }
     if(type==='bed'&&items.length){
       let aq=sb.from('admissions').select('bed_id').eq('status','admitted');
       if(hid)aq=aq.eq('hospital_id',hid);
@@ -1922,7 +2711,46 @@ async function fillSelects(key,m){
         items=items.filter(b=>!occSet.has(String(b.id)));
       }
     }
-    el.innerHTML=`<option value="">${error?'Could not load':`Select ${label}`}</option>`+items.map(r=>`<option value="${r.id}">${esc(type==='patient'?`${r.patient_number||''} ${r.full_name}`:type==='doctor'?r.full_name:type==='bed'?`${r.bed_number} ${r.ward||''}`:`${r.description} (${r.id.slice(0,8)})`)}</option>`).join('');
+    let pNameMap = null, paidByInv = new Map();
+    if(type==='invoice'&&items.length){
+      let payQ=sb.from('payments').select('invoice_id,amount');
+      if(hid)payQ=payQ.eq('hospital_id',hid);
+      const {data:payList}=await payQ;
+      (payList||[]).forEach(py=>paidByInv.set(String(py.invoice_id),(paidByInv.get(String(py.invoice_id))||0)+Number(py.amount||0)));
+      items=items.filter(r=>{
+        const st=String(r.status||'').toLowerCase();
+        if(st==='paid'||st==='cancelled') return false;
+        const tot=Number(r.amount||0);
+        const paid=Math.max(Number(r.paid_amount||0), paidByInv.get(String(r.id))||0);
+        return !(tot>0 && paid>=tot);
+      });
+    }
+    if(type==='invoice'&&items.length){
+      let pq=sb.from('patients').select('id,full_name');
+      if(hid)pq=pq.eq('hospital_id',hid);
+      const {data:pList}=await pq;
+      pNameMap=new Map((pList||[]).map(x=>[String(x.id),x.full_name]));
+    }
+    const emptyMsg = (type==='invoice'&&!error&&!items.length) ? 'No invoices yet — create one in Billing & Accounts' : `Select ${label}`;
+    el.innerHTML=`<option value="">${error?('Could not load: '+esc(error.message)):emptyMsg}</option>`+items.map(r=>{
+      const remAmt = type==='invoice' ? Math.max(0, Number(r.amount||0) - Math.max(Number(r.paid_amount||0), paidByInv.get(String(r.id))||0)) : '';
+      const invTxt = type==='invoice' ? `${pNameMap?.get(String(r.patient_id))||'Patient'} — ${r.description||'Invoice'}${r.amount!=null?' (Due ৳'+remAmt+')':''} [${r.status||'unpaid'}]` : '';
+      const optVal = (type==='doctor_name'||type==='ot_room') ? (type==='ot_room'?(r.bed_number + (r.ward?' ('+r.ward+')':'')):r.full_name) : r.id;
+      return `<option value="${esc(optVal)}" data-amt="${remAmt}">${esc(type==='patient'?`${r.patient_number||''} ${r.full_name}`:(type==='doctor'||type==='doctor_name')?r.full_name:(type==='bed'||type==='ot_room')?`${r.bed_number} ${r.ward||''}`:invTxt)}</option>`;
+    }).join('');
+    if(type==='invoice'){
+      const oldHint = $('invEmptyHint');
+      if(oldHint) oldHint.remove();
+      if(!items.length && !error){
+        el.insertAdjacentHTML('afterend','<div id="invEmptyHint" style="margin-top:6px;font-size:11.5px;color:var(--orange)">No invoices found. <button type="button" class="btn light sm" id="goFinanceBtn" style="margin-left:6px">Create Invoice in Billing →</button></div>');
+        $('goFinanceBtn').onclick = () => { closeDrawer(); openPage('finance', true); };
+      }
+      el.onchange = () => {
+        const opt = el.selectedOptions[0];
+        const amtEl = $('recordForm')?.elements.amount;
+        if(opt?.dataset.amt && amtEl && !amtEl.value) amtEl.value = opt.dataset.amt;
+      };
+    }
   }
 }
 
@@ -1930,13 +2758,27 @@ async function loadRows(key,m){
   let q=sb.from(m.table).select('*').order('created_at',{ascending:false}).limit(200);
   if(profile.role!=='super_admin')q=q.eq('hospital_id',profile.hospital_id);
   if(key==='doctors')q=q.eq('role','doctor');
+  if(key==='patients' && profile.role==='doctor'){
+    const allowedIds = await getDoctorAllowedPatientIds();
+    if(!allowedIds || !allowedIds.length){
+      rows = [];
+      $('rowCount').textContent = '0 records';
+      renderRows(key,m);
+      return;
+    }
+    q = q.in('id', allowedIds);
+  }
   if(key==='appointments'&&profile.role==='doctor')q=q.eq('doctor_id',user.id);
   if(key==='appointments'&&profile.role==='patient'){
     const {data:p}=await sb.from('patients').select('id').eq('user_id',user.id).maybeSingle();
     if(p)q=q.eq('patient_id',p.id);else q=q.eq('patient_id',-1);
   }
   const {data,error}=await q;
-  if(error){$('recordsTable').innerHTML=`<div class="empty">${esc(error.message)}</div>`;return;}
+  if(error){
+    const needsSql = /does not exist|schema cache/i.test(error.message||'');
+    $('recordsTable').innerHTML=`<div class="empty">${esc(error.message)}${needsSql?'<div style="margin-top:10px"><b>Tip:</b> Run <code>supabase_upgrade.sql</code> in Supabase SQL Editor to enable this table.</div>':''}</div>`;
+    return;
+  }
   rows=data||[];
   if(key==='laboratory'&&rows.length){
     let pq=sb.from('patients').select('id,full_name,patient_number');
@@ -2015,10 +2857,12 @@ function renderRows(key,m){
             }).join('')}
             <td data-label="Action">
               ${m.readonly?'—':`<div class="actions">
-                ${key==='patients'?`<button type="button" class="btn light sm" data-qr="${r.id}">QR / Print</button>`:''}
+                ${key==='patients'?`<button type="button" class="btn light sm" data-qr="${r.id}">Barcode / Print</button>`:''}
                 ${key==='patients'&&modules.laboratory.roles.includes(profile.role)?`<button type="button" class="btn ghost sm" data-plab="${r.id}">Lab</button>`:''}
                 ${key==='patients'&&r.phone?`<button type="button" class="btn wa sm" data-wa-p="${r.id}">WA</button>`:''}
-                ${canPrintPad?`<button type="button" class="btn ghost sm" data-pad="${r.id}">Print</button>`:''}
+                ${key==='pharmacy'?`<button type="button" class="btn light sm" data-med-qr="${r.id}">QR</button>`:''}
+                ${key==='ot_records'?`<button type="button" class="btn light sm" data-bill-ot="${r.id}">Bill OT</button>`:''}
+                ${canPrintPad?`<button type="button" class="btn ghost sm" data-pad="${r.id}">${key==='records'?'Rx Print':'Print'}</button>`:''}
                 ${canClone?`<button type="button" class="btn ghost sm" data-clone="${r.id}">Clone</button>`:''}
                 <button type="button" class="btn light sm" data-edit="${r.id}">Edit</button>
                 <button type="button" class="btn danger sm" data-del="${r.id}">Delete</button>
@@ -2040,7 +2884,15 @@ function renderRows(key,m){
     const r = rows.find(x=>String(x.id)===String(b.dataset.waP));
     if(r) openWhatsApp(r.phone, `Hello ${r.full_name}, your Patient ID at ${hospital?.name||'Yeasin HMS'} is ${r.patient_number||r.id}.`);
   });
-  document.querySelectorAll('[data-pad]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-med-qr]').forEach(b=>b.onclick=()=>{
+    const r = rows.find(x=>String(x.id)===String(b.dataset.medQr));
+    if(r) printMedicineQr(r);
+  });
+  document.querySelectorAll('[data-bill-ot]').forEach(b=>b.onclick=()=>{
+    const r = rows.find(x=>String(x.id)===String(b.dataset.billOt));
+    if(r) openModuleWithPrefill('finance', {patient_id:r.patient_id, description:`OT / Surgery: ${r.procedure_name} (${r.surgeon_name||'Surgeon'})`, amount:r.operation_fee||0});
+  });
+    document.querySelectorAll('[data-pad]').forEach(b=>b.onclick=()=>{
     const r = rows.find(x=>String(x.id)===String(b.dataset.pad));
     if(r) printOfficialPad(key, r);
   });
@@ -2082,6 +2934,19 @@ function formatValue(k,v){
   return typeof v==='object'?JSON.stringify(v):v;
 }
 
+async function syncInvoicePaidStatus(invoiceId){
+  if(!invoiceId) return;
+  const [{data:inv},{data:pays}] = await Promise.all([
+    sb.from('invoices').select('id,amount,status').eq('id',invoiceId).maybeSingle(),
+    sb.from('payments').select('amount').eq('invoice_id',invoiceId)
+  ]);
+  if(!inv) return;
+  const totalPaid = (pays||[]).reduce((sum,x)=>sum+Number(x.amount||0),0);
+  const amt = Number(inv.amount||0);
+  const nextStatus = (amt>0 && totalPaid>=amt) ? 'paid' : (totalPaid>0 ? 'partially_paid' : 'unpaid');
+  await sb.from('invoices').update({paid_amount:totalPaid, status:nextStatus}).eq('id',invoiceId);
+}
+
 async function saveRecord(e,key,m){
   e.preventDefault();
   const form=e.target,payload={};
@@ -2113,9 +2978,13 @@ async function saveRecord(e,key,m){
   }
   const recordId=form.elements.record_id?.value;
   const prevRow=recordId?rows.find(r=>String(r.id)===String(recordId)):null;
-  const result=recordId?await sb.from(m.table).update(payload).eq('id',recordId):await sb.from(m.table).insert(payload);
+  const result=recordId?await sb.from(m.table).update(payload).eq('id',recordId):await sb.from(m.table).insert(payload).select();
   const error=result.error;
   if(error){$('formMsg').textContent=error.message;$('formMsg').className='note bad';return;}
+  if(key==='payments'&&payload.invoice_id){
+    await syncInvoicePaidStatus(payload.invoice_id);
+    await fillSelects(key,m);
+  }
   if(key==='admissions'){
     if(prevRow?.bed_id&&String(prevRow.bed_id)!==String(payload.bed_id)){
       await sb.from('beds').update({status:'available'}).eq('id',prevRow.bed_id);
@@ -2127,12 +2996,35 @@ async function saveRecord(e,key,m){
     }
     await fillSelects(key,m);
   }
+  if(key==='finance' && !recordId && posCart.length){
+    for(const item of posCart.filter(c=>c.type==='medicine' && c.ref_id)){
+      const med = posMeds.find(x=>String(x.id)===String(item.ref_id));
+      if(med){
+        const nextQty = Math.max(0, Number(med.quantity||0) - Number(item.qty||1));
+        await sb.from('medicines').update({quantity:nextQty}).eq('id', med.id);
+      }
+    }
+    posCart = [];
+  }
+  logAudit(recordId?'UPDATE':'INSERT', m.table, recordId || (result.data?.[0]?.id||''), JSON.stringify(payload).slice(0,200));
+  if(e?._collectPay && result.data?.[0]?.id){
+    const inv = result.data[0];
+    closeDrawer();
+    await openModuleWithPrefill('payments', {invoice_id:inv.id, amount:inv.amount});
+    return;
+  }
   toast(recordId?'Record updated successfully.':'Record saved successfully.');
   form.reset();
   form.elements.record_id.value='';
   $('saveRecord').textContent='Save record';
   closeDrawer();
   await loadRows(key,m);
+  if(key==='patients' && !recordId && result.data?.[0]){
+    printPatientCard(result.data[0]);
+  }
+  if(key==='finance' && !recordId && result.data?.[0]){
+    printOfficialPad('finance', result.data[0]);
+  }
 }
 
 async function deleteRow(table,id,key,m){
@@ -2141,10 +3033,15 @@ async function deleteRow(table,id,key,m){
   const prevRow=rows.find(r=>String(r.id)===String(id));
   const {error}=await sb.from(table).delete().eq('id',id);
   if(error){toast(error.message,true);return;}
+  if(key==='payments'&&prevRow?.invoice_id){
+    await syncInvoicePaidStatus(prevRow.invoice_id);
+    await fillSelects(key,m);
+  }
   if(key==='admissions'&&prevRow?.bed_id&&prevRow.status==='admitted'){
     await sb.from('beds').update({status:'available'}).eq('id',prevRow.bed_id);
     await fillSelects(key,m);
   }
+  logAudit('DELETE', table, id, 'Deleted record #'+id);
   toast('Record deleted.');
   await loadRows(key,m);
 }
@@ -2152,7 +3049,7 @@ async function deleteRow(table,id,key,m){
 async function directoryPage(m){
   setPage(m.label,m.desc);
   searchTerm='';
-  let q=sb.from(m.table).select('*').order('full_name').limit(300);
+  let q=sb.from(m.table).select('*').order(m.table==='profiles'?'full_name':'created_at',{ascending:m.table==='profiles'}).limit(300);
   if(profile.role!=='super_admin')q=q.eq('hospital_id',profile.hospital_id);
   if(m.table==='profiles')q=q.neq('role','patient');
   const {data,error}=await q;
@@ -2416,6 +3313,133 @@ async function manageUser(action,targetUser){
   }
 }
 
+function renderLoginHospitalInfo(h, sourceLabel){
+  if(!h) return;
+  const name = h.name || 'Yeasin Hospital & Diagnostic';
+  const phone = h.phone || '24/7 Emergency & OPD';
+  const email = h.email || 'info@yeasinhms.com';
+  const address = h.address || 'Chattogram, Bangladesh';
+  if($('lhName')) $('lhName').textContent = name;
+  if($('lhBadge')) $('lhBadge').textContent = sourceLabel || 'Hospital Info';
+  if($('lhPhone')){
+    $('lhPhone').textContent = phone;
+    $('lhPhone').href = h.phone ? 'tel:' + h.phone.replace(/\s+/g,'') : '#';
+  }
+  if($('lhEmail')){
+    $('lhEmail').textContent = email;
+    $('lhEmail').href = h.email ? 'mailto:' + h.email : '#';
+  }
+  if($('lhAddress')) $('lhAddress').textContent = address;
+  if($('loginHospMobile') && $('loginHospCard')){
+    $('loginHospMobile').innerHTML = $('loginHospCard').outerHTML.replace('id="loginHospCard"','');
+  }
+}
+let cachedPublicHospitals = [];
+function updateLoginHospCount(n){
+  document.querySelectorAll('.lhAllCount').forEach(el=>{
+    el.textContent = n > 0 ? `Hospitals (${n})` : 'Hospitals';
+  });
+}
+function renderLoginHospitalsList(list, query=''){
+  const q = query.trim().toLowerCase();
+  const filtered = (list||[]).filter(h=>!q || [h.name,h.address,h.phone,h.email,h.description].some(v=>String(v||'').toLowerCase().includes(q)));
+  if(!filtered.length) return '<div class="empty">No hospitals found matching your search.</div>';
+  return filtered.map((h,i)=>`
+    <div class="hosp-list-item">
+      <div class="hosp-list-head">
+        <b>${esc(h.name || 'Hospital')}</b>
+        <span class="pill ${h.status==='active'?'':'warn'}">${esc(h.status || 'active')}</span>
+      </div>
+      ${h.description ? `<div style="font-size:12px;color:var(--muted)">${esc(h.description)}</div>` : ''}
+      <div class="hosp-list-meta">
+        ${h.phone ? `<span>📞 <a href="tel:${esc(String(h.phone).replace(/\s+/g,''))}">${esc(h.phone)}</a></span>` : ''}
+        ${h.email ? `<span>✉️ <a href="mailto:${esc(h.email)}">${esc(h.email)}</a></span>` : ''}
+        ${h.address ? `<span>📍 ${esc(h.address)}</span>` : ''}
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-top:4px">
+        <button type="button" class="btn sm light" onclick="selectPreviewHospital(${i})">Show on Card</button>
+      </div>
+    </div>
+  `).join('');
+}
+window.selectPreviewHospital = function(idx){
+  const q = ($('hospModalSearch')?.value||'').trim().toLowerCase();
+  const filtered = cachedPublicHospitals.filter(h=>!q || [h.name,h.address,h.phone,h.email,h.description].some(v=>String(v||'').toLowerCase().includes(q)));
+  const h = filtered[idx];
+  if(h){
+    renderLoginHospitalInfo(h, h.status==='active'?'Live':'Hospital');
+    $('modalClose')?.click();
+  }
+};
+window.openLoginHospitalsModal = async function(){
+  openModal({
+    title: 'All Added Hospitals',
+    bodyHtml: '<div id="hospModalWrap"><div class="empty">Loading hospitals...</div></div>',
+    wide: true,
+    buttons: [{label:'Close', variant:'light', value:true}]
+  });
+  try{
+    const {data, error} = await sb.from('hospitals').select('id,name,phone,email,address,description,status').order('id',{ascending:true});
+    if(!error && data && data.length){
+      cachedPublicHospitals = data;
+      try{localStorage.setItem('yhms_hospitals_list', JSON.stringify(data));}catch(e){}
+      updateLoginHospCount(data.length);
+    }
+  }catch(e){}
+  const list = cachedPublicHospitals.length ? cachedPublicHospitals : [{
+    name: $('lhName')?.textContent || 'Yeasin Hospital & Diagnostic',
+    phone: $('lhPhone')?.textContent || '24/7 Emergency & OPD',
+    email: $('lhEmail')?.textContent || 'info@yeasinhms.com',
+    address: $('lhAddress')?.textContent || 'Chattogram, Bangladesh',
+    status: 'active'
+  }];
+  if(!cachedPublicHospitals.length) cachedPublicHospitals = list;
+  const wrap = $('hospModalWrap');
+  if(wrap){
+    wrap.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+        <span style="font-size:12px;color:var(--muted)">Showing ${list.length} hospital${list.length===1?'':'s'}</span>
+        <input id="hospModalSearch" class="search" style="width:220px" placeholder="Search hospital...">
+      </div>
+      <div id="hospModalList" class="hosp-list-grid">${renderLoginHospitalsList(list)}</div>
+    `;
+    const inp = $('hospModalSearch');
+    if(inp) inp.oninput = () => { $('hospModalList').innerHTML = renderLoginHospitalsList(cachedPublicHospitals, inp.value); };
+  }
+};
+async function loadLoginHospitalInfo(){
+  try{
+    const cachedList = localStorage.getItem('yhms_hospitals_list');
+    if(cachedList){
+      const arr = JSON.parse(cachedList);
+      if(Array.isArray(arr) && arr.length){
+        cachedPublicHospitals = arr;
+        updateLoginHospCount(arr.length);
+      }
+    }
+    const cached = localStorage.getItem('yhms_hospital_public');
+    if(cached) renderLoginHospitalInfo(JSON.parse(cached), 'Hospital Info');
+  }catch(e){}
+  try{
+    const {data, error} = await sb.from('hospitals').select('id,name,phone,email,address,description,status').order('id',{ascending:true});
+    if(!error && data && data.length){
+      cachedPublicHospitals = data;
+      try{localStorage.setItem('yhms_hospitals_list', JSON.stringify(data));}catch(e){}
+      const activeHosp = data.find(x=>x.status==='active') || data[0];
+      renderLoginHospitalInfo(activeHosp, 'Live');
+      updateLoginHospCount(data.length);
+      try{localStorage.setItem('yhms_hospital_public',JSON.stringify({id:activeHosp.id,name:activeHosp.name,phone:activeHosp.phone,email:activeHosp.email,address:activeHosp.address}));}catch(e){}
+    }
+  }catch(e){}
+}
+if($('langToggle')){
+  $('langToggle').addEventListener('click', ()=>{
+    appLang = appLang === 'bn' ? 'en' : 'bn';
+    try{ localStorage.setItem('yhms_lang', appLang); }catch(e){}
+    applyLanguageUI();
+  });
+  applyLanguageUI();
+}
 $('loginForm').onsubmit=login;
 startApp().catch(error=>{
   console.error('APP START ERROR:',error);
