@@ -1214,6 +1214,11 @@ async function getDoctorAllowedPatientIds(){
   return [...ids];
 }
 
+async function openModuleWithPrefill(key, data){
+  pendingPrefill = {key, data: data || {}};
+  await openPage(key, true);
+}
+
 async function openInvoicePaymentFromBarcode(invId){
   if(!modules.payments.roles.includes(profile.role)){
     toast('Only Accountant or Admin can collect invoice payments.', true);
@@ -1233,53 +1238,62 @@ async function openInvoicePaymentFromBarcode(invId){
   await openModuleWithPrefill('payments', {invoice_id: inv.id, amount: rem || inv.amount});
 }
 
+let _posLoadingPid = null;
 async function loadPatientServicesToPos(pid){
   if(!pid){ toast('Select a patient first.', true); return; }
-  const hf = q => profile.role==='super_admin' ? q : q.eq('hospital_id', profile.hospital_id);
-  const [labRes, otRes, recRes, admRes] = await Promise.all([
-    hf(sb.from('lab_orders').select('*').eq('patient_id', pid).order('created_at',{ascending:false}).limit(20)),
-    hf(sb.from('ot_records').select('*').eq('patient_id', pid).order('created_at',{ascending:false}).limit(10)).then(r=>r).catch(()=>({data:[]})),
-    hf(sb.from('medical_records').select('*').eq('patient_id', pid).order('created_at',{ascending:false}).limit(5)),
-    hf(sb.from('admissions').select('*,bed:beds(bed_number,bed_type)').eq('patient_id', pid).eq('status','admitted').limit(5))
-  ]);
-  let added = 0;
-  const docFee = posCatalog.find(f=>f.category==='doctor_fee');
-  if(docFee && !posCart.some(c=>c.type==='doctor_fee')){
-    addToPosCart({type:'doctor_fee', ref_id:docFee.id, name:docFee.item_name, price:Number(docFee.default_price||500)});
-    added++;
-  }
-  (labRes?.data||[]).forEach(l=>{
-    if(l.status==='cancelled') return;
-    const fee = posCatalog.find(f=>f.category==='lab_test' && f.item_name.toLowerCase().includes(String(l.test_name||'').toLowerCase().split(' ')[0]));
-    addToPosCart({type:'lab_test', ref_id:l.id, name:'Lab: '+l.test_name, price:Number(fee?.default_price||500)});
-    added++;
-  });
-  (otRes?.data||[]).forEach(o=>{
-    if(o.status==='cancelled') return;
-    addToPosCart({type:'operation_fee', ref_id:o.id, name:'OT: '+o.procedure_name, price:Number(o.operation_fee||0)});
-    added++;
-  });
-  (recRes?.data||[]).slice(0,1).forEach(r=>{
-    const rxText = String(r.prescription||'').toLowerCase();
-    posMeds.forEach(m=>{
-      if(rxText.includes(String(m.medicine_name||'').toLowerCase())){
-        addToPosCart({type:'medicine', ref_id:m.id, name:m.medicine_name+(m.strength?' '+m.strength:''), price:Number(m.unit_price||0)});
-        added++;
-      }
+  if(_posLoadingPid === String(pid)) return;
+  _posLoadingPid = String(pid);
+  try{
+    const hf = q => profile.role==='super_admin' ? q : q.eq('hospital_id', profile.hospital_id);
+    const [labRes, otRes, admRes, invRes] = await Promise.all([
+      hf(sb.from('lab_orders').select('*').eq('patient_id', pid).order('created_at',{ascending:false}).limit(20)),
+      hf(sb.from('ot_records').select('*').eq('patient_id', pid).order('created_at',{ascending:false}).limit(10)).then(r=>r).catch(()=>({data:[]})),
+      hf(sb.from('admissions').select('*,bed:beds(bed_number,bed_type)').eq('patient_id', pid).eq('status','admitted').limit(5)),
+      hf(sb.from('invoices').select('description').eq('patient_id', pid).order('created_at',{ascending:false}).limit(20))
+    ]);
+    const billedText = (invRes?.data||[]).map(i=>String(i.description||'')).join('\n').toLowerCase();
+    let added = 0;
+    const docFee = posCatalog.find(f=>f.category==='doctor_fee');
+    if(docFee && !posCart.some(c=>c.type==='doctor_fee') && !billedText.includes(String(docFee.item_name||'').toLowerCase()) && !billedText.includes('doctor fee')){
+      addToPosCart({type:'doctor_fee', ref_id:docFee.id, name:docFee.item_name, price:Number(docFee.default_price||500)});
+      added++;
+    }
+    (labRes?.data||[]).forEach(l=>{
+      if(l.status==='cancelled') return;
+      const lbl = 'Lab: '+l.test_name;
+      if(billedText.includes(lbl.toLowerCase()) || posCart.some(c=>c.type==='lab_test' && String(c.ref_id)===String(l.id))) return;
+      const fee = posCatalog.find(f=>f.category==='lab_test' && f.item_name.toLowerCase().includes(String(l.test_name||'').toLowerCase().split(' ')[0]));
+      addToPosCart({type:'lab_test', ref_id:l.id, name:lbl, price:Number(fee?.default_price||500)});
+      added++;
     });
-  });
-  (admRes?.data||[]).forEach(a=>{
-    const bFee = posCatalog.find(f=>f.category==='bed_charge');
-    addToPosCart({type:'bed_charge', ref_id:a.bed_id, name:'Bed: '+(a.bed?.bed_number||'Ward'), price:Number(bFee?.default_price||800)});
-    added++;
-  });
-  toast(added ? `Loaded ${added} patient service(s) into POS Cart!` : 'No recent unbilled services found for this patient.');
+    (otRes?.data||[]).forEach(o=>{
+      if(o.status==='cancelled') return;
+      const lbl = 'OT: '+o.procedure_name;
+      if(billedText.includes(lbl.toLowerCase()) || posCart.some(c=>c.type==='operation_fee' && String(c.ref_id)===String(o.id))) return;
+      addToPosCart({type:'operation_fee', ref_id:o.id, name:lbl, price:Number(o.operation_fee||0)});
+      added++;
+    });
+    (admRes?.data||[]).forEach(a=>{
+      const bType = String(a.bed?.bed_type || 'General');
+      const bNum = a.bed?.bed_number ? ' ('+a.bed.bed_number+')' : '';
+      if(billedText.includes('bed charge:') || posCart.some(c=>c.type==='bed_charge' && String(c.ref_id)===String(a.bed_id))) return;
+      const admDateStr = a.admission_date || new Date().toISOString().slice(0,10);
+      const days = Math.max(1, Math.ceil((Date.now() - new Date(admDateStr)) / 86400000));
+      const bFee = posCatalog.find(f=>f.category==='bed_charge' && String(f.item_name||'').toLowerCase().includes(bType.toLowerCase())) || posCatalog.find(f=>f.category==='bed_charge');
+      const fallbackRates = {General:800, Private:2000, Cabin:2500, ICU:5000, 'OT Room':3000};
+      const rate = Number(bFee?.default_price ?? fallbackRates[bType] ?? 800);
+      addToPosCart({type:'bed_charge', ref_id:a.bed_id, name:`Bed Charge: ${bType}${bNum} (${days}d)`, price: rate * days});
+      added++;
+    });
+    toast(added ? `Loaded ${added} unbilled service(s) into POS Cart!` : 'No new unbilled services found for this patient.');
+  }finally{
+    setTimeout(()=>{ _posLoadingPid = null; }, 400);
+  }
 }
 
 window.autoBillPatient = async function(pid){
   $('appModal')?.classList.add('hidden');
   await openModuleWithPrefill('finance', {patient_id: pid});
-  setTimeout(()=>loadPatientServicesToPos(pid), 350);
 };
 
 /* Print Patient Smart Card / Summary */
@@ -1332,11 +1346,16 @@ async function printPatientCard(patient){
 
 /* Official Pad Print for Lab, Records, Invoices */
 async function printOfficialPad(type, row){
-  let p = null;
+  let p = null, docProf = null;
+  const fetches = [];
   if(row.patient_id){
-    const {data} = await sb.from('patients').select('*').eq('id', row.patient_id).maybeSingle();
-    p = data;
+    fetches.push(sb.from('patients').select('*').eq('id', row.patient_id).maybeSingle().then(r=>{ p = r.data; }));
   }
+  if(row.doctor_id){
+    fetches.push(sb.from('profiles').select('full_name,email,phone').eq('id', row.doctor_id).maybeSingle().then(r=>{ docProf = r.data; }));
+  }
+  if(fetches.length) await Promise.all(fetches);
+  const docName = docProf?.full_name || (profile.role==='doctor' ? profile.full_name : '') || 'Attending Physician';
   const titleMap = {laboratory:'Laboratory Test Report', records:'Clinical Prescription & Record', finance:'Official Hospital Invoice'};
   const qrVal = type==='laboratory' ? `YHMS-LAB|ID:${p?.patient_number||row.patient_id}|TEST:${row.test_name}|STATUS:${row.status}|RES:${String(row.result||'').slice(0,80)}` : ('YHMS:' + (p?.id || row.patient_id || row.id));
   let bodySections = '';
@@ -1346,11 +1365,59 @@ async function printOfficialPad(type, row){
       <div class="pad-section"><h4>Result</h4><div style="white-space:pre-wrap">${esc(row.result || 'Pending')}</div></div>
       ${row.notes?`<div class="pad-section"><h4>Notes</h4>${esc(row.notes)}</div>`:''}`;
   } else if(type==='records'){
+    const rxLines = String(row.prescription||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+    const rxRowsHtml = rxLines.length ? `
+      <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:6px">
+        <thead>
+          <tr style="border-bottom:1.5px solid #0f172a;text-align:left;color:#0f172a">
+            <th style="padding:6px 4px;width:26px">#</th>
+            <th style="padding:6px 4px">Medicine &amp; Strength</th>
+            <th style="padding:6px 4px">Dosage &amp; Instructions</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rxLines.map((ln, idx) => {
+            const clean = ln.replace(/^[-•\d.)\s]+/, '').trim();
+            const parts = clean.split(/\s+[—-]\s+|\s*\|\s*/);
+            const medName = parts[0] || clean;
+            const instr = parts.slice(1).join(' • ') || 'As directed by physician';
+            return `<tr style="border-bottom:1px solid #e2e8f0">
+              <td style="padding:7px 4px;font-weight:700;color:#475569">${idx+1}.</td>
+              <td style="padding:7px 4px;font-weight:700;color:#0f172a">${esc(medName)}</td>
+              <td style="padding:7px 4px;color:#1e293b">${esc(instr)}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>` : '<div style="color:#64748b;font-size:12px;margin-top:6px">No medicines prescribed.</div>';
+
     bodySections = `
-      <div class="pad-section"><h4>Diagnosis</h4><div style="white-space:pre-wrap">${esc(row.diagnosis)}</div></div>
-      <div class="pad-section"><h4>Rx / Prescription</h4><div style="white-space:pre-wrap">${esc(row.prescription || '—')}</div></div>
-      ${row.treatment?`<div class="pad-section"><h4>Treatment Notes</h4>${esc(row.treatment)}</div>`:''}
-      ${row.follow_up_date?`<div class="pad-section"><h4>Follow-up Date</h4><b>${esc(row.follow_up_date)}</b></div>`:''}`;
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;margin-bottom:10px;border-radius:8px;background:#f1f5f9;border-left:4px solid #0284c7">
+        <div>
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#64748b;font-weight:700">Prescribing Physician</div>
+          <div style="font-size:14px;font-weight:800;color:#0f172a">Dr. ${esc(docName.replace(/^Dr\.?\s*/i,''))}</div>
+        </div>
+        <div style="text-align:right;font-size:11px;color:#475569">
+          ${docProf?.phone ? `<div>Tel: ${esc(docProf.phone)}</div>` : ''}
+          ${docProf?.email ? `<div>${esc(docProf.email)}</div>` : ''}
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1.65fr;gap:14px;align-items:start">
+        <div style="border-right:1.5px solid #e2e8f0;padding-right:12px;display:flex;flex-direction:column;gap:10px">
+          <div class="pad-section" style="margin:0">
+            <h4>Diagnosis / C/C</h4>
+            <div style="white-space:pre-wrap;font-size:12px;color:#0f172a">${esc(row.diagnosis || '—')}</div>
+          </div>
+          ${row.treatment?`<div class="pad-section" style="margin:0"><h4>Advice &amp; Treatment</h4><div style="white-space:pre-wrap;font-size:12px;color:#1e293b">${esc(row.treatment)}</div></div>`:''}
+          ${row.follow_up_date?`<div class="pad-section" style="margin:0"><h4>Next Follow-up</h4><b style="font-size:12.5px;color:#0284c7">${esc(row.follow_up_date)}</b></div>`:''}
+        </div>
+        <div class="pad-section" style="margin:0">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            <span style="font-size:26px;font-weight:900;line-height:1;color:#0284c7;font-family:Georgia,serif">℞</span>
+            <h4 style="margin:0;border:0;padding:0;font-size:12px;letter-spacing:.05em">PRESCRIPTION / MEDICATION SCHEDULE</h4>
+          </div>
+          ${rxRowsHtml}
+        </div>
+      </div>`;
   } else if(type==='finance'){
     const rawDesc = String(row.description || '');
     const [itemsPart, summaryPart] = rawDesc.split('|').map(s=>s.trim());
@@ -1396,7 +1463,7 @@ async function printOfficialPad(type, row){
         </div>
         ${bodySections}
         <div class="pad-sign">
-          <span>Issued by: ${esc(profile.full_name)}</span>
+          <span>${type==='records' ? 'Doctor: Dr. ' + esc(docName.replace(/^Dr\.?\s*/i,'')) : 'Issued by: ' + esc(profile.full_name)}</span>
           <span class="sig-line">Authorized Signature</span>
         </div>
         <div style="text-align:center;font-size:10px;color:#64748b;margin-top:12px;padding-top:6px;border-top:1px dashed #cbd5e1">Yeasin HMS — Hospital Management</div>
@@ -1513,10 +1580,11 @@ async function lookupAndOpenPatientHub(code){
   const allowedKeys = ['records','laboratory','ot_records','vitals','appointments','nursing','admissions','finance']
     .filter(k => modules[k].roles.includes(profile.role) || (profile.role==='pharmacist' && k==='records'));
 
-  const fetched = {};
+  const fetched = {}, fetchErrors = {};
   await Promise.all(allowedKeys.map(async k => {
-    const {data} = await sb.from(modules[k].table).select('*').eq('patient_id', p.id).order('created_at',{ascending:false}).limit(25);
+    const {data, error:fErr} = await sb.from(modules[k].table).select('*').eq('patient_id', p.id).order('created_at',{ascending:false}).limit(25);
     fetched[k] = data || [];
+    if(fErr) fetchErrors[k] = fErr.message || 'Permission denied';
   }));
   const canPharm = ['pharmacist','hospital_admin'].includes(profile.role);
   let hospMeds = [];
@@ -1586,7 +1654,7 @@ async function lookupAndOpenPatientHub(code){
         ${(fetched.records?.[0]?.prescription)?`<div><span>Latest Rx / Medicines</span><b style="white-space:pre-wrap;text-align:right;max-width:65%">${esc(fetched.records[0].prescription)}</b></div>`:''}
       </div>
       ${quickLabHtml}
-      ${canPharm ? buildQuickPharmHtml(p, fetched.records||[], hospMeds) : ''}
+      ${canPharm ? buildQuickPharmHtml(p, fetched.records||[], hospMeds, fetchErrors.records) : ''}
       <div class="hub-actions">
         ${allowedKeys.filter(k=>modules[k].fields && modules[k].roles.includes(profile.role)).map(k=>`<button type="button" class="btn light sm" data-hub-add="${k}">+ Add ${esc(modules[k].label.slice(0,-1)||modules[k].label)}</button>`).join('')}
       </div>
@@ -1862,10 +1930,13 @@ async function openPendingPrescriptionsModal(){
   });
 }
 
-function buildQuickPharmHtml(p, recs, hospMeds){
+function buildQuickPharmHtml(p, recs, hospMeds, recErr){
+  if(recErr){
+    return `<div style="margin-top:12px;padding:12px;border-radius:12px;border:1px solid var(--amber);background:rgba(245,158,11,.08);font-size:12.5px;color:var(--ink)"><b>Prescription blocked by Supabase RLS:</b> ${esc(recErr)}<div style="margin-top:4px;font-size:11.5px;color:var(--muted)">Run the updated <code>supabase_upgrade.sql</code> in Supabase SQL Editor so Pharmacist can read prescriptions.</div></div>`;
+  }
   const rxRec = (recs||[]).find(r => String(r.prescription||'').trim());
   if(!rxRec){
-    return `<div style="margin-top:12px;padding:12px;border-radius:12px;border:1px dashed var(--line);font-size:12.5px;color:var(--muted)">No doctor prescription found for this patient yet.</div>`;
+    return `<div style="margin-top:12px;padding:12px;border-radius:12px;border:1px dashed var(--line);font-size:12.5px;color:var(--muted)">No doctor prescription found for this patient yet. (If a doctor already saved an Rx, run the updated <code>supabase_upgrade.sql</code> in Supabase SQL Editor to grant Pharmacist read access.)</div>`;
   }
   const lines = String(rxRec.prescription||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
   const medOptions = (selectedId) => `<option value="">-- Skip / Buy Outside --</option>` + (hospMeds||[]).map(m =>
