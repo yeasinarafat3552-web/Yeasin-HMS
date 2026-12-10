@@ -36,7 +36,7 @@
   --muted:#94a3b8;
   --line:rgba(255,255,255,.16);
   --line-soft:rgba(255,255,255,.08);
-  --glass-blur:blur(12px) saturate(150%);
+  --glass-blur:none;
   --glass-edge:inset 0 1px 0 rgba(255,255,255,.26),inset 1px 0 0 rgba(255,255,255,.09),inset 0 -1px 0 rgba(0,0,0,.22);
   --green:#34d399;
   --orange:#fbbf24;
@@ -102,7 +102,7 @@ button{cursor:pointer;border:0;transition:transform .14s ease,background-color .
   background:radial-gradient(circle at 30% 25%,rgba(56,189,248,.22),rgba(8,15,29,.94) 72%);
   border:1.5px solid rgba(125,211,252,.58);
   box-shadow:0 10px 26px -6px rgba(56,189,248,.48),inset 0 1.5px 1px rgba(255,255,255,.42),inset 0 -1px 2px rgba(56,189,248,.28);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  -webkit-
 }
 .brand-logo:after{content:'';position:absolute;inset:2px;border-radius:12px;border:1px solid rgba(255,255,255,.18);pointer-events:none}
 .brand-logo svg{width:42px;height:42px;display:block;filter:drop-shadow(0 1px 6px rgba(56,189,248,.5))}
@@ -131,7 +131,7 @@ button{cursor:pointer;border:0;transition:transform .14s ease,background-color .
 .auth-badge{
   display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;
   background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);
-  font-size:12px;font-weight:600;color:#bae6fd;backdrop-filter:blur(14px);margin-bottom:22px;
+  font-size:12px;font-weight:600;color:#bae6fd;margin-bottom:22px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
 }
 .auth-badge i{width:7px;height:7px;border-radius:50%;background:#38bdf8;box-shadow:0 0 12px #38bdf8;display:block}
@@ -139,13 +139,13 @@ button{cursor:pointer;border:0;transition:transform .14s ease,background-color .
 .auth-art h1 em{font-style:normal;background:linear-gradient(120deg,#e0f2fe,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
 .auth-art p{color:#cbd5e1;opacity:.9;line-height:1.75;max-width:470px;font-size:15px;margin:0}
 .auth-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;position:relative;z-index:1;margin-top:32px}
-.auth-feat{padding:14px 15px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.auth-feat{padding:14px 15px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
 .auth-feat b{display:block;font-size:12px;color:#f8fafc;margin-bottom:4px}
 .auth-feat span{font-size:11px;color:#bae6fd;opacity:.85;line-height:1.4;display:block}
 .auth-hosp-card{
   position:relative;z-index:1;margin-top:22px;padding:16px 18px;border-radius:18px;
   background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
-  backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);
+  -webkit-
   box-shadow:0 12px 30px -8px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.24);
 }
 .auth-hosp-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
@@ -276,7 +276,7 @@ html[data-theme="light"] .auth-hosp-mobile .auth-hosp-btn{color:#0369a1;backgrou
   position:sticky;top:14px;height:calc(100vh - 28px);overflow:auto;z-index:35;
   border:1px solid var(--side-border);display:flex;flex-direction:column;
   box-shadow:var(--shadow),var(--glass-edge);
-  backdrop-filter:blur(28px) saturate(185%);-webkit-backdrop-filter:blur(28px) saturate(185%);
+  -webkit-
 }
 .sidebar::-webkit-scrollbar{width:5px}
 .sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:99px}
@@ -311,7 +311,7 @@ html[data-theme="light"] .auth-hosp-mobile .auth-hosp-btn{color:#0369a1;backgrou
   position:sticky;top:14px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
   padding:14px 22px;margin:14px 0 22px;border-radius:20px;
   background:var(--surface);
-  backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);
+  -webkit-
   border:1px solid var(--line);box-shadow:var(--shadow-sm),var(--glass-edge);
 }
 .top-left{display:flex;align-items:center;gap:12px}
@@ -340,7 +340,7 @@ html[data-theme="light"] .auth-hosp-mobile .auth-hosp-btn{color:#0369a1;backgrou
 .kbd{position:absolute;right:10px;font-size:10px;font-weight:700;color:var(--muted);background:var(--surface2);border:1px solid var(--line);padding:2px 6px;border-radius:6px;pointer-events:none}
 
 .icon-btn{
-  width:40px;height:40px;border-radius:11px;background:var(--surface);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);
+  width:40px;height:40px;border-radius:11px;background:var(--surface);-webkit-border:1px solid var(--line);
   color:var(--ink2);display:grid;place-items:center;flex-shrink:0;box-shadow:var(--shadow-sm);position:relative;
 }
 .icon-btn:hover{border-color:var(--accent);color:var(--accent)}
@@ -349,7 +349,7 @@ html[data-theme="light"] .auth-hosp-mobile .auth-hosp-btn{color:#0369a1;backgrou
 
 .user-chip{
   display:flex;align-items:center;gap:10px;padding:4px 12px 4px 5px;
-  background:var(--surface);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow-sm);
+  background:var(--surface);-webkit-border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow-sm);
 }
 .avatar{
   width:34px;height:34px;border-radius:50%;
@@ -365,7 +365,7 @@ html[data-theme="light"] .auth-hosp-mobile .auth-hosp-btn{color:#0369a1;backgrou
 .dash-hero p{font-size:13px;color:var(--muted);margin:4px 0 0}
 .dash-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .date-pill{
-  font-size:12px;font-weight:600;color:var(--ink2);background:var(--surface);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  font-size:12px;font-weight:600;color:var(--ink2);background:var(--surface);-webkit-
   border:1px solid var(--line);padding:9px 14px;border-radius:11px;box-shadow:var(--shadow-sm);
   display:inline-flex;align-items:center;gap:7px;
 }
@@ -475,7 +475,7 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
 
 /* Toast & Modal */
 .toast{
-  position:fixed;right:22px;bottom:22px;background:rgba(24,32,46,.82);backdrop-filter:blur(22px);color:#f8fafc;
+  position:fixed;right:22px;bottom:22px;background:rgba(24,32,46,.82);color:#f8fafc;
   padding:13px 18px;border-radius:14px;box-shadow:var(--shadow-lg),var(--glass-edge);z-index:85;
   font-size:12.5px;font-weight:600;max-width:360px;border:1px solid rgba(125,211,252,.35);
 }
@@ -525,7 +525,7 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
 .hub-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
 
 .popover-wrap{position:relative}
-.notif-pop{position:absolute;right:0;top:48px;width:290px;background:color-mix(in srgb,var(--surface-solid) 84%,transparent);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg),var(--glass-edge);padding:14px;z-index:45}
+.notif-pop{position:absolute;right:0;top:48px;width:290px;background:color-mix(in srgb,var(--surface-solid) 84%,transparent);-webkit-border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg),var(--glass-edge);padding:14px;z-index:45}
 .notif-pop h4{font:800 13px Manrope,sans-serif;margin:0 0 10px}
 .notif-item{padding:9px 10px;border-radius:10px;background:var(--surface2);border:1px solid var(--line);font-size:11.5px;color:var(--ink2);margin-bottom:7px}
 .notif-item:last-child{margin-bottom:0}
@@ -581,7 +581,7 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
   .top-right .search-box svg{left:12px}
   .top-right .search-box .search{width:100%;height:auto;padding:9px 12px 9px 36px;color:var(--ink);cursor:text;text-indent:0}
   .top-right .search-box .search::placeholder{color:var(--muted)}
-  .topbar,.panel,.stat,.mobile-nav{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  
   .kbd{display:none}
   .user-chip{padding:3px}
   .user-chip .meta{display:none}
@@ -613,7 +613,7 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
 
   .mobile-nav{
     display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;
-    background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);
+    background:color-mix(in srgb,var(--surface) 92%,transparent);
     border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:28;
   }
   .m-nav-btn{
@@ -804,7 +804,7 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
             <div class="notif-item"><b id="notifRoleLabel">Role Active</b>Authorized modules loaded.</div>
           </div>
         </div>
-        <div class="user-chip">
+        <div class="user-chip" id="userProfileChip" title="My Profile">
           <div class="avatar" id="avatar">Y</div>
           <div class="meta"><b id="userName">User</b><small id="userRole">Role</small></div>
         </div>
@@ -880,25 +880,25 @@ const icons={
 const roleNames={super_admin:'Super Admin',hospital_admin:'Hospital Admin',doctor:'Doctor',receptionist:'Receptionist',nurse:'Nurse',pharmacist:'Pharmacist',lab_technician:'Lab Technician',accountant:'Accountant',patient:'Patient'};
 
 const modules={
- patients:{label:'Patients',icon:icons.patients,roles:['super_admin','hospital_admin','doctor','receptionist'],table:'patients',desc:'Patient registration and patient directory.',fields:[['patient_number','Patient ID','text',1],['full_name','Full name','text',1],['phone','Phone','tel',1],['email','Email','email'],['date_of_birth','Date of birth','date'],['gender','Gender','select',['Male','Female','Other']],['blood_group','Blood group','select',['A+','A-','B+','B-','AB+','AB-','O+','O-']],['address','Address','textarea'],['emergency_contact','Emergency contact','tel']],cols:['patient_number','full_name','phone','gender','blood_group','created_at']},
- appointments:{label:'Appointments',icon:icons.appointments,roles:['super_admin','hospital_admin','doctor','receptionist','patient'],table:'appointments',desc:'Schedule, review and update appointments.',fields:[['patient_id','Patient','patient',1],['doctor_id','Doctor','doctor',1],['appointment_date','Date & time','datetime-local',1],['reason','Reason','textarea'],['status','Status','select',['scheduled','confirmed','completed','cancelled']]],cols:['id','patient_id','doctor_id','appointment_date','status','reason']},
- doctors:{label:'Doctors & Staff',icon:icons.doctors,roles:['super_admin','hospital_admin','receptionist'],table:'profiles',desc:'Hospital team directory. Create accounts from User Management.',readonly:true,cols:['full_name','email','phone','role','status']},
+ patients:{label:'Patients',icon:icons.patients,roles:['hospital_admin','doctor','receptionist'],table:'patients',desc:'Patient registration and patient directory.',fields:[['patient_number','Patient ID','text',1],['full_name','Full name','text',1],['phone','Phone','tel',1],['email','Email','email'],['date_of_birth','Date of birth','date'],['gender','Gender','select',['Male','Female','Other']],['blood_group','Blood group','select',['A+','A-','B+','B-','AB+','AB-','O+','O-']],['address','Address','textarea'],['emergency_contact','Emergency contact','tel']],cols:['patient_number','full_name','phone','gender','blood_group','created_at']},
+ appointments:{label:'Appointments',icon:icons.appointments,roles:['hospital_admin','doctor','receptionist','patient'],table:'appointments',desc:'Schedule, review and update appointments.',fields:[['patient_id','Patient','patient',1],['doctor_id','Doctor','doctor',1],['appointment_date','Date & time','datetime-local',1],['reason','Reason','textarea'],['status','Status','select',['scheduled','confirmed','completed','cancelled']]],cols:['id','patient_id','doctor_id','appointment_date','status','reason']},
+ doctors:{label:'Doctors & Staff',icon:icons.doctors,roles:['hospital_admin','receptionist'],table:'profiles',desc:'Hospital team directory. Create accounts from User Management.',readonly:true,cols:['full_name','email','phone','role','status']},
  nursing:{label:'Nursing Care',icon:icons.nursing,roles:['nurse'],table:'nursing_notes',desc:'Nursing notes and observations.',fields:[['patient_id','Patient','patient',1],['note','Nursing note','textarea',1],['observations','Observations','textarea']],cols:['patient_id','note','observations','created_at']},
  vitals:{label:'Patient Vitals',icon:icons.vitals,roles:['nurse'],table:'patient_vitals',desc:'Record patient observations.',fields:[['patient_id','Patient','patient',1],['temperature','Temperature °C','number'],['blood_pressure','Blood pressure','text'],['pulse','Pulse','number'],['oxygen_saturation','Oxygen saturation %','number'],['notes','Notes','textarea']],cols:['patient_id','temperature','blood_pressure','pulse','oxygen_saturation','created_at']},
- laboratory:{label:'Laboratory',icon:icons.laboratory,roles:['super_admin','hospital_admin','doctor','lab_technician'],table:'lab_orders',desc:'Manage test requests and results.',fields:[['patient_id','Patient','patient',1],['test_name','Test name','text',1],['status','Status','select',['requested','sample_collected','processing','completed','cancelled']],['result','Result','textarea'],['notes','Notes','textarea']],cols:['patient_name','test_name','status','result','created_at']},
- pharmacy:{label:'Pharmacy & Stock',icon:icons.pharmacy,roles:['super_admin','hospital_admin','pharmacist'],table:'medicines',desc:'Medicine catalogue, batch and stock control.',fields:[['medicine_name','Medicine name','text',1],['strength','Strength','text'],['batch_number','Batch number','text'],['quantity','Quantity','number',1],['unit_price','Unit price','number'],['expiry_date','Expiry date','date']],cols:['medicine_name','strength','batch_number','quantity','unit_price','expiry_date']},
- admissions:{label:'Admissions & Beds',icon:icons.admissions,roles:['super_admin','hospital_admin','doctor','receptionist','nurse'],table:'admissions',desc:'Inpatient admissions and bed allocation.',fields:[['patient_id','Patient','patient',1],['bed_id','Bed','bed',1],['admission_date','Admission date','date',1],['discharge_date','Discharge date','date'],['reason','Admission reason','textarea'],['status','Status','select',['admitted','discharged','transferred']]],cols:['patient_id','bed_number','admission_date','discharge_date','status']},
- beds:{label:'Bed Management',icon:icons.beds,roles:['super_admin','hospital_admin','receptionist','nurse'],table:'beds',desc:'Ward, bed type and availability.',fields:[['bed_number','Bed number','text',1],['ward','Ward','text'],['bed_type','Bed type','select',['General','Private','ICU','Cabin','OT Room']],['status','Status','select',['available','occupied','maintenance']],['notes','Notes','textarea']],cols:['bed_number','ward','bed_type','status']},
+ laboratory:{label:'Laboratory',icon:icons.laboratory,roles:['hospital_admin','doctor','lab_technician'],table:'lab_orders',desc:'Manage test requests and results.',fields:[['patient_id','Patient','patient',1],['test_name','Test name','text',1],['status','Status','select',['requested','sample_collected','processing','completed','cancelled']],['result','Result','textarea'],['notes','Notes','textarea']],cols:['patient_name','test_name','status','result','created_at']},
+ pharmacy:{label:'Pharmacy & Stock',icon:icons.pharmacy,roles:['hospital_admin','pharmacist'],table:'medicines',desc:'Medicine catalogue, batch and stock control.',fields:[['medicine_name','Medicine name','text',1],['strength','Strength','text'],['batch_number','Batch number','text'],['quantity','Quantity','number',1],['unit_price','Unit price','number'],['expiry_date','Expiry date','date']],cols:['medicine_name','strength','batch_number','quantity','unit_price','expiry_date']},
+ admissions:{label:'Admissions & Beds',icon:icons.admissions,roles:['hospital_admin','doctor','receptionist','nurse'],table:'admissions',desc:'Inpatient admissions and bed allocation.',fields:[['patient_id','Patient','patient',1],['bed_id','Bed','bed',1],['admission_date','Admission date','date',1],['discharge_date','Discharge date','date'],['reason','Admission reason','textarea'],['status','Status','select',['admitted','discharged','transferred']]],cols:['patient_id','bed_number','admission_date','discharge_date','status']},
+ beds:{label:'Bed Management',icon:icons.beds,roles:['hospital_admin','receptionist','nurse'],table:'beds',desc:'Ward, bed type and availability.',fields:[['bed_number','Bed number','text',1],['ward','Ward','text'],['bed_type','Bed type','select',['General','Private','ICU','Cabin','OT Room']],['status','Status','select',['available','occupied','maintenance']],['notes','Notes','textarea']],cols:['bed_number','ward','bed_type','status','admitted_patient']},
  referrals:{label:'Referrals',icon:icons.referrals,roles:['doctor'],table:'referrals',desc:'Refer patients to another doctor or department.',fields:[['patient_id','Patient','patient',1],['referred_to','Referred doctor','doctor_name',1],['reason','Reason','textarea',1],['notes','Notes','textarea']],cols:['patient_id','referred_to','reason','created_at']},
  records:{label:'Medical Records',icon:icons.records,roles:['doctor'],table:'medical_records',desc:'Clinical notes and follow-up records.',fields:[['patient_id','Patient','patient',1],['diagnosis','Diagnosis','textarea',1],['prescription','Prescription','textarea'],['treatment','Treatment notes','textarea'],['medical_history','Medical history','textarea'],['follow_up_date','Follow-up date','date']],cols:['patient_id','diagnosis','prescription','follow_up_date','created_at']},
- finance:{label:'Billing & Accounts',icon:icons.finance,roles:['super_admin','hospital_admin','accountant'],table:'invoices',desc:'Patient invoices and payment status.',fields:[['patient_id','Patient','patient',1],['description','Description','textarea',1],['amount','Amount','number',1],['due_date','Due date','date'],['status','Status','select',['unpaid','partially_paid','paid','cancelled']]],cols:['patient_id','description','amount','paid_amount','status','due_date']},
- payments:{label:'Payments',icon:icons.payments,roles:['super_admin','hospital_admin','accountant'],table:'payments',desc:'Record invoice payments.',fields:[['invoice_id','Invoice','invoice',1],['amount','Amount','number',1],['method','Payment method','select',['cash','card','bank_transfer','mobile_banking']],['reference','Reference','text']],cols:['invoice_id','patient_id','amount','method','reference','created_at']},
- expenses:{label:'Expenses',icon:icons.expenses,roles:['super_admin','hospital_admin','accountant'],table:'expenses',desc:'Record and review hospital expenses.',fields:[['category','Category','text',1],['description','Description','textarea'],['amount','Amount','number',1],['expense_date','Expense date','date']],cols:['category','description','amount','expense_date']},
+ finance:{label:'Billing & Accounts',icon:icons.finance,roles:['hospital_admin','accountant'],table:'invoices',desc:'Patient invoices and payment status.',fields:[['patient_id','Patient','patient',1],['description','Description','textarea',1],['amount','Amount','number',1],['due_date','Due date','date'],['status','Status','select',['unpaid','partially_paid','paid','cancelled']]],cols:['patient_id','description','amount','paid_amount','status','due_date']},
+ payments:{label:'Payments',icon:icons.payments,roles:['hospital_admin','accountant'],table:'payments',desc:'Record invoice payments.',fields:[['invoice_id','Invoice','invoice',1],['amount','Amount','number',1],['method','Payment method','select',['cash','card','bank_transfer','mobile_banking']],['reference','Reference','text']],cols:['invoice_id','patient_id','amount','method','reference','created_at']},
+ expenses:{label:'Expenses',icon:icons.expenses,roles:['hospital_admin','accountant'],table:'expenses',desc:'Record and review hospital expenses.',fields:[['category','Category','text',1],['description','Description','textarea'],['amount','Amount','number',1],['expense_date','Expense date','date']],cols:['category','description','amount','expense_date']},
  hospitals:{label:'Hospitals',icon:icons.hospitals,roles:['super_admin'],table:'hospitals',desc:'Manage hospitals in the network.',fields:[['name','Hospital name','text',1],['slug','Unique slug','text',1],['email','Email','email'],['phone','Phone','tel'],['address','Address','textarea'],['description','Description','textarea']],cols:['name','slug','email','phone','status']},
  subscriptions:{label:'Subscriptions',icon:icons.subscriptions,roles:['super_admin','hospital_admin'],table:'hospital_subscriptions',desc:'Hospital subscription plans managed by Super Admin.',fields:[['plan_name','Plan','select',['Monthly','Quarterly','Yearly','Custom'],1],['amount','Amount (BDT)','number',1],['start_date','Start date','date',1],['end_date','Expiry date','date',1],['payment_method','Payment method','select',['bKash','Nagad','Bank Transfer','Cash']],['payment_reference','Payment reference / TrxID','text'],['status','Status','select',['active','pending','expired','suspended'],1],['notes','Notes','textarea']],cols:['hospital_id','plan_name','amount','start_date','end_date','payment_method','status']},
- fee_catalog:{label:'Fee Catalog',icon:icons.fee_catalog,roles:['super_admin','hospital_admin','accountant','receptionist'],table:'fee_catalog',desc:'Default prices for Doctor Visits, Lab Tests, Operation/OT & Beds.',fields:[['category','Category','select',['doctor_fee','lab_test','operation_fee','bed_charge','other'],1],['item_name','Service / Item name','text',1],['item_code','Short code','text'],['default_price','Default price (BDT)','number',1],['notes','Notes','textarea']],cols:['category','item_name','item_code','default_price','is_active']},
- ot_records:{label:'OT & Surgery',icon:icons.ot_records,roles:['super_admin','hospital_admin','doctor','nurse','receptionist','accountant'],table:'ot_records',desc:'Operation Theatre schedule, surgeon notes and surgery fees.',fields:[['patient_id','Patient','patient',1],['procedure_name','Operation / Procedure','text',1],['surgeon_name','Surgeon / Doctor','doctor_name'],['anesthesia_type','Anesthesia','select',['General','Spinal','Local','Sedation']],['ot_room','OT Room','ot_room'],['operation_date','Operation date','datetime-local'],['operation_fee','Operation fee (BDT)','number',1],['status','Status','select',['scheduled','in_progress','completed','cancelled']],['notes','OT Notes','textarea']],cols:['patient_id','procedure_name','surgeon_name','ot_room','operation_fee','status','operation_date']},
- doctor_schedules:{label:'Doctor Schedules',icon:icons.doctor_schedules,roles:['super_admin','hospital_admin','doctor','receptionist','patient'],table:'doctor_schedules',desc:'Doctor chamber days, timings, fees and daily patient limits.',fields:[['doctor_name','Doctor','doctor_name',1],['department','Department','text',1],['available_days','Available days','text',1],['time_slot','Time slot','text',1],['consultation_fee','Consultation fee','number',1],['daily_limit','Daily limit','number'],['status','Status','select',['active','on_leave','inactive']]],cols:['doctor_name','department','available_days','time_slot','consultation_fee','status']},
+ fee_catalog:{label:'Fee Catalog',icon:icons.fee_catalog,roles:['hospital_admin','accountant','receptionist'],table:'fee_catalog',desc:'Default prices for Doctor Visits, Lab Tests, Operation/OT & Beds.',fields:[['category','Category','select',['doctor_fee','lab_test','operation_fee','bed_charge','other'],1],['item_name','Service / Item name','text',1],['item_code','Short code','text'],['default_price','Default price (BDT)','number',1],['notes','Notes','textarea']],cols:['category','item_name','item_code','default_price','is_active']},
+ ot_records:{label:'OT & Surgery',icon:icons.ot_records,roles:['hospital_admin','doctor','nurse','receptionist','accountant'],table:'ot_records',desc:'Operation Theatre schedule, surgeon notes and surgery fees.',fields:[['patient_id','Patient','patient',1],['procedure_name','Operation / Procedure','text',1],['surgeon_name','Surgeon / Doctor','doctor_name'],['anesthesia_type','Anesthesia','select',['General','Spinal','Local','Sedation']],['ot_room','OT Room','ot_room'],['operation_date','Operation date','datetime-local'],['operation_fee','Operation fee (BDT)','number',1],['status','Status','select',['scheduled','in_progress','completed','cancelled']],['notes','OT Notes','textarea']],cols:['patient_id','procedure_name','surgeon_name','ot_room','operation_fee','status','operation_date']},
+ doctor_schedules:{label:'Doctor Schedules',icon:icons.doctor_schedules,roles:['hospital_admin','doctor','receptionist','patient'],table:'doctor_schedules',desc:'Doctor chamber days, timings, fees and daily patient limits.',fields:[['doctor_name','Doctor','doctor_name',1],['department','Department','text',1],['available_days','Available days','text',1],['time_slot','Time slot','text',1],['consultation_fee','Consultation fee','number',1],['daily_limit','Daily limit','number'],['status','Status','select',['active','on_leave','inactive']]],cols:['doctor_name','department','available_days','time_slot','consultation_fee','status']},
  audit_logs:{label:'Audit Logs',icon:icons.audit_logs,roles:['super_admin','hospital_admin'],table:'audit_logs',desc:'Security trail of record creations, edits and deletions.',readonly:true,cols:['user_name','user_role','action','table_name','details','created_at']},
  users:{label:'User Management',icon:icons.users,roles:['super_admin','hospital_admin'],table:'profiles',desc:'Create and manage staff and patient accounts.',users:true,cols:['full_name','email','phone','role','status']}
 };
@@ -1509,15 +1509,21 @@ async function lookupAndOpenPatientHub(code){
     }
   }
 
-  // Fetch only modules this role can access
+  // Fetch only modules this role can access (pharmacist gets read-only records for Rx dispensing)
   const allowedKeys = ['records','laboratory','ot_records','vitals','appointments','nursing','admissions','finance']
-    .filter(k => modules[k].roles.includes(profile.role));
+    .filter(k => modules[k].roles.includes(profile.role) || (profile.role==='pharmacist' && k==='records'));
 
   const fetched = {};
   await Promise.all(allowedKeys.map(async k => {
     const {data} = await sb.from(modules[k].table).select('*').eq('patient_id', p.id).order('created_at',{ascending:false}).limit(25);
     fetched[k] = data || [];
   }));
+  const canPharm = ['pharmacist','hospital_admin'].includes(profile.role);
+  let hospMeds = [];
+  if(canPharm){
+    const {data:mData} = await sb.from('medicines').select('*').eq('hospital_id', p.hospital_id || profile.hospital_id).order('medicine_name').limit(300);
+    hospMeds = mData || [];
+  }
 
   let activeTab = allowedKeys[0] || '';
   const renderTab = () => {
@@ -1580,8 +1586,9 @@ async function lookupAndOpenPatientHub(code){
         ${(fetched.records?.[0]?.prescription)?`<div><span>Latest Rx / Medicines</span><b style="white-space:pre-wrap;text-align:right;max-width:65%">${esc(fetched.records[0].prescription)}</b></div>`:''}
       </div>
       ${quickLabHtml}
+      ${canPharm ? buildQuickPharmHtml(p, fetched.records||[], hospMeds) : ''}
       <div class="hub-actions">
-        ${allowedKeys.filter(k=>modules[k].fields).map(k=>`<button type="button" class="btn light sm" data-hub-add="${k}">+ Add ${esc(modules[k].label.slice(0,-1)||modules[k].label)}</button>`).join('')}
+        ${allowedKeys.filter(k=>modules[k].fields && modules[k].roles.includes(profile.role)).map(k=>`<button type="button" class="btn light sm" data-hub-add="${k}">+ Add ${esc(modules[k].label.slice(0,-1)||modules[k].label)}</button>`).join('')}
       </div>
       <div class="hub-tabs">
         ${allowedKeys.map(k=>`<button type="button" class="hub-tab ${k===activeTab?'active':''}" data-hub-tab="${k}" id="hubTabBtn_${k}">${esc(modules[k].label)} (${(fetched[k]||[]).length})</button>`).join('')}
@@ -1667,6 +1674,7 @@ async function lookupAndOpenPatientHub(code){
     };
   }
 
+  if(canPharm) bindQuickPharmForm(p, hospMeds);
   renderTab();
   document.querySelectorAll('[data-hub-tab]').forEach(b=>b.onclick=()=>{
     activeTab = b.dataset.hubTab;
@@ -1679,6 +1687,283 @@ async function lookupAndOpenPatientHub(code){
     pendingPrefill = {key:targetKey, data:{patient_id:p.id}};
     await openPage(targetKey, true);
   });
+}
+
+/* Consolidated Invoice + Pharmacy Basic Medicines & Selective Rx Dispense */
+async function addItemsToConsolidatedInvoice(patientId, hospitalId, lineItems, note){
+  const validItems = (lineItems||[]).filter(x => Number(x.total||0) > 0);
+  if(!validItems.length) return null;
+  const subTotal = validItems.reduce((s,x)=>s + Number(x.total||0), 0);
+  const newDesc = validItems.map(x => `${x.label} x${x.qty} = ৳${Number(x.total).toFixed(0)}`).join('\n') + (note ? `\n${note}` : '');
+  const {data:openInvs} = await sb.from('invoices')
+    .select('*')
+    .eq('hospital_id', hospitalId)
+    .eq('patient_id', patientId)
+    .neq('status', 'paid')
+    .order('created_at', {ascending:false})
+    .limit(1);
+  if(openInvs?.length){
+    const ex = openInvs[0];
+    const mergedDesc = [ex.description, newDesc].filter(Boolean).join('\n');
+    const mergedAmt = Number(ex.amount||0) + subTotal;
+    const paidAmt = Number(ex.paid_amount||0);
+    const nextStatus = (paidAmt >= mergedAmt && mergedAmt > 0) ? 'paid' : (paidAmt > 0 ? 'partial' : (ex.status || 'unpaid'));
+    const {data, error} = await sb.from('invoices').update({
+      description: mergedDesc,
+      amount: mergedAmt,
+      status: nextStatus
+    }).eq('id', ex.id).select();
+    if(error) throw error;
+    return data?.[0] || null;
+  }
+  const due = new Date(Date.now() + 7*86400000).toISOString().slice(0,10);
+  const {data, error} = await sb.from('invoices').insert({
+    hospital_id: hospitalId,
+    patient_id: patientId,
+    description: newDesc,
+    amount: subTotal,
+    paid_amount: 0,
+    due_date: due,
+    status: 'unpaid',
+    created_by: user.id
+  }).select();
+  if(error) throw error;
+  return data?.[0] || null;
+}
+
+async function mergeAllOpenInvoices(key, m){
+  const hospId = profile.role==='super_admin' ? null : profile.hospital_id;
+  let q = sb.from('invoices').select('*').neq('status', 'paid').order('created_at', {ascending:true});
+  if(hospId) q = q.eq('hospital_id', hospId);
+  const {data:openList, error} = await q;
+  if(error){ toast(error.message, true); return; }
+  const groups = {};
+  (openList||[]).forEach(inv => {
+    const k = `${inv.hospital_id}:${inv.patient_id}`;
+    (groups[k] = groups[k] || []).push(inv);
+  });
+  const toMerge = Object.values(groups).filter(g => g.length > 1);
+  if(!toMerge.length){ toast('No duplicate unpaid invoices found to merge.'); return; }
+  const ok = await showConfirmModal('Merge Open Invoices', `Found ${toMerge.length} patient(s) with multiple unpaid invoices. Combine each patient's unpaid bills into a single consolidated invoice?`);
+  if(!ok) return;
+  for(const grp of toMerge){
+    const primary = grp[0];
+    const extras = grp.slice(1);
+    const mergedDesc = grp.map(x => x.description).filter(Boolean).join('\n');
+    const mergedAmt = grp.reduce((s,x)=>s + Number(x.amount||0), 0);
+    const mergedPaid = grp.reduce((s,x)=>s + Number(x.paid_amount||0), 0);
+    const nextStatus = (mergedPaid >= mergedAmt && mergedAmt > 0) ? 'paid' : (mergedPaid > 0 ? 'partial' : 'unpaid');
+    await sb.from('invoices').update({
+      description: mergedDesc,
+      amount: mergedAmt,
+      paid_amount: mergedPaid,
+      status: nextStatus
+    }).eq('id', primary.id);
+    for(const ex of extras){
+      await sb.from('payments').update({invoice_id: primary.id}).eq('invoice_id', ex.id);
+      await sb.from('invoices').delete().eq('id', ex.id);
+    }
+  }
+  toast(`Merged unpaid invoices for ${toMerge.length} patient(s).`);
+  await loadRows(key, m);
+}
+
+const BASIC_BD_MEDICINES = [
+  ['Napa (Paracetamol)','500mg','BD-101',500,1.2,'2028-06-30'],
+  ['Napa Extend','665mg','BD-102',300,2.0,'2028-06-30'],
+  ['Sergel (Esomeprazole)','20mg','BD-103',400,7.0,'2028-05-31'],
+  ['Seclo (Omeprazole)','20mg','BD-104',400,6.0,'2028-05-31'],
+  ['Maxpro (Esomeprazole)','20mg','BD-105',300,7.0,'2028-04-30'],
+  ['Azithromycin','500mg','BD-106',200,35.0,'2027-12-31'],
+  ['Cefixime','200mg','BD-107',200,38.0,'2027-12-31'],
+  ['Amoxicillin','500mg','BD-108',300,8.0,'2028-01-31'],
+  ['Ciprofloxacin','500mg','BD-109',250,15.0,'2028-02-28'],
+  ['Metronidazole','400mg','BD-110',400,2.5,'2028-06-30'],
+  ['Metformin','500mg','BD-111',350,4.0,'2028-08-31'],
+  ['Amlodipine','5mg','BD-112',300,5.0,'2028-08-31'],
+  ['Losartan Potassium','50mg','BD-113',250,8.0,'2028-07-31'],
+  ['Atorvastatin','10mg','BD-114',250,12.0,'2028-07-31'],
+  ['Montair (Montelukast)','10mg','BD-115',250,16.0,'2028-05-31'],
+  ['Fexo (Fexofenadine)','120mg','BD-116',300,9.0,'2028-06-30'],
+  ['Alatrol (Cetirizine)','10mg','BD-117',400,3.0,'2028-09-30'],
+  ['Domperidone (Motigut)','10mg','BD-118',350,3.5,'2028-06-30'],
+  ['Ondansetron','4mg','BD-119',200,10.0,'2028-03-31'],
+  ['Ketorolac','10mg','BD-120',200,12.0,'2028-03-31'],
+  ['Orsaline-N (ORS)','Sachet','BD-121',600,6.0,'2028-12-31'],
+  ['Normal Saline 0.9% IV','1000ml','BD-122',120,95.0,'2028-04-30'],
+  ['Ringer Lactate IV','1000ml','BD-123',100,105.0,'2028-04-30'],
+  ['5% Dextrose in Aqua IV','1000ml','BD-124',80,100.0,'2028-04-30'],
+  ['Ceftriaxone IV/IM Inj','1g','BD-125',150,180.0,'2027-11-30'],
+  ['Omeprazole IV Inj','40mg','BD-126',150,90.0,'2027-12-31'],
+  ['Salbutamol Nebulizer Sol','5mg/ml','BD-127',80,110.0,'2028-02-28'],
+  ['Napa Syrup','60ml','BD-128',120,35.0,'2028-03-31'],
+  ['Azithromycin Suspension','15ml','BD-129',80,95.0,'2027-12-31'],
+  ['Vitamin B-Complex','Tab','BD-130',500,2.0,'2028-10-31'],
+  ['Calcium + Vitamin D3','500mg','BD-131',300,9.0,'2028-09-30'],
+  ['Ceevit (Vitamin C)','250mg','BD-132',500,2.0,'2028-10-31'],
+  ['Povidone Iodine Sol','100ml','BD-133',60,85.0,'2028-06-30'],
+  ['Disposable Syringe','5ml','BD-134',500,12.0,'2029-12-31']
+];
+
+async function seedBasicMedicines(key, m){
+  const hospId = profile.hospital_id;
+  if(!hospId){ toast('No hospital selected.', true); return; }
+  const {data:existing} = await sb.from('medicines').select('medicine_name,strength').eq('hospital_id', hospId);
+  const existingSet = new Set((existing||[]).map(x => (String(x.medicine_name||'').trim() + '|' + String(x.strength||'').trim()).toLowerCase()));
+  const toInsert = BASIC_BD_MEDICINES
+    .filter(([name, str]) => !existingSet.has((name + '|' + str).toLowerCase()))
+    .map(([medicine_name, strength, batch_number, quantity, unit_price, expiry_date]) => ({
+      hospital_id: hospId, medicine_name, strength, batch_number, quantity, unit_price, expiry_date
+    }));
+  if(!toInsert.length){ toast('All 34 basic medicines are already in stock!'); return; }
+  const {error} = await sb.from('medicines').insert(toInsert);
+  if(error){ toast(error.message, true); return; }
+  toast(`Added ${toInsert.length} basic medicines to Pharmacy!`);
+  logAudit('INSERT', 'medicines', 'seed_basic', `Added ${toInsert.length} basic medicines`);
+  await loadRows(key, m);
+}
+
+async function openPendingPrescriptionsModal(){
+  const hospId = profile.hospital_id;
+  const [{data:recs}, {data:pats}] = await Promise.all([
+    sb.from('medical_records').select('id,patient_id,diagnosis,prescription,created_at').eq('hospital_id', hospId).order('created_at',{ascending:false}).limit(40),
+    sb.from('patients').select('id,full_name,patient_number,phone').eq('hospital_id', hospId).limit(500)
+  ]);
+  const patMap = {};
+  (pats||[]).forEach(x => { patMap[String(x.id)] = x; });
+  const rxList = (recs||[]).filter(r => String(r.prescription||'').trim());
+  openModal({
+    title: '💊 Patient Prescriptions (Select to Dispense)',
+    wide: true,
+    bodyHtml: rxList.length ? `
+      <p style="font-size:12px;color:var(--muted);margin:0 0 10px">Select a prescription to dispense medicines from Pharmacy stock (patients who want to buy outside can simply skip or uncheck items):</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Date</th><th>Patient</th><th>Diagnosis</th><th>Prescription</th><th></th></tr></thead>
+        <tbody>
+          ${rxList.map(r => {
+            const pt = patMap[String(r.patient_id)] || {};
+            return `<tr>
+              <td data-label="Date">${esc(String(r.created_at||'').slice(0,10))}</td>
+              <td data-label="Patient"><b>${esc(pt.full_name || 'Patient')}</b><br><span style="font-size:11px;color:var(--muted)">${esc(pt.patient_number||'')}</span></td>
+              <td data-label="Diagnosis">${esc(String(r.diagnosis||'—').slice(0,40))}</td>
+              <td data-label="Prescription" style="max-width:260px;white-space:pre-wrap;font-size:11.5px">${esc(String(r.prescription||'').slice(0,120))}</td>
+              <td><button type="button" class="btn sm" data-open-rx-pat="${esc(r.patient_id)}">Dispense</button></td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table></div>` : '<div class="empty">No prescriptions found yet.</div>',
+    buttons: [{label:'Close', variant:'ghost', value:true}]
+  });
+  document.querySelectorAll('[data-open-rx-pat]').forEach(b => {
+    b.onclick = async () => {
+      $('appModal').classList.add('hidden');
+      await lookupAndOpenPatientHub(b.dataset.openRxPat);
+    };
+  });
+}
+
+function buildQuickPharmHtml(p, recs, hospMeds){
+  const rxRec = (recs||[]).find(r => String(r.prescription||'').trim());
+  if(!rxRec){
+    return `<div style="margin-top:12px;padding:12px;border-radius:12px;border:1px dashed var(--line);font-size:12.5px;color:var(--muted)">No doctor prescription found for this patient yet.</div>`;
+  }
+  const lines = String(rxRec.prescription||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  const medOptions = (selectedId) => `<option value="">-- Skip / Buy Outside --</option>` + (hospMeds||[]).map(m =>
+    `<option value="${esc(m.id)}" ${String(m.id)===String(selectedId)?'selected':''}>${esc(m.medicine_name)}${m.strength?' '+esc(m.strength):''} (Stock:${m.quantity||0} • ৳${m.unit_price||0})</option>`
+  ).join('');
+  return `
+    <div id="quickPharmBox" style="margin-top:14px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface2)">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+        <b style="font-size:13.5px;color:var(--ink)">💊 Pharmacy Rx Dispense (Uncheck if buying outside)</b>
+        <span class="pill">${lines.length} Rx item(s)</span>
+      </div>
+      <form id="quickPharmForm">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          ${lines.map((line, i) => {
+            const cleanName = line.replace(/^[-•\d.)\s]+/,'').split('—')[0].split('-')[0].trim().toLowerCase();
+            const firstWord = cleanName.split(/\s+/)[0] || '';
+            const match = (hospMeds||[]).find(m => {
+              const mn = String(m.medicine_name||'').toLowerCase();
+              return (cleanName && mn.includes(cleanName)) || (firstWord.length>=3 && mn.includes(firstWord));
+            });
+            const qtyMatch = line.match(/(?:x|\*)\s*(\d+)/i);
+            const defQty = qtyMatch ? Number(qtyMatch[1]) : 10;
+            const inStock = match && Number(match.quantity||0) > 0;
+            return `<div class="pharm-rx-row" style="display:grid;grid-template-columns:24px 1.2fr 1.5fr 76px 78px;gap:8px;align-items:center;padding:8px;border-radius:10px;background:var(--surface);border:1px solid var(--line)">
+              <input type="checkbox" class="prx-chk" data-idx="${i}" ${inStock?'checked':''}>
+              <div style="font-size:12px;line-height:1.3"><b>${esc(line)}</b>${!match?'<div style="color:var(--amber);font-size:10.5px">Not matched in stock</div>':''}</div>
+              <select class="prx-med" data-idx="${i}" style="padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-size:12px">${medOptions(match?.id||'')}</select>
+              <input type="number" min="1" value="${defQty}" class="prx-qty" data-idx="${i}" style="padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-size:12px" title="Qty">
+              <div class="prx-sub" data-idx="${i}" style="font-size:12px;font-weight:700;text-align:right">৳0</div>
+            </div>`;
+          }).join('')}
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap">
+          <div style="font-size:13px">Selected Total: <b id="prxGrandTotal">৳0</b> <span style="font-size:11px;color:var(--muted)">(Adds to patient's consolidated bill)</span></div>
+          <button type="submit" class="btn sm" id="prxDispenseBtn">💊 Dispense Selected &amp; Add to Bill</button>
+        </div>
+      </form>
+    </div>`;
+}
+
+function bindQuickPharmForm(p, hospMeds){
+  const form = $('quickPharmForm');
+  if(!form) return;
+  const medMap = {};
+  (hospMeds||[]).forEach(m => { medMap[String(m.id)] = m; });
+  const recalc = () => {
+    let grand = 0;
+    form.querySelectorAll('.pharm-rx-row').forEach(row => {
+      const chk = row.querySelector('.prx-chk').checked;
+      const medId = row.querySelector('.prx-med').value;
+      const qty = Math.max(0, Number(row.querySelector('.prx-qty').value||0));
+      const med = medMap[String(medId)];
+      const sub = (chk && med) ? Number(med.unit_price||0) * qty : 0;
+      row.querySelector('.prx-sub').textContent = '৳' + sub.toFixed(0);
+      grand += sub;
+    });
+    if($('prxGrandTotal')) $('prxGrandTotal').textContent = '৳' + grand.toFixed(0);
+  };
+  form.addEventListener('change', recalc);
+  form.addEventListener('input', recalc);
+  recalc();
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const items = [];
+    for(const row of form.querySelectorAll('.pharm-rx-row')){
+      const chk = row.querySelector('.prx-chk').checked;
+      const medId = row.querySelector('.prx-med').value;
+      const qty = Math.max(0, Number(row.querySelector('.prx-qty').value||0));
+      const med = medMap[String(medId)];
+      if(!chk || !med || qty <= 0) continue;
+      if(Number(med.quantity||0) < qty){
+        toast(`Insufficient stock for ${med.medicine_name} (Available: ${med.quantity||0})`, true);
+        return;
+      }
+      items.push({ med, qty, label: `Rx: ${med.medicine_name}${med.strength?' '+med.strength:''}`, total: Number(med.unit_price||0)*qty });
+    }
+    if(!items.length){
+      toast('No medicines selected to dispense. (Patient buying outside — nothing billed.)');
+      return;
+    }
+    $('prxDispenseBtn').disabled = true;
+    try{
+      for(const it of items){
+        const nextQty = Math.max(0, Number(it.med.quantity||0) - it.qty);
+        await sb.from('medicines').update({quantity: nextQty}).eq('id', it.med.id);
+      }
+      const hospId = p.hospital_id || profile.hospital_id;
+      const inv = await addItemsToConsolidatedInvoice(p.id, hospId, items);
+      logAudit('DISPENSE', 'medicines', p.id, items.map(x=>`${x.label} x${x.qty}`).join(', ').slice(0,180));
+      toast(`Dispensed ${items.length} medicine(s) & added to consolidated bill!`);
+      $('appModal').classList.add('hidden');
+      if(inv) printOfficialPad('finance', inv);
+    }catch(err){
+      toast(err.message || 'Dispense failed', true);
+    }finally{
+      if($('prxDispenseBtn')) $('prxDispenseBtn').disabled = false;
+    }
+  };
 }
 
 function nav(){
@@ -1712,6 +1997,100 @@ $('signOut').addEventListener('click', async () => {
     btn.disabled = false;
   }
 });
+
+if($('userProfileChip')){
+  $('userProfileChip').addEventListener('click', () => {
+    if(!profile) return;
+    openModal({
+      title: 'My Profile',
+      bodyHtml: `
+        <div class="modal-kv">
+          <div><span>Full Name</span><b>${esc(profile.full_name)}</b></div>
+          <div><span>Email</span><b>${esc(profile.email || user?.email || '—')}</b></div>
+          <div><span>Phone</span><b>${esc(profile.phone || '—')}</b></div>
+          <div><span>Role</span><b>${esc(roleNames[profile.role] || profile.role)}</b></div>
+          <div><span>Hospital</span><b>${esc(hospital?.name || (profile.role==='super_admin' ? 'All Hospitals (Super Admin)' : '—'))}</b></div>
+          <div><span>Status</span><b><span class="pill ${pillClass(profile.status)}">${esc(profile.status||'active')}</span></b></div>
+        </div>`,
+      buttons: [
+        {label:'Sign Out', variant:'danger', onClick:()=>{ $('signOut')?.click(); return false; }},
+        {label:'Close', variant:'light', value:true}
+      ]
+    });
+  });
+}
+
+window.openHospitalStaffModal = async function(hospId, hospName){
+  openModal({
+    title: `${hospName || 'Hospital'} — Overview & Staff`,
+    wide: true,
+    bodyHtml: '<div id="hospStaffBody"><div class="empty">Loading hospital details…</div></div>',
+    buttons: [{label:'Close', variant:'light', value:true}]
+  });
+  const cntQ = tbl => sb.from(tbl).select('id',{count:'exact',head:true}).eq('hospital_id', hospId).then(r=>r.count||0).catch(()=>0);
+  const [profRes, patC, apptC, labC, medC, bedC, otC, invC] = await Promise.all([
+    sb.from('profiles').select('id,full_name,email,phone,role,status').eq('hospital_id', hospId).neq('role','patient'),
+    cntQ('patients'), cntQ('appointments'), cntQ('lab_orders'), cntQ('medicines'), cntQ('beds'), cntQ('ot_records'), cntQ('invoices')
+  ]);
+  const {data, error} = profRes;
+  const box = $('hospStaffBody');
+  if(!box) return;
+  if(error){ box.innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
+  const countsGridHtml = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin-bottom:14px">
+      ${[
+        ['Patients', patC], ['Staff', (data||[]).length], ['Appointments', apptC],
+        ['Lab Tests', labC], ['Pharmacy', medC], ['Beds', bedC], ['OT / Surgery', otC], ['Invoices', invC]
+      ].map(([lbl,n])=>`<div style="padding:8px 10px;border-radius:10px;background:var(--surface2);border:1px solid var(--line);text-align:center"><div style="font-size:10.5px;color:var(--muted);font-weight:700">${lbl}</div><b style="font-size:16px;color:var(--accent-text)">${n}</b></div>`).join('')}
+    </div>`;
+  const roleOrder = {hospital_admin:0, doctor:1, nurse:2, receptionist:3, pharmacist:4, lab_technician:5, accountant:6};
+  const staff = (data||[]).sort((a,b)=>{
+    const ra = roleOrder[a.role] ?? 99;
+    const rb = roleOrder[b.role] ?? 99;
+    if(ra !== rb) return ra - rb;
+    return String(a.full_name||'').localeCompare(String(b.full_name||''));
+  });
+  const rolesAvail = [...new Set(staff.map(s=>s.role))];
+  const renderStaffTable = (roleFilter='all') => {
+    const list = roleFilter==='all' ? staff : staff.filter(s=>s.role===roleFilter);
+    const tbl = $('hospStaffTbl');
+    const cnt = $('hospStaffCount');
+    if(cnt) cnt.textContent = `${list.length} member(s)`;
+    if(!tbl) return;
+    if(!list.length){ tbl.innerHTML = '<div class="empty">No staff found for this role.</div>'; return; }
+    tbl.innerHTML = `
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Full Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Hospital</th><th>Status</th></tr></thead>
+          <tbody>
+            ${list.map(u=>`
+              <tr style="${u.role==='hospital_admin'?'background:var(--accent-soft)':''}">
+                <td data-label="Full Name"><b>${esc(u.full_name)}</b>${u.role==='hospital_admin'?' <span class="pill info">Admin</span>':''}</td>
+                <td data-label="Email">${esc(u.email||'—')}</td>
+                <td data-label="Phone">${esc(u.phone||'—')}</td>
+                <td data-label="Role">${esc(roleNames[u.role]||u.role)}</td>
+                <td data-label="Hospital">${esc(hospName||'—')}</td>
+                <td data-label="Status"><span class="pill ${pillClass(u.status)}">${esc(u.status||'active')}</span></td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`;
+  };
+  box.innerHTML = countsGridHtml + `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+      <span id="hospStaffCount" class="pill info">${staff.length} member(s)</span>
+      <div style="display:flex;align-items:center;gap:8px">
+        <label style="font-size:12px;font-weight:700;color:var(--muted)">Filter Role:</label>
+        <select id="hospStaffRoleFilter" class="search" style="width:auto;min-width:170px;padding:7px 12px">
+          <option value="all">All Roles (${staff.length})</option>
+          ${rolesAvail.map(r=>`<option value="${esc(r)}">${esc(roleNames[r]||r)} (${staff.filter(s=>s.role===r).length})</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <div id="hospStaffTbl"></div>`;
+  renderStaffTable('all');
+  $('hospStaffRoleFilter').onchange = e => renderStaffTable(e.target.value);
+};
 
 async function startApp(){
   if(!sb){
@@ -2215,9 +2594,9 @@ async function renderSuperAdminDashboard(){
     const subBadge = hSub
       ? `<span class="pill ${hSub.status==='active'?'':(hSub.status==='pending'?'warn':'red')}">${esc(hSub.plan_name)} • ${esc(hSub.status)}${hSub.end_date?' ('+esc(hSub.end_date)+')':''}</span>`
       : '<span class="pill info">No Plan Yet</span>';
-    return `<tr>
-      <td data-label="Hospital"><b>${esc(h.name)}</b><br><small style="color:var(--muted)">${esc(h.phone||h.email||'—')}</small></td>
-      <td data-label="Staff">${hStaff}</td>
+    return `<tr style="cursor:pointer" data-sa-hosp-id="${h.id}" data-sa-hosp-name="${esc(h.name)}">
+      <td data-label="Hospital"><b style="color:var(--accent-text)">${esc(h.name)}</b><br><small style="color:var(--muted)">${esc(h.phone||h.email||'—')}</small></td>
+      <td data-label="Staff"><button type="button" class="btn light sm">👥 ${hStaff} Staff</button></td>
       <td data-label="Patients">${hPats}</td>
       <td data-label="Subscription">${subBadge}</td>
       <td data-label="Status"><span class="pill ${pillClass(h.status)}">${esc(h.status||'active')}</span></td>
@@ -2289,6 +2668,7 @@ async function renderSuperAdminDashboard(){
     </div>`;
 
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openPage(b.dataset.go, true));
+  document.querySelectorAll('[data-sa-hosp-id]').forEach(tr=>tr.onclick=()=>openHospitalStaffModal(tr.dataset.saHospId, tr.dataset.saHospName));
   document.querySelectorAll('[data-sa-approve]').forEach(b=>b.onclick=async()=>{
     const sid = b.dataset.saApprove;
     const {error} = await sb.from('hospital_subscriptions').update({status:'active', approved_by:user.id}).eq('id', sid);
@@ -3043,10 +3423,12 @@ async function modulePage(key,m){
       <div class="toolbar">
         <input id="tableSearch" class="search" placeholder="Search ${m.label.toLowerCase()}…">
         ${key==='payments'?'<button type="button" class="btn light sm" id="payScanInvBtn">📷 Scan Invoice Barcode</button>':''}
+        ${key==='pharmacy'?'<button type="button" class="btn light sm" id="loadBasicMedsBtn">📦 + Basic Medicines</button><button type="button" class="btn light sm" id="pharmRxBtn">💊 Prescriptions (Dispense)</button>':''}
+        ${key==='finance'?'<button type="button" class="btn light sm" id="mergeOpenInvBtn">🔗 Merge Unpaid</button>':''}
         ${['payments','finance'].includes(key)?'<button type="button" class="btn light sm" id="dailyClosingBtn">📊 Daily Closing</button>':''}
         <button type="button" class="btn ghost sm" id="exportCsvBtn">⬇ CSV</button>
         <button type="button" class="btn ghost" id="refreshRows">↻ Refresh</button>
-        ${(m.fields && !(key==='subscriptions' && profile.role==='hospital_admin'))?`<button type="button" class="btn" id="openAddDrawer">+ Add ${esc(m.label.endsWith('s')?m.label.slice(0,-1):m.label)}</button>`:''}
+        ${(m.fields && !(key==='subscriptions' && profile.role==='hospital_admin') && !(key==='ot_records' && profile.role==='accountant'))?`<button type="button" class="btn" id="openAddDrawer">+ Add ${esc(m.label.endsWith('s')?m.label.slice(0,-1):m.label)}</button>`:''}
       </div>
     </div>
     <section class="panel">
@@ -3075,6 +3457,13 @@ async function modulePage(key,m){
         await openInvoicePaymentFromBarcode(invId);
       });
     }
+    if(key==='pharmacy'){
+      if($('loadBasicMedsBtn')) $('loadBasicMedsBtn').onclick = () => seedBasicMedicines(key, m);
+      if($('pharmRxBtn')) $('pharmRxBtn').onclick = () => openPendingPrescriptionsModal();
+    }
+    if(key==='finance' && $('mergeOpenInvBtn')){
+      $('mergeOpenInvBtn').onclick = () => mergeAllOpenInvoices(key, m);
+    }
     if(key==='finance'){
       await initPosBillingCart();
       $('posScanBtn').onclick = scanPosItem;
@@ -3098,6 +3487,51 @@ async function modulePage(key,m){
       if($('saveAndPayBtn')) $('saveAndPayBtn').onclick = () => saveRecord({preventDefault:()=>{}, _collectPay:true}, key, m);
     }
     if($('dailyClosingBtn')) $('dailyClosingBtn').onclick = openDailyClosingReport;
+    if(key==='appointments'){
+      const dtEl = $('recordForm')?.elements.appointment_date;
+      const docEl = $('recordForm')?.elements.doctor_id;
+      let schedCache = null;
+      const filterDoctorsByDate = async () => {
+        if(!dtEl || !docEl || !dtEl.value) return;
+        const d = new Date(dtEl.value);
+        if(isNaN(d)) return;
+        const dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+        const dayShort = dayNames[d.getDay()];
+        if(!schedCache){
+          let sq = sb.from('doctor_schedules').select('doctor_name,available_days,status');
+          if(profile.hospital_id) sq = sq.eq('hospital_id', profile.hospital_id);
+          const {data:sData} = await sq.then(r=>r).catch(()=>({data:[]}));
+          schedCache = sData || [];
+        }
+        if(!schedCache.length) return;
+        Array.from(docEl.options).forEach(opt => {
+          if(!opt.value) return;
+          if(!opt.dataset.origName) opt.dataset.origName = opt.textContent;
+          const docName = opt.dataset.origName.trim().toLowerCase();
+          const docScheds = schedCache.filter(s => String(s.doctor_name||'').trim().toLowerCase() === docName);
+          if(!docScheds.length){
+            opt.disabled = false;
+            opt.textContent = opt.dataset.origName;
+            return;
+          }
+          const isAvail = docScheds.some(s => {
+            if(s.status !== 'active') return false;
+            const days = String(s.available_days||'').toLowerCase();
+            return days.includes('every day') || days.includes('sat - fri') || days.includes(dayShort.toLowerCase());
+          });
+          opt.disabled = !isAvail;
+          opt.textContent = isAvail ? opt.dataset.origName : `${opt.dataset.origName} (Unavailable on ${dayShort})`;
+        });
+        if(docEl.selectedOptions[0]?.disabled){
+          docEl.value = '';
+          toast(`Selected doctor is not available on ${dayShort}. Choose an available doctor.`, true);
+        }
+      };
+      if(dtEl){
+        dtEl.addEventListener('change', filterDoctorsByDate);
+        dtEl.addEventListener('input', filterDoctorsByDate);
+      }
+    }
     if(key==='doctor_schedules'){
       const inp = $('recordForm')?.elements.available_days;
       document.querySelectorAll('[data-sday]').forEach(ch=>ch.onclick=()=>{
@@ -3363,6 +3797,26 @@ async function loadRows(key,m){
     const hMap=new Map((hList||[]).map(h=>[String(h.id),h.name]));
     rows=rows.map(r=>({...r, hospital_id:hMap.get(String(r.hospital_id))||r.hospital_id, _raw_hospital_id:r.hospital_id}));
   }
+  if(key==='beds'&&rows.length){
+    let aq=sb.from('admissions').select('bed_id,patient_id,admission_date').eq('status','admitted');
+    let pq=sb.from('patients').select('id,full_name,patient_number');
+    if(profile.role!=='super_admin'){
+      aq=aq.eq('hospital_id',profile.hospital_id);
+      pq=pq.eq('hospital_id',profile.hospital_id);
+    }
+    const [{data:admList},{data:pList}]=await Promise.all([aq,pq]);
+    const pMap=new Map((pList||[]).map(p=>[String(p.id),p]));
+    const bedAdmMap=new Map();
+    (admList||[]).forEach(a=>{
+      if(a.bed_id && !bedAdmMap.has(String(a.bed_id))) bedAdmMap.set(String(a.bed_id), a);
+    });
+    rows=rows.map(r=>{
+      const adm=bedAdmMap.get(String(r.id));
+      const pt=adm?pMap.get(String(adm.patient_id)):null;
+      const lbl=pt?`${pt.full_name}${pt.patient_number?' ('+pt.patient_number+')':''}${adm.admission_date?' • '+adm.admission_date:''}`:'—';
+      return {...r, admitted_patient:lbl};
+    });
+  }
   if(key==='laboratory'&&rows.length){
     let pq=sb.from('patients').select('id,full_name,patient_number');
     if(profile.role!=='super_admin')pq=pq.eq('hospital_id',profile.hospital_id);
@@ -3444,13 +3898,14 @@ function renderRows(key,m){
                 ${key==='patients'&&modules.laboratory.roles.includes(profile.role)?`<button type="button" class="btn ghost sm" data-plab="${r.id}">Lab</button>`:''}
                 ${key==='patients'&&r.phone?`<button type="button" class="btn wa sm" data-wa-p="${r.id}">WA</button>`:''}
                 ${key==='pharmacy'?`<button type="button" class="btn light sm" data-med-qr="${r.id}">QR</button>`:''}
+                ${key==='hospitals'?`<button type="button" class="btn light sm" data-hosp-staff="${r.id}" data-hosp-name="${esc(r.name)}">👥 Staff</button>`:''}
                 ${key==='ot_records'?`<button type="button" class="btn light sm" data-bill-ot="${r.id}">Bill OT</button>`:''}
                 ${key==='subscriptions'&&profile.role==='super_admin'&&r.status!=='active'?`<button type="button" class="btn sm" data-sub-approve="${r.id}">✓ Approve</button>`:''}
                 ${key==='subscriptions'&&profile.role==='super_admin'?`<button type="button" class="btn light sm" data-sub-renew="${r.id}">+30d</button>`:''}
                 ${canPrintPad?`<button type="button" class="btn ghost sm" data-pad="${r.id}">${key==='records'?'Rx Print':'Print'}</button>`:''}
                 ${canClone?`<button type="button" class="btn ghost sm" data-clone="${r.id}">Clone</button>`:''}
-                <button type="button" class="btn light sm" data-edit="${r.id}">Edit</button>
-                <button type="button" class="btn danger sm" data-del="${r.id}">Delete</button>
+                ${(key==='ot_records' && profile.role==='accountant') ? '' : `<button type="button" class="btn light sm" data-edit="${r.id}">Edit</button>
+                <button type="button" class="btn danger sm" data-del="${r.id}">Delete</button>`}
               </div>`}
             </td>
           </tr>`;
@@ -3472,6 +3927,9 @@ function renderRows(key,m){
   document.querySelectorAll('[data-med-qr]').forEach(b=>b.onclick=()=>{
     const r = rows.find(x=>String(x.id)===String(b.dataset.medQr));
     if(r) printMedicineQr(r);
+  });
+  document.querySelectorAll('[data-hosp-staff]').forEach(b=>b.onclick=()=>{
+    openHospitalStaffModal(b.dataset.hospStaff, b.dataset.hospName);
   });
   document.querySelectorAll('[data-bill-ot]').forEach(b=>b.onclick=()=>{
     const r = rows.find(x=>String(x.id)===String(b.dataset.billOt));
@@ -3509,7 +3967,7 @@ async function editRow(id,m,asClone=false){
   if(!form){toast('This directory is read-only.',true);return;}
   form.elements.record_id.value=asClone?'':row.id;
   if(form.elements.hospital_id)form.elements.hospital_id.value=row._raw_hospital_id||row.hospital_id||'';
-  if(key==='subscriptions' && form.elements.status) form.elements.status.disabled = (profile.role==='hospital_admin');
+  if(active==='subscriptions' && form.elements.status) form.elements.status.disabled = (profile.role==='hospital_admin');
   for(const f of m.fields){
     const [n,,t]=f;
     const el=form.elements[n];
@@ -3573,6 +4031,9 @@ async function saveRecord(e,key,m){
     else if(['doctor','hospital_admin'].includes(profile.role))payload.requested_by=user.id;
   }
   if(key==='finance')payload.created_by=user.id;
+  if(key==='admissions' && payload.status==='discharged' && !payload.discharge_date){
+    payload.discharge_date = new Date().toISOString().slice(0,10);
+  }
   if(key==='subscriptions'){
     if(profile.role==='hospital_admin'){
       payload.status = 'pending';
@@ -3588,7 +4049,32 @@ async function saveRecord(e,key,m){
   }
   const recordId=form.elements.record_id?.value;
   const prevRow=recordId?rows.find(r=>String(r.id)===String(recordId)):null;
-  const result=recordId?await sb.from(m.table).update(payload).eq('id',recordId):await sb.from(m.table).insert(payload).select();
+  let result=null;
+  if(key==='finance' && !recordId && payload.patient_id){
+    const {data:openInvs}=await sb.from('invoices')
+      .select('*')
+      .eq('hospital_id', payload.hospital_id)
+      .eq('patient_id', payload.patient_id)
+      .neq('status', 'paid')
+      .order('created_at', {ascending:false})
+      .limit(1);
+    if(openInvs?.length){
+      const ex = openInvs[0];
+      const mergedDesc = [ex.description, payload.description].filter(Boolean).join('\n');
+      const mergedAmt = Number(ex.amount||0) + Number(payload.amount||0);
+      const paidAmt = Number(ex.paid_amount||0);
+      const nextStatus = (paidAmt >= mergedAmt && mergedAmt > 0) ? 'paid' : (paidAmt > 0 ? 'partial' : (ex.status || 'unpaid'));
+      result = await sb.from('invoices').update({
+        description: mergedDesc,
+        amount: mergedAmt,
+        status: nextStatus,
+        due_date: payload.due_date || ex.due_date
+      }).eq('id', ex.id).select();
+    }
+  }
+  if(!result){
+    result=recordId?await sb.from(m.table).update(payload).eq('id',recordId):await sb.from(m.table).insert(payload).select();
+  }
   const error=result.error;
   if(error){$('formMsg').textContent=error.message;$('formMsg').className='note bad';return;}
   if(key==='payments'&&payload.invoice_id){
@@ -3603,6 +4089,29 @@ async function saveRecord(e,key,m){
       const nextBedStatus=(payload.status==='discharged'||payload.status==='transferred')?'available':'occupied';
       const {data:bedData,error:bedErr}=await sb.from('beds').update({status:nextBedStatus}).eq('id',payload.bed_id).select('id,status');
       if(bedErr||!bedData?.length)toast('Saved, but bed status could not update'+(bedErr?': '+bedErr.message:' (check beds update permission).'),true);
+    }
+    if(payload.status==='discharged' && prevRow?.status!=='discharged' && payload.patient_id){
+      try{
+        const admDateStr = payload.admission_date || prevRow?.admission_date || new Date().toISOString().slice(0,10);
+        const disDateStr = payload.discharge_date || new Date().toISOString().slice(0,10);
+        const days = Math.max(1, Math.ceil((new Date(disDateStr) - new Date(admDateStr)) / 86400000));
+        let bedObj = null;
+        if(payload.bed_id || prevRow?.bed_id){
+          const {data:bData} = await sb.from('beds').select('bed_number,bed_type').eq('id', payload.bed_id || prevRow?.bed_id).maybeSingle();
+          bedObj = bData;
+        }
+        const bType = String(bedObj?.bed_type || 'General');
+        const {data:catBeds} = await sb.from('fee_catalog').select('item_name,default_price').eq('hospital_id', payload.hospital_id).eq('category','bed_charge').eq('is_active',true);
+        const matchedFee = (catBeds||[]).find(f => String(f.item_name||'').toLowerCase().includes(bType.toLowerCase())) || (catBeds||[])[0];
+        const fallbackRates = {General:800, Private:2000, Cabin:2500, ICU:5000, 'OT Room':3000};
+        const dailyRate = Number(matchedFee?.default_price ?? fallbackRates[bType] ?? 1000);
+        const bedTotal = days * dailyRate;
+        const label = `Bed Charge: ${bType}${bedObj?.bed_number?' ('+bedObj.bed_number+')':''} (${admDateStr} → ${disDateStr})`;
+        await addItemsToConsolidatedInvoice(payload.patient_id, payload.hospital_id, [{label, qty:days, total:bedTotal}]);
+        toast(`Discharged! Bed fee (${days} day(s) × ৳${dailyRate} = ৳${bedTotal}) added to consolidated invoice.`);
+      }catch(bedBillErr){
+        toast('Discharged, but auto bed billing failed: ' + (bedBillErr.message||bedBillErr), true);
+      }
     }
     await fillSelects(key,m);
   }
@@ -3619,8 +4128,9 @@ async function saveRecord(e,key,m){
   logAudit(recordId?'UPDATE':'INSERT', m.table, recordId || (result.data?.[0]?.id||''), JSON.stringify(payload).slice(0,200));
   if(e?._collectPay && result.data?.[0]?.id){
     const inv = result.data[0];
+    const remAmt = Math.max(0, Number(inv.amount||0) - Number(inv.paid_amount||0));
     closeDrawer();
-    await openModuleWithPrefill('payments', {invoice_id:inv.id, amount:inv.amount});
+    await openModuleWithPrefill('payments', {invoice_id:inv.id, amount:remAmt || inv.amount});
     return;
   }
   toast(recordId?'Record updated successfully.':'Record saved successfully.');
@@ -3715,13 +4225,26 @@ async function usersPage(){
       </form>
     </section>
     <section class="panel">
-      <div class="panel-head"><div><h3>Hospital users</h3><div class="panel-sub">Manage staff and patient accounts</div></div><div class="toolbar"><button type="button" class="btn ghost sm" id="usersCsvBtn">⬇ CSV</button><button type="button" class="btn light sm" id="reloadUsers">↻ Refresh</button></div></div>
+      <div class="panel-head">
+        <div><h3>Hospital users</h3><div class="panel-sub">Manage staff and patient accounts</div></div>
+        <div class="toolbar">
+          ${profile.role==='super_admin'?'<select id="userHospFilter" class="search" style="width:auto;min-width:155px;padding:7px 10px"><option value="all">All Hospitals</option></select>':''}
+          <select id="userRoleFilter" class="search" style="width:auto;min-width:140px;padding:7px 10px">
+            <option value="all">All Roles</option>
+            ${Object.entries(roleNames).map(([rk,rv])=>`<option value="${rk}">${esc(rv)}</option>`).join('')}
+          </select>
+          <button type="button" class="btn ghost sm" id="usersCsvBtn">⬇ CSV</button>
+          <button type="button" class="btn light sm" id="reloadUsers">↻ Refresh</button>
+        </div>
+      </div>
       <div id="userTable" class="empty">Loading…</div>
     </section>`;
 
   $('userForm').onsubmit=createUser;
   $('reloadUsers').onclick=loadUsers;
-  $('usersCsvBtn').onclick=()=>exportCsv('users.csv', cachedUsers, ['full_name','email','phone','role','status']);
+  $('usersCsvBtn').onclick=()=>exportCsv('users.csv', cachedUsers, ['full_name','email','phone','role','hospital_name','status']);
+  if($('userHospFilter')) $('userHospFilter').onchange = () => renderUsers(searchTerm||'');
+  if($('userRoleFilter')) $('userRoleFilter').onchange = () => renderUsers(searchTerm||'');
 
   if(profile.role==='super_admin'){
     const select=$('userHospital');
@@ -3788,26 +4311,43 @@ let cachedUsers=[];
 async function loadUsers(){
   let q=sb.from('profiles').select('id,full_name,email,phone,role,status,hospital_id,created_at').order('created_at',{ascending:false}).limit(300);
   if(profile.role!=='super_admin')q=q.eq('hospital_id',profile.hospital_id);
-  const {data,error}=await q;
+  const [{data,error}, {data:hList}] = await Promise.all([
+    q,
+    sb.from('hospitals').select('id,name').order('name')
+  ]);
   if(error){$('userTable').innerHTML=`<div class="empty">${esc(error.message)}</div>`;return;}
-  cachedUsers=data||[];
+  const hMap = new Map((hList||[]).map(h=>[String(h.id), h.name]));
+  if($('userHospFilter')){
+    const curVal = $('userHospFilter').value || 'all';
+    $('userHospFilter').innerHTML = '<option value="all">All Hospitals</option>' + (hList||[]).map(h=>`<option value="${esc(h.id)}">${esc(h.name)}</option>`).join('');
+    $('userHospFilter').value = curVal;
+  }
+  const roleOrder = {super_admin:0, hospital_admin:1, doctor:2, nurse:3, receptionist:4, pharmacist:5, lab_technician:6, accountant:7, patient:8};
+  cachedUsers=(data||[]).map(u=>({...u, hospital_name: hMap.get(String(u.hospital_id)) || (u.role==='super_admin'?'Network':'—')}))
+    .sort((a,b)=>(roleOrder[a.role]??99)-(roleOrder[b.role]??99) || String(a.full_name||'').localeCompare(String(b.full_name||'')));
   renderUsers(searchTerm||'');
 }
 
 function renderUsers(term=''){
-  const filtered=rankSearchRows(cachedUsers,String(term).trim().toLowerCase());
+  const hospF = $('userHospFilter')?.value || 'all';
+  const roleF = $('userRoleFilter')?.value || 'all';
+  let list = cachedUsers;
+  if(hospF !== 'all') list = list.filter(u => String(u.hospital_id) === String(hospF));
+  if(roleF !== 'all') list = list.filter(u => u.role === roleF);
+  const filtered=rankSearchRows(list,String(term).trim().toLowerCase());
   if(!filtered.length){$('userTable').innerHTML='<div class="empty">No matching users found.</div>';return;}
   $('userTable').innerHTML=`
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Full Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+        <thead><tr><th>Full Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Hospital</th><th>Status</th><th>Actions</th></tr></thead>
         <tbody>
           ${filtered.map(u=>`
-            <tr>
-              <td data-label="Full Name"><b>${esc(u.full_name)}</b></td>
+            <tr style="${u.role==='hospital_admin'?'background:var(--accent-soft)':''}">
+              <td data-label="Full Name"><b>${esc(u.full_name)}</b>${u.role==='hospital_admin'?' <span class="pill info">Admin</span>':''}</td>
               <td data-label="Email">${esc(u.email)}</td>
               <td data-label="Phone">${esc(u.phone||'—')}</td>
               <td data-label="Role">${esc(roleNames[u.role]||u.role)}</td>
+              <td data-label="Hospital">${esc(u.hospital_name||'—')}</td>
               <td data-label="Status"><span class="pill ${pillClass(u.status)}">${esc(u.status)}</span></td>
               <td data-label="Actions">
                 <div class="actions">
