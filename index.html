@@ -509,6 +509,19 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
 #printArea td:before{display:none!important;content:none!important}
 .print-pad{display:flex;flex-direction:column}
 .pad-body{flex:1 1 auto}
+.pharm-rx-row{display:grid;grid-template-columns:24px 1.2fr 1.4fr 76px 78px;gap:8px;align-items:center;padding:8px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.rx-two-col{display:grid;grid-template-columns:1fr 1.65fr;gap:14px;align-items:start}
+.rx-left-col{border-right:1.5px solid #e2e8f0;padding-right:12px;display:flex;flex-direction:column;gap:10px}
+@media(max-width:760px){
+  .pharm-rx-row{grid-template-columns:24px 1fr!important;gap:6px!important}
+  .pharm-rx-row .prx-qty,.pharm-rx-row .prx-sub{grid-column:2}
+  .rx-two-col{grid-template-columns:1fr!important}
+  .rx-left-col{border-right:0!important;border-bottom:1.5px solid #e2e8f0;padding-right:0!important;padding-bottom:10px}
+  .modal-card{width:100%!important;max-height:92vh!important;border-radius:16px!important}
+  .modal-foot,.hub-actions,.actions{flex-wrap:wrap!important;gap:6px!important}
+  .modal-foot .btn,.hub-actions .btn{flex:1 1 auto;min-height:38px;justify-content:center}
+  .print-pad-head{flex-direction:column!important}
+}
 .print-pad-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border-bottom:3px solid #0284c7;padding-bottom:16px;margin-bottom:18px}
 .print-pad-head h2{margin:0;font:800 25px/1.15 Manrope,sans-serif;color:#0f172a;letter-spacing:-0.02em}
 .print-pad-head p{margin:4px 0 0;font-size:12.5px;color:#334155}
@@ -545,6 +558,9 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
   #appModal .modal-body{padding:0!important;margin:0!important;overflow:visible!important}
   #printArea{position:static!important;width:100%!important;max-width:100%!important;min-height:262mm!important;display:flex!important;flex-direction:column!important;box-sizing:border-box!important;border:0!important;padding:8px 10px!important;margin:0!important;box-shadow:none!important;background:#fff!important;color:#0f172a!important;overflow:visible!important}
   #printArea .pad-body{flex:1 1 auto!important}
+  #printArea .print-pad-head{flex-direction:row!important}
+  #printArea .rx-two-col{grid-template-columns:1fr 1.65fr!important}
+  #printArea .rx-left-col{border-right:1.5px solid #e2e8f0!important;border-bottom:0!important;padding-right:12px!important;padding-bottom:0!important}
   #printArea .pad-footer-wrap{margin-top:auto!important;padding-top:18px!important}
   #printArea *{max-width:100%!important;box-sizing:border-box!important;word-break:break-word!important;overflow-wrap:anywhere!important}
   #printArea .print-pad-head{flex-wrap:wrap!important}
@@ -1500,8 +1516,8 @@ async function printOfficialPad(type, row){
           ${docProf?.email ? `<div>${esc(docProf.email)}</div>` : ''}
         </div>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1.65fr;gap:14px;align-items:start">
-        <div style="border-right:1.5px solid #e2e8f0;padding-right:12px;display:flex;flex-direction:column;gap:10px">
+      <div class="rx-two-col">
+        <div class="rx-left-col">
           <div class="pad-section" style="margin:0">
             <h4>Diagnosis / C/C</h4>
             <div style="white-space:pre-wrap;font-size:12px;color:#0f172a">${esc(row.diagnosis || '—')}</div>
@@ -2071,7 +2087,7 @@ function buildQuickPharmHtml(p, recs, hospMeds, recErr){
             const avail = Number(match?.quantity||0);
             const defQty = Math.min(avail || 1, qtyMatch ? Number(qtyMatch[1]) : 10);
             const inStock = match && avail > 0;
-            return `<div class="pharm-rx-row" style="display:grid;grid-template-columns:24px 1.2fr 1.4fr 76px 78px;gap:8px;align-items:center;padding:8px;border-radius:10px;background:var(--surface);border:1px solid var(--line)">
+            return `<div class="pharm-rx-row">
               <input type="checkbox" class="prx-chk" data-idx="${i}" ${inStock?'checked':'disabled'}>
               <div style="font-size:12px;line-height:1.3"><b>${esc(line)}</b></div>
               <div style="font-size:11.5px;line-height:1.3">
@@ -4079,7 +4095,7 @@ function renderRows(key,m){
             }).join('')}
             <td data-label="Action">
               ${m.readonly?'—':`<div class="actions">
-                ${key==='patients'?`<button type="button" class="btn light sm" data-qr="${r.id}">Barcode / Print</button>`:''}
+                ${key==='patients'?`<button type="button" class="btn light sm" data-qr="${r.id}">Barcode / Print</button><button type="button" class="btn ghost sm" data-all-rep="${r.id}">🖨 Reports</button>`:''}
                 ${key==='patients'&&modules.laboratory.roles.includes(profile.role)?`<button type="button" class="btn ghost sm" data-plab="${r.id}">Lab</button>`:''}
                 ${key==='patients'&&r.phone?`<button type="button" class="btn wa sm" data-wa-p="${r.id}">WA</button>`:''}
                 ${key==='pharmacy'?`<button type="button" class="btn light sm" data-med-qr="${r.id}">QR</button>`:''}
@@ -4088,9 +4104,10 @@ function renderRows(key,m){
                 ${key==='subscriptions'&&profile.role==='super_admin'&&r.status!=='active'?`<button type="button" class="btn sm" data-sub-approve="${r.id}">✓ Approve</button>`:''}
                 ${key==='subscriptions'&&profile.role==='super_admin'?`<button type="button" class="btn light sm" data-sub-renew="${r.id}">+30d</button>`:''}
                 ${canPrintPad?`<button type="button" class="btn ghost sm" data-pad="${r.id}">${key==='records'?'Rx Print':'Print'}</button>`:''}
+                ${key==='finance'&&r.status==='paid'&&r.patient_id?`<button type="button" class="btn light sm" data-inv-rep="${r.patient_id}">🖨 Reports</button>`:''}
                 ${canClone?`<button type="button" class="btn ghost sm" data-clone="${r.id}">Clone</button>`:''}
                 ${(key==='ot_records' && profile.role==='accountant') ? '' : `<button type="button" class="btn light sm" data-edit="${r.id}">Edit</button>
-                <button type="button" class="btn danger sm" data-del="${r.id}">Delete</button>`}
+                ${(key==='pharmacy' && profile.role==='pharmacist') ? '' : `<button type="button" class="btn danger sm" data-del="${r.id}">Delete</button>`}`}
               </div>`}
             </td>
           </tr>`;
@@ -4101,6 +4118,16 @@ function renderRows(key,m){
   document.querySelectorAll('[data-qr]').forEach(b=>b.onclick=()=>{
     const r = rows.find(x=>String(x.id)===String(b.dataset.qr));
     if(r) printPatientCard(r);
+  });
+  document.querySelectorAll('[data-all-rep]').forEach(b=>b.onclick=()=>{
+    const r = rows.find(x=>String(x.id)===String(b.dataset.allRep));
+    if(r) printAllPatientReports(r);
+  });
+  document.querySelectorAll('[data-inv-rep]').forEach(b=>b.onclick=async()=>{
+    const pid = b.dataset.invRep;
+    const {data:p} = await sb.from('patients').select('*').eq('id', pid).maybeSingle();
+    if(p) printAllPatientReports(p);
+    else toast('Patient record not found.', true);
   });
   document.querySelectorAll('[data-plab]').forEach(b=>b.onclick=()=>{
     lookupAndOpenPatientHub(b.dataset.plab);
@@ -4153,6 +4180,8 @@ async function editRow(id,m,asClone=false){
   form.elements.record_id.value=asClone?'':row.id;
   if(form.elements.hospital_id)form.elements.hospital_id.value=row._raw_hospital_id||row.hospital_id||'';
   if(active==='subscriptions' && form.elements.status) form.elements.status.disabled = (profile.role==='hospital_admin');
+  const lockPharmMed = (active==='pharmacy' && profile.role==='pharmacist');
+  ['medicine_name','strength','unit_price'].forEach(fn=>{ if(form.elements[fn]) form.elements[fn].readOnly = lockPharmMed; });
   for(const f of m.fields){
     const [n,,t]=f;
     const el=form.elements[n];
