@@ -507,9 +507,11 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
 #printArea th,#printArea td{display:table-cell!important;color:#0f172a!important;text-align:left!important;padding:6px 8px!important;border-bottom:1px solid #cbd5e1!important;font-size:12px!important}
 #printArea th{font-weight:800!important;color:#334155!important;background:#f8fafc!important}
 #printArea td:before{display:none!important;content:none!important}
-.print-pad-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border-bottom:2px solid #059669;padding-bottom:14px;margin-bottom:16px}
-.print-pad-head h2{margin:0;font:800 19px Manrope,sans-serif;color:#063d35}
-.print-pad-head p{margin:3px 0 0;font-size:11.5px;color:#475569}
+.print-pad{display:flex;flex-direction:column}
+.pad-body{flex:1 1 auto}
+.print-pad-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border-bottom:3px solid #0284c7;padding-bottom:16px;margin-bottom:18px}
+.print-pad-head h2{margin:0;font:800 25px/1.15 Manrope,sans-serif;color:#0f172a;letter-spacing:-0.02em}
+.print-pad-head p{margin:4px 0 0;font-size:12.5px;color:#334155}
 .qr-box{padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;display:inline-grid;place-items:center;flex-shrink:0}
 .pad-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin-bottom:16px;font-size:12.5px}
 .pad-grid div span{display:block;font-size:10px;text-transform:uppercase;color:#64748b;font-weight:700}
@@ -541,7 +543,9 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
   #appModal .modal-card{position:static!important;width:100%!important;max-width:100%!important;max-height:none!important;overflow:visible!important;border:0!important;box-shadow:none!important;background:#fff!important;padding:0!important;margin:0!important;backdrop-filter:none!important}
   #appModal .modal-head,#appModal .modal-foot{display:none!important}
   #appModal .modal-body{padding:0!important;margin:0!important;overflow:visible!important}
-  #printArea{position:static!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;border:0!important;padding:6px!important;margin:0!important;box-shadow:none!important;background:#fff!important;color:#0f172a!important;overflow:visible!important;page-break-inside:avoid}
+  #printArea{position:static!important;width:100%!important;max-width:100%!important;min-height:262mm!important;display:flex!important;flex-direction:column!important;box-sizing:border-box!important;border:0!important;padding:8px 10px!important;margin:0!important;box-shadow:none!important;background:#fff!important;color:#0f172a!important;overflow:visible!important}
+  #printArea .pad-body{flex:1 1 auto!important}
+  #printArea .pad-footer-wrap{margin-top:auto!important;padding-top:18px!important}
   #printArea *{max-width:100%!important;box-sizing:border-box!important;word-break:break-word!important;overflow-wrap:anywhere!important}
   #printArea .print-pad-head{flex-wrap:wrap!important}
   #printArea .pad-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
@@ -1345,6 +1349,101 @@ async function printPatientCard(patient){
 }
 
 /* Official Pad Print for Lab, Records, Invoices */
+
+async function printAllPatientReports(p){
+  if(!p?.id){ toast('Patient not found.', true); return; }
+  const hospId = p.hospital_id || profile.hospital_id;
+  const [{data:invs}, {data:recs}, {data:labs}, {data:ots}, {data:adms}] = await Promise.all([
+    sb.from('invoices').select('*').eq('patient_id', p.id).order('created_at',{ascending:false}),
+    sb.from('medical_records').select('*').eq('patient_id', p.id).order('created_at',{ascending:false}).limit(10),
+    sb.from('lab_orders').select('*').eq('patient_id', p.id).order('created_at',{ascending:false}).limit(20),
+    sb.from('ot_records').select('*').eq('patient_id', p.id).order('created_at',{ascending:false}).limit(10).then(r=>r).catch(()=>({data:[]})),
+    sb.from('admissions').select('*').eq('patient_id', p.id).order('created_at',{ascending:false}).limit(10)
+  ]);
+  const unpaid = (invs||[]).filter(i => i.status !== 'paid');
+  if(unpaid.length){
+    const dueSum = unpaid.reduce((s,i)=>s + Math.max(0, Number(i.amount||0)-Number(i.paid_amount||0)), 0);
+    toast(`Please pay the pending invoice first (Due: ৳${dueSum.toLocaleString()}) before printing all reports.`, true);
+    return;
+  }
+  const docIds = [...new Set((recs||[]).map(r=>r.doctor_id).filter(Boolean))];
+  const docMap = {};
+  if(docIds.length){
+    const {data:dProfs} = await sb.from('profiles').select('id,full_name').in('id', docIds);
+    (dProfs||[]).forEach(d=>{ docMap[String(d.id)] = d.full_name; });
+  }
+  const rxHtml = (recs||[]).length ? (recs||[]).map(r=>`
+    <div style="border:1px solid #cbd5e1;border-radius:8px;padding:10px;margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#475569;margin-bottom:4px">
+        <b>Doctor: Dr. ${esc((docMap[String(r.doctor_id)]||'Attending Physician').replace(/^Dr\.?\s*/i,''))}</b>
+        <span>${esc(String(r.created_at||'').slice(0,10))}</span>
+      </div>
+      <div><b>Diagnosis:</b> ${esc(r.diagnosis||'—')}</div>
+      ${r.prescription?`<div style="margin-top:4px;white-space:pre-wrap"><b>℞ Prescription:</b>\n${esc(r.prescription)}</div>`:''}
+      ${r.treatment?`<div style="margin-top:4px"><b>Advice:</b> ${esc(r.treatment)}</div>`:''}
+    </div>`).join('') : '<div style="color:#64748b;font-size:12px">No medical records found.</div>';
+
+  const labHtml = (labs||[]).length ? `
+    <table style="width:100%;border-collapse:collapse;font-size:12px">
+      <thead><tr><th>Date</th><th>Test</th><th>Status</th><th>Result</th></tr></thead>
+      <tbody>${(labs||[]).map(l=>`<tr><td>${esc(String(l.created_at||'').slice(0,10))}</td><td><b>${esc(l.test_name)}</b></td><td>${esc(l.status)}</td><td style="white-space:pre-wrap">${esc(l.result||'—')}</td></tr>`).join('')}</tbody>
+    </table>` : '<div style="color:#64748b;font-size:12px">No laboratory reports found.</div>';
+
+  const invHtml = (invs||[]).length ? `
+    <table style="width:100%;border-collapse:collapse;font-size:12px">
+      <thead><tr><th>Date</th><th>Particulars</th><th>Total</th><th>Paid</th><th>Status</th></tr></thead>
+      <tbody>${(invs||[]).map(i=>`<tr><td>${esc(String(i.created_at||'').slice(0,10))}</td><td style="white-space:pre-wrap">${esc(i.description||'—')}</td><td>৳${Number(i.amount||0).toLocaleString()}</td><td>৳${Number(i.paid_amount||0).toLocaleString()}</td><td><b>${esc(i.status)}</b></td></tr>`).join('')}</tbody>
+    </table>` : '<div style="color:#64748b;font-size:12px">No invoices recorded.</div>';
+
+  openModal({
+    title: `Complete Patient Report Pack — ${p.full_name}`,
+    wide: true,
+    bodyHtml: `
+      <div id="printArea" class="print-pad">
+        <div class="pad-watermark">${esc(hospital?.name || 'Yeasin HMS')}</div>
+        <div class="pad-body">
+          <div class="print-pad-head">
+            <div style="max-width:65%">
+              <div style="display:flex;align-items:center;gap:10px">
+                <span style="display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#0284c7;color:#fff;font:900 22px/1 Manrope,sans-serif;flex-shrink:0">+</span>
+                <div>
+                  <h2>${esc(hospital?.name || 'Yeasin HMS')}</h2>
+                  <div style="font-size:12px;font-weight:700;color:#0284c7;text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Complete Patient Medical &amp; Billing Report</div>
+                </div>
+              </div>
+              ${hospital?.address?`<p style="margin-top:8px;font-weight:600;color:#1e293b">📍 ${esc(hospital.address)}</p>`:''}
+              <p style="margin-top:3px">${hospital?.phone?'📞 '+esc(hospital.phone):''}${hospital?.phone && hospital?.email?' &nbsp;•&nbsp; ':''}${hospital?.email?'✉ '+esc(hospital.email):''}</p>
+            </div>
+            <div style="text-align:center"><div id="padAllRepQr" class="barcode-box"></div><div style="font-size:9px;color:#64748b;margin-top:3px;font-weight:700">PATIENT VERIFICATION</div></div>
+          </div>
+          <div class="pad-grid">
+            <div><span>Patient</span><b>${esc(p.full_name)}</b></div>
+            <div><span>Patient ID</span><b>${esc(p.patient_number || p.id)}</b></div>
+            <div><span>Phone / Gender</span><b>${esc(p.phone || '—')} • ${esc(p.gender || '—')}</b></div>
+            <div><span>Blood Group / Print Date</span><b>${esc(p.blood_group || '—')} • ${new Date().toLocaleDateString()}</b></div>
+          </div>
+          <div class="pad-section"><h4>Clinical Prescriptions &amp; Notes</h4>${rxHtml}</div>
+          <div class="pad-section"><h4>Laboratory Test Reports</h4>${labHtml}</div>
+          ${(ots||[]).length?`<div class="pad-section"><h4>OT / Surgery Records</h4>${(ots||[]).map(o=>`<div>• <b>${esc(o.procedure_name)}</b> (${esc(o.status)}) — ${esc(o.surgery_date||'')}</div>`).join('')}</div>`:''}
+          ${(adms||[]).length?`<div class="pad-section"><h4>Admissions</h4>${(adms||[]).map(a=>`<div>• Admitted: <b>${esc(a.admission_date||'—')}</b> | Discharged: <b>${esc(a.discharge_date||'—')}</b> (${esc(a.status)})</div>`).join('')}</div>`:''}
+          <div class="pad-section"><h4>Paid Invoices &amp; Billing Summary</h4>${invHtml}</div>
+        </div>
+        <div class="pad-footer-wrap" style="margin-top:26px">
+          <div class="pad-sign">
+            <span>Issued by: ${esc(profile.full_name)}</span>
+            <span class="sig-line">Authorized Signature</span>
+          </div>
+          <div style="text-align:center;font-size:10px;color:#64748b;margin-top:12px;padding-top:6px;border-top:1px dashed #cbd5e1">Yeasin HMS — Hospital Management</div>
+        </div>
+      </div>`,
+    buttons:[
+      {label:'Print All Reports', variant:'', onClick:()=>{window.print();return false;}},
+      {label:'Close', variant:'ghost', value:true}
+    ]
+  });
+  setTimeout(()=>renderBarcodeInto('padAllRepQr', 'YHMS:' + p.id), 50);
+}
+
 async function printOfficialPad(type, row){
   let p = null, docProf = null;
   const fetches = [];
@@ -1377,7 +1476,7 @@ async function printOfficialPad(type, row){
         </thead>
         <tbody>
           ${rxLines.map((ln, idx) => {
-            const clean = ln.replace(/^[-•\d.)\s]+/, '').trim();
+            const clean = ln.replace(/^[-•\s]+|^\d+[.)]\s*/, '').trim();
             const parts = clean.split(/\s+[—-]\s+|\s*\|\s*/);
             const medName = parts[0] || clean;
             const instr = parts.slice(1).join(' • ') || 'As directed by physician';
@@ -1447,26 +1546,36 @@ async function printOfficialPad(type, row){
     bodyHtml:`
       <div id="printArea" class="print-pad">
         <div class="pad-watermark">${esc(hospital?.name || 'Yeasin HMS')}</div>
-        <div class="print-pad-head">
-          <div>
-            <h2>${esc(hospital?.name || 'Yeasin HMS')}</h2>
-            <p>${esc(titleMap[type] || 'Official Document')}</p>
-            <p style="margin-top:4px">${esc(hospital?.phone || '')} ${hospital?.email ? '• '+esc(hospital.email) : ''}</p>
+        <div class="pad-body">
+          <div class="print-pad-head">
+            <div style="max-width:65%">
+              <div style="display:flex;align-items:center;gap:10px">
+                <span style="display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#0284c7;color:#fff;font:900 22px/1 Manrope,sans-serif;flex-shrink:0">+</span>
+                <div>
+                  <h2>${esc(hospital?.name || 'Yeasin HMS')}</h2>
+                  <div style="font-size:12px;font-weight:700;color:#0284c7;text-transform:uppercase;letter-spacing:.06em;margin-top:2px">${esc(titleMap[type] || 'Official Document')}</div>
+                </div>
+              </div>
+              ${hospital?.address?`<p style="margin-top:8px;font-weight:600;color:#1e293b">📍 ${esc(hospital.address)}</p>`:''}
+              <p style="margin-top:3px">${hospital?.phone?'📞 '+esc(hospital.phone):''}${hospital?.phone && hospital?.email?' &nbsp;•&nbsp; ':''}${hospital?.email?'✉ '+esc(hospital.email):''}</p>
+            </div>
+            <div style="text-align:center"><div id="padQrBox" class="barcode-box"></div><div style="font-size:9px;color:#64748b;margin-top:3px;font-weight:700">BARCODE VERIFICATION</div></div>
           </div>
-          <div style="text-align:center"><div id="padQrBox" class="barcode-box"></div><div style="font-size:9px;color:#64748b;margin-top:3px;font-weight:700">BARCODE VERIFICATION</div></div>
+          <div class="pad-grid">
+            <div><span>Patient</span><b>${esc(p?.full_name || row.patient_id)}</b></div>
+            <div><span>Patient ID</span><b>${esc(p?.patient_number || '—')}</b></div>
+            <div><span>Phone</span><b>${esc(p?.phone || '—')}</b></div>
+            <div><span>Date</span><b>${esc(new Date(row.created_at || Date.now()).toLocaleDateString())}</b></div>
+          </div>
+          ${bodySections}
         </div>
-        <div class="pad-grid">
-          <div><span>Patient</span><b>${esc(p?.full_name || row.patient_id)}</b></div>
-          <div><span>Patient ID</span><b>${esc(p?.patient_number || '—')}</b></div>
-          <div><span>Phone</span><b>${esc(p?.phone || '—')}</b></div>
-          <div><span>Date</span><b>${esc(new Date(row.created_at || Date.now()).toLocaleDateString())}</b></div>
+        <div class="pad-footer-wrap" style="margin-top:26px">
+          <div class="pad-sign">
+            <span>${type==='records' ? 'Doctor: Dr. ' + esc(docName.replace(/^Dr\.?\s*/i,'')) : 'Issued by: ' + esc(profile.full_name)}</span>
+            <span class="sig-line">Authorized Signature</span>
+          </div>
+          <div style="text-align:center;font-size:10px;color:#64748b;margin-top:12px;padding-top:6px;border-top:1px dashed #cbd5e1">Yeasin HMS — Hospital Management</div>
         </div>
-        ${bodySections}
-        <div class="pad-sign">
-          <span>${type==='records' ? 'Doctor: Dr. ' + esc(docName.replace(/^Dr\.?\s*/i,'')) : 'Issued by: ' + esc(profile.full_name)}</span>
-          <span class="sig-line">Authorized Signature</span>
-        </div>
-        <div style="text-align:center;font-size:10px;color:#64748b;margin-top:12px;padding-top:6px;border-top:1px dashed #cbd5e1">Yeasin HMS — Hospital Management</div>
       </div>`,
     buttons:[
       ...(p?.phone?[{label:'WhatsApp', variant:'wa', onClick:()=>{
@@ -1664,6 +1773,7 @@ async function lookupAndOpenPatientHub(code){
       <div id="hubTabBody"></div>`,
     buttons:[
       ...(modules.finance.roles.includes(profile.role)?[{label:'🧾 Auto-Bill All Services', variant:'', onClick:()=>{ autoBillPatient(p.id); return false; }}]:[]),
+      {label:'🖨 Print All Reports', variant:'light', onClick:()=>{ printAllPatientReports(p); return false; }},
       {label:'Print Barcode Pass', variant:'ghost', onClick:()=>{ $('appModal').classList.add('hidden'); printPatientCard(p); return false; }},
       {label:'WhatsApp', variant:'wa', onClick:()=>{ openWhatsApp(p.phone, `Hello ${p.full_name}, regarding your visit at ${hospital?.name||'Yeasin HMS'}.`); return false; }},
       {label:'Close', variant:'light', value:true}
@@ -1951,20 +2061,24 @@ function buildQuickPharmHtml(p, recs, hospMeds, recErr){
       <form id="quickPharmForm">
         <div style="display:flex;flex-direction:column;gap:8px">
           ${lines.map((line, i) => {
-            const cleanName = line.replace(/^[-•\d.)\s]+/,'').split('—')[0].split('-')[0].trim().toLowerCase();
+            const cleanName = line.replace(/^[-•\s]+|^\d+[.)]\s*/,'').split('—')[0].split('-')[0].trim().toLowerCase();
             const firstWord = cleanName.split(/\s+/)[0] || '';
             const match = (hospMeds||[]).find(m => {
               const mn = String(m.medicine_name||'').toLowerCase();
               return (cleanName && mn.includes(cleanName)) || (firstWord.length>=3 && mn.includes(firstWord));
             });
             const qtyMatch = line.match(/(?:x|\*)\s*(\d+)/i);
-            const defQty = qtyMatch ? Number(qtyMatch[1]) : 10;
-            const inStock = match && Number(match.quantity||0) > 0;
-            return `<div class="pharm-rx-row" style="display:grid;grid-template-columns:24px 1.2fr 1.5fr 76px 78px;gap:8px;align-items:center;padding:8px;border-radius:10px;background:var(--surface);border:1px solid var(--line)">
-              <input type="checkbox" class="prx-chk" data-idx="${i}" ${inStock?'checked':''}>
-              <div style="font-size:12px;line-height:1.3"><b>${esc(line)}</b>${!match?'<div style="color:var(--amber);font-size:10.5px">Not matched in stock</div>':''}</div>
-              <select class="prx-med" data-idx="${i}" style="padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-size:12px">${medOptions(match?.id||'')}</select>
-              <input type="number" min="1" value="${defQty}" class="prx-qty" data-idx="${i}" style="padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-size:12px" title="Qty">
+            const avail = Number(match?.quantity||0);
+            const defQty = Math.min(avail || 1, qtyMatch ? Number(qtyMatch[1]) : 10);
+            const inStock = match && avail > 0;
+            return `<div class="pharm-rx-row" style="display:grid;grid-template-columns:24px 1.2fr 1.4fr 76px 78px;gap:8px;align-items:center;padding:8px;border-radius:10px;background:var(--surface);border:1px solid var(--line)">
+              <input type="checkbox" class="prx-chk" data-idx="${i}" ${inStock?'checked':'disabled'}>
+              <div style="font-size:12px;line-height:1.3"><b>${esc(line)}</b></div>
+              <div style="font-size:11.5px;line-height:1.3">
+                <input type="hidden" class="prx-med" value="${esc(match?.id||'')}">
+                ${inStock ? `<span style="color:var(--ink);font-weight:600">${esc(match.medicine_name)}${match.strength?' '+esc(match.strength):''}</span><div style="color:var(--muted);font-size:10.5px">Stock: ${avail} • ৳${match.unit_price||0}</div>` : `<span style="color:var(--amber);font-weight:600">Out of Stock / Buy Outside</span>`}
+              </div>
+              <input type="number" min="1" max="${Math.max(1, avail)}" value="${defQty}" ${inStock?'':'disabled'} class="prx-qty" data-idx="${i}" style="padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-size:12px" title="Max ${avail}">
               <div class="prx-sub" data-idx="${i}" style="font-size:12px;font-weight:700;text-align:right">৳0</div>
             </div>`;
           }).join('')}
