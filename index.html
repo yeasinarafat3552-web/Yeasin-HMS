@@ -235,8 +235,8 @@ html[data-theme="light"] .auth-hosp-mobile .auth-hosp-btn{color:#0369a1;backgrou
 .pos-price-inp{width:70px;padding:4px 6px;border-radius:7px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-size:11.5px;text-align:right}
 .pos-disc{display:grid;grid-template-columns:1fr 90px 1fr;gap:8px;align-items:center;padding-top:9px;border-top:1px dashed var(--line);font-size:12px}
 .pos-summary{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px}
-.barcode-box{padding:8px 12px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
-.barcode-box svg{max-width:210px;height:auto;display:block}
+.barcode-box{padding:6px 10px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;display:inline-flex;flex-direction:row;gap:8px;align-items:center;justify-content:center;flex-shrink:0}
+.barcode-box svg{max-width:220px;height:auto;display:block}
 .thermal-pad{max-width:302px!important;margin:0 auto!important;padding:14px 12px!important;font-family:'Courier New',monospace!important;font-size:11.5px!important;border-style:dashed!important}
 .thermal-pad .print-pad-head{flex-direction:column;align-items:center;text-align:center;gap:6px;padding-bottom:8px;margin-bottom:8px}
 .thermal-pad .pad-grid{grid-template-columns:1fr;gap:4px;margin-bottom:8px;font-size:11px}
@@ -509,6 +509,14 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
 #printArea td:before{display:none!important;content:none!important}
 .print-pad{display:flex;flex-direction:column}
 .pad-body{flex:1 1 auto}
+.pad-doc-title{text-align:center;font:800 16px/1.2 Manrope,sans-serif;color:#0f172a;text-transform:uppercase;letter-spacing:.06em;margin:0 0 14px;padding:6px 10px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0}
+.report-page + .report-page{margin-top:20px}
+@media print{
+  .no-print{display:none!important}
+  #printArea.multi-pages{min-height:0!important;display:block!important;padding:0!important}
+  #printArea .report-page{min-height:224mm!important;display:flex!important;flex-direction:column!important;padding:8px 10px!important;margin:0!important;border:0!important;box-shadow:none!important;page-break-after:always;break-after:page}
+  #printArea .report-page:last-child{page-break-after:auto;break-after:auto}
+}
 .pharm-rx-row{display:grid;grid-template-columns:24px 1.2fr 1.4fr 76px 78px;gap:8px;align-items:center;padding:8px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
 .rx-two-col{display:grid;grid-template-columns:1fr 1.65fr;gap:14px;align-items:start}
 .rx-left-col{border-right:1.5px solid #e2e8f0;padding-right:12px;display:flex;flex-direction:column;gap:10px}
@@ -522,11 +530,11 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
   .modal-foot .btn,.hub-actions .btn{flex:1 1 auto;min-height:38px;justify-content:center}
   .print-pad-head{flex-direction:column!important}
 }
-.print-pad-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border-bottom:3px solid #0284c7;padding-bottom:16px;margin-bottom:18px}
+.print-pad-head{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:2.5px solid #0284c7;padding-bottom:10px;margin-bottom:12px}
 .print-pad-head h2{margin:0;font:800 25px/1.15 Manrope,sans-serif;color:#0f172a;letter-spacing:-0.02em}
 .print-pad-head p{margin:4px 0 0;font-size:12.5px;color:#334155}
 .qr-box{padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;display:inline-grid;place-items:center;flex-shrink:0}
-.pad-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin-bottom:16px;font-size:12.5px}
+.pad-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 12px;margin-bottom:14px;padding:10px 12px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;font-size:12px}
 .pad-grid div span{display:block;font-size:10px;text-transform:uppercase;color:#64748b;font-weight:700}
 .pad-grid div b{color:#0f172a}
 .pad-section{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:12.5px}
@@ -556,7 +564,7 @@ td .actions{display:flex;gap:6px;flex-wrap:wrap}
   #appModal .modal-card{position:static!important;width:100%!important;max-width:100%!important;max-height:none!important;overflow:visible!important;border:0!important;box-shadow:none!important;background:#fff!important;padding:0!important;margin:0!important;backdrop-filter:none!important}
   #appModal .modal-head,#appModal .modal-foot{display:none!important}
   #appModal .modal-body{padding:0!important;margin:0!important;overflow:visible!important}
-  #printArea{position:static!important;width:100%!important;max-width:100%!important;min-height:262mm!important;display:flex!important;flex-direction:column!important;box-sizing:border-box!important;border:0!important;padding:8px 10px!important;margin:0!important;box-shadow:none!important;background:#fff!important;color:#0f172a!important;overflow:visible!important}
+  #printArea{position:static!important;width:100%!important;max-width:100%!important;min-height:224mm!important;display:flex!important;flex-direction:column!important;box-sizing:border-box!important;border:0!important;padding:8px 10px!important;margin:0!important;box-shadow:none!important;background:#fff!important;color:#0f172a!important;overflow:visible!important}
   #printArea .pad-body{flex:1 1 auto!important}
   #printArea .print-pad-head{flex-direction:row!important}
   #printArea .rx-two-col{grid-template-columns:1fr 1.65fr!important}
@@ -1197,21 +1205,30 @@ function renderBarcodeInto(elId, codeText){
   const el = $(elId);
   if(!el) return;
   const val = String(codeText || 'YHMS');
-  el.innerHTML = `<svg id="${elId}_svg"></svg><div id="${elId}_qr" class="qr-mini"></div>`;
-  if(window.JsBarcode){
-    try{
-      JsBarcode('#'+elId+'_svg', val, {
-        format:'CODE128', width:1.28, height:68, displayValue:true,
-        fontSize:10, margin:4, background:'#ffffff', lineColor:'#000000'
-      });
-    }catch(e){}
+  const isLong = val.length > 20;
+  if(isLong){
+    const parts = val.split(':');
+    const prefix = parts[0] || 'YHMS';
+    const shortRef = (parts[1] || val).slice(0, 8).toUpperCase();
+    el.innerHTML = `<div id="${elId}_qr" class="qr-mini"></div><div style="text-align:left;line-height:1.3"><div style="font-size:9px;font-weight:800;color:#64748b;text-transform:uppercase">${esc(prefix)}</div><div style="font-family:monospace;font-size:11.5px;font-weight:800;color:#0f172a">#${esc(shortRef)}</div><div style="font-size:8.5px;color:#64748b">Scan QR</div></div>`;
   } else {
-    el.querySelector('svg').outerHTML = `<div style="font-family:monospace;font-weight:800;font-size:11px;padding:4px 8px;border:1px solid #0f172a;color:#0f172a">${esc(val)}</div>`;
+    el.innerHTML = `<svg id="${elId}_svg"></svg><div id="${elId}_qr" class="qr-mini"></div>`;
+    if(window.JsBarcode){
+      try{
+        JsBarcode('#'+elId+'_svg', val, {
+          format:'CODE128', width:1.22, height:42, displayValue:true,
+          fontSize:9, margin:2, background:'#ffffff', lineColor:'#000000'
+        });
+      }catch(e){}
+    } else {
+      el.querySelector('svg').outerHTML = `<div style="font-family:monospace;font-weight:800;font-size:11px;padding:4px 8px;border:1px solid #0f172a;color:#0f172a">${esc(val)}</div>`;
+    }
   }
   const qrEl = $(elId+'_qr');
   if(qrEl && window.QRCode){
     try{
-      new QRCode(qrEl, {text:val, width:56, height:56, colorDark:'#000000', colorLight:'#ffffff', correctLevel:QRCode.CorrectLevel.M});
+      const sz = isLong ? 60 : 46;
+      new QRCode(qrEl, {text:val, width:sz, height:sz, colorDark:'#000000', colorLight:'#ffffff', correctLevel:QRCode.CorrectLevel.M});
     }catch(e){}
   }
 }
@@ -1368,7 +1385,6 @@ async function printPatientCard(patient){
 
 async function printAllPatientReports(p){
   if(!p?.id){ toast('Patient not found.', true); return; }
-  const hospId = p.hospital_id || profile.hospital_id;
   const [{data:invs}, {data:recs}, {data:labs}, {data:ots}, {data:adms}] = await Promise.all([
     sb.from('invoices').select('*').eq('patient_id', p.id).order('created_at',{ascending:false}),
     sb.from('medical_records').select('*').eq('patient_id', p.id).order('created_at',{ascending:false}).limit(10),
@@ -1388,76 +1404,127 @@ async function printAllPatientReports(p){
     const {data:dProfs} = await sb.from('profiles').select('id,full_name').in('id', docIds);
     (dProfs||[]).forEach(d=>{ docMap[String(d.id)] = d.full_name; });
   }
-  const rxHtml = (recs||[]).length ? (recs||[]).map(r=>`
-    <div style="border:1px solid #cbd5e1;border-radius:8px;padding:10px;margin-bottom:8px">
-      <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#475569;margin-bottom:4px">
-        <b>Doctor: Dr. ${esc((docMap[String(r.doctor_id)]||'Attending Physician').replace(/^Dr\.?\s*/i,''))}</b>
-        <span>${esc(String(r.created_at||'').slice(0,10))}</span>
+
+  const makePage = (key, title, qrElId, bodyHtml, sigLeft) => `
+    <div class="print-pad report-page" data-rep-sec="${key}">
+      <div class="pad-watermark">${esc(hospital?.name || 'Yeasin HMS')}</div>
+      <div class="pad-body">
+        <div class="print-pad-head">
+          <div style="max-width:65%">
+            <h2 style="font-size:26px;color:#0f172a;margin:0">${esc(hospital?.name || 'Yeasin HMS')}</h2>
+            ${hospital?.address?`<p style="margin-top:6px;font-weight:600;color:#1e293b">📍 ${esc(hospital.address)}</p>`:''}
+            <p style="margin-top:3px">${hospital?.phone?'📞 '+esc(hospital.phone):''}${hospital?.phone && hospital?.email?' &nbsp;•&nbsp; ':''}${hospital?.email?'✉ '+esc(hospital.email):''}</p>
+          </div>
+          <div style="text-align:center"><div id="${qrElId}" class="barcode-box"></div><div style="font-size:9px;color:#64748b;margin-top:3px;font-weight:700">VERIFICATION</div></div>
+        </div>
+        <div class="pad-doc-title">${esc(title)}</div>
+        <div class="pad-grid">
+          <div><span>Patient</span><b>${esc(p.full_name)}</b></div>
+          <div><span>Patient ID</span><b>${esc(p.patient_number || p.id)}</b></div>
+          <div><span>Phone / Gender</span><b>${esc(p.phone || '—')} • ${esc(p.gender || '—')}</b></div>
+          <div><span>Blood Group / Print Date</span><b>${esc(p.blood_group || '—')} • ${new Date().toLocaleDateString()}</b></div>
+        </div>
+        ${bodyHtml}
       </div>
-      <div><b>Diagnosis:</b> ${esc(r.diagnosis||'—')}</div>
-      ${r.prescription?`<div style="margin-top:4px;white-space:pre-wrap"><b>℞ Prescription:</b>\n${esc(r.prescription)}</div>`:''}
-      ${r.treatment?`<div style="margin-top:4px"><b>Advice:</b> ${esc(r.treatment)}</div>`:''}
-    </div>`).join('') : '<div style="color:#64748b;font-size:12px">No medical records found.</div>';
+      <div class="pad-footer-wrap" style="margin-top:16px">
+        <div class="pad-sign">
+          <span>${sigLeft}</span>
+          <span class="sig-line">Authorized Signature</span>
+        </div>
+        <div style="text-align:center;font-size:10px;color:#64748b;margin-top:12px;padding-top:6px;border-top:1px dashed #cbd5e1">Yeasin HMS — Hospital Management</div>
+      </div>
+    </div>`;
 
-  const labHtml = (labs||[]).length ? `
-    <table style="width:100%;border-collapse:collapse;font-size:12px">
-      <thead><tr><th>Date</th><th>Test</th><th>Status</th><th>Result</th></tr></thead>
+  const pages = [];
+  if((recs||[]).length){
+    const rxHtml = (recs||[]).map(r=>{
+      const dName = (docMap[String(r.doctor_id)]||'Attending Physician').replace(/^Dr\.?\s*/i,'');
+      const rxLines = String(r.prescription||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+      const rxTable = rxLines.length ? `
+        <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:4px">
+          <thead><tr style="border-bottom:1.5px solid #0f172a;text-align:left"><th style="padding:5px 4px;width:24px">#</th><th style="padding:5px 4px">Medicine &amp; Strength</th><th style="padding:5px 4px">Dosage &amp; Instructions</th></tr></thead>
+          <tbody>${rxLines.map((ln, idx)=>{
+            const clean = ln.replace(/^[-•\s]+|^\d+[.)]\s*/, '').trim();
+            const parts = clean.split(/\s+[—-]\s+|\s*\|\s*/);
+            return `<tr style="border-bottom:1px solid #e2e8f0"><td style="padding:6px 4px;font-weight:700;color:#475569">${idx+1}.</td><td style="padding:6px 4px;font-weight:700;color:#0f172a">${esc(parts[0]||clean)}</td><td style="padding:6px 4px;color:#1e293b">${esc(parts.slice(1).join(' • ')||'As directed')}</td></tr>`;
+          }).join('')}</tbody>
+        </table>` : '<div style="color:#64748b;font-size:12px">No medicines prescribed.</div>';
+      return `<div style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;margin-bottom:10px;border-radius:8px;background:#f1f5f9;border-left:4px solid #0284c7">
+          <div><div style="font-size:9.5px;text-transform:uppercase;color:#64748b;font-weight:700">Prescribing Physician</div><div style="font-size:13.5px;font-weight:800;color:#0f172a">Dr. ${esc(dName)}</div></div>
+          <div style="font-size:11.5px;color:#475569;font-weight:600">${esc(String(r.created_at||'').slice(0,10))}</div>
+        </div>
+        <div class="rx-two-col">
+          <div class="rx-left-col">
+            <div class="pad-section" style="margin:0"><h4>Diagnosis / C/C</h4><div style="white-space:pre-wrap;font-size:12px">${esc(r.diagnosis||'—')}</div></div>
+            ${r.treatment?`<div class="pad-section" style="margin:0"><h4>Advice &amp; Treatment</h4><div style="white-space:pre-wrap;font-size:12px">${esc(r.treatment)}</div></div>`:''}
+            ${r.follow_up_date?`<div class="pad-section" style="margin:0"><h4>Next Follow-up</h4><b style="color:#0284c7">${esc(r.follow_up_date)}</b></div>`:''}
+          </div>
+          <div class="pad-section" style="margin:0">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+              <span style="font-size:24px;font-weight:900;line-height:1;color:#0284c7;font-family:Georgia,serif">℞</span>
+              <h4 style="margin:0;border:0;padding:0;font-size:12px">PRESCRIPTION / MEDICATION SCHEDULE</h4>
+            </div>
+            ${rxTable}
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+    const firstDoc = (docMap[String(recs[0]?.doctor_id)]||'Attending Physician').replace(/^Dr\.?\s*/i,'');
+    pages.push({key:'rx', label:'Prescription', qrId:'padRepQr_rx', code:'YHMS:' + p.id, html: makePage('rx', 'Clinical Prescription & Record', 'padRepQr_rx', rxHtml, 'Doctor: Dr. ' + esc(firstDoc))});
+  }
+  if((labs||[]).length){
+    const labHtml = `<table style="width:100%;border-collapse:collapse;font-size:12px">
+      <thead><tr><th>Date</th><th>Test Name</th><th>Status</th><th>Result</th></tr></thead>
       <tbody>${(labs||[]).map(l=>`<tr><td>${esc(String(l.created_at||'').slice(0,10))}</td><td><b>${esc(l.test_name)}</b></td><td>${esc(l.status)}</td><td style="white-space:pre-wrap">${esc(l.result||'—')}</td></tr>`).join('')}</tbody>
-    </table>` : '<div style="color:#64748b;font-size:12px">No laboratory reports found.</div>';
-
-  const invHtml = (invs||[]).length ? `
-    <table style="width:100%;border-collapse:collapse;font-size:12px">
+    </table>`;
+    pages.push({key:'lab', label:'Lab Reports', qrId:'padRepQr_lab', code:'YHMS:' + p.id, html: makePage('lab', 'Laboratory Test Report', 'padRepQr_lab', labHtml, 'Issued by: ' + esc(profile.full_name))});
+  }
+  if((ots||[]).length || (adms||[]).length){
+    const otAdmHtml = `
+      ${(ots||[]).length?`<div class="pad-section"><h4>OT / Surgery Records</h4><table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th>Procedure</th><th>Surgery Date</th><th>Status</th></tr></thead><tbody>${(ots||[]).map(o=>`<tr><td><b>${esc(o.procedure_name)}</b></td><td>${esc(o.surgery_date||'—')}</td><td>${esc(o.status)}</td></tr>`).join('')}</tbody></table></div>`:''}
+      ${(adms||[]).length?`<div class="pad-section"><h4>Inpatient Admissions</h4><table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th>Admission Date</th><th>Discharge Date</th><th>Reason</th><th>Status</th></tr></thead><tbody>${(adms||[]).map(a=>`<tr><td><b>${esc(a.admission_date||'—')}</b></td><td>${esc(a.discharge_date||'—')}</td><td>${esc(a.reason||'—')}</td><td>${esc(a.status)}</td></tr>`).join('')}</tbody></table></div>`:''}`;
+    pages.push({key:'otadm', label:'OT & Admissions', qrId:'padRepQr_ot', code:'YHMS:' + p.id, html: makePage('otadm', 'OT & Admission Summary', 'padRepQr_ot', otAdmHtml, 'Issued by: ' + esc(profile.full_name))});
+  }
+  if((invs||[]).length){
+    const invHtml = `<table style="width:100%;border-collapse:collapse;font-size:12px">
       <thead><tr><th>Date</th><th>Particulars</th><th>Total</th><th>Paid</th><th>Status</th></tr></thead>
-      <tbody>${(invs||[]).map(i=>`<tr><td>${esc(String(i.created_at||'').slice(0,10))}</td><td style="white-space:pre-wrap">${esc(i.description||'—')}</td><td>৳${Number(i.amount||0).toLocaleString()}</td><td>৳${Number(i.paid_amount||0).toLocaleString()}</td><td><b>${esc(i.status)}</b></td></tr>`).join('')}</tbody>
-    </table>` : '<div style="color:#64748b;font-size:12px">No invoices recorded.</div>';
+      <tbody>${(invs||[]).map(i=>`<tr><td>${esc(String(i.created_at||'').slice(0,10))}</td><td style="white-space:pre-wrap">${esc(i.description||'—')}</td><td>৳${Number(i.amount||0).toLocaleString()}</td><td>৳${Number(i.paid_amount||0).toLocaleString()}</td><td><b style="color:#059669">${esc(i.status)}</b></td></tr>`).join('')}</tbody>
+    </table>`;
+    pages.push({key:'inv', label:'Paid Invoice', qrId:'padRepQr_inv', code:'YHMS-INV:' + invs[0].id, html: makePage('inv', 'Paid Hospital Invoice', 'padRepQr_inv', invHtml, 'Issued by: ' + esc(profile.full_name))});
+  }
+
+  if(!pages.length){
+    toast('No reports or records found for this patient yet.', true);
+    return;
+  }
 
   openModal({
-    title: `Complete Patient Report Pack — ${p.full_name}`,
+    title: `Print Reports (Separate Pages) — ${p.full_name}`,
     wide: true,
     bodyHtml: `
-      <div id="printArea" class="print-pad">
-        <div class="pad-watermark">${esc(hospital?.name || 'Yeasin HMS')}</div>
-        <div class="pad-body">
-          <div class="print-pad-head">
-            <div style="max-width:65%">
-              <div style="display:flex;align-items:center;gap:10px">
-                <span style="display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#0284c7;color:#fff;font:900 22px/1 Manrope,sans-serif;flex-shrink:0">+</span>
-                <div>
-                  <h2>${esc(hospital?.name || 'Yeasin HMS')}</h2>
-                  <div style="font-size:12px;font-weight:700;color:#0284c7;text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Complete Patient Medical &amp; Billing Report</div>
-                </div>
-              </div>
-              ${hospital?.address?`<p style="margin-top:8px;font-weight:600;color:#1e293b">📍 ${esc(hospital.address)}</p>`:''}
-              <p style="margin-top:3px">${hospital?.phone?'📞 '+esc(hospital.phone):''}${hospital?.phone && hospital?.email?' &nbsp;•&nbsp; ':''}${hospital?.email?'✉ '+esc(hospital.email):''}</p>
-            </div>
-            <div style="text-align:center"><div id="padAllRepQr" class="barcode-box"></div><div style="font-size:9px;color:#64748b;margin-top:3px;font-weight:700">PATIENT VERIFICATION</div></div>
-          </div>
-          <div class="pad-grid">
-            <div><span>Patient</span><b>${esc(p.full_name)}</b></div>
-            <div><span>Patient ID</span><b>${esc(p.patient_number || p.id)}</b></div>
-            <div><span>Phone / Gender</span><b>${esc(p.phone || '—')} • ${esc(p.gender || '—')}</b></div>
-            <div><span>Blood Group / Print Date</span><b>${esc(p.blood_group || '—')} • ${new Date().toLocaleDateString()}</b></div>
-          </div>
-          <div class="pad-section"><h4>Clinical Prescriptions &amp; Notes</h4>${rxHtml}</div>
-          <div class="pad-section"><h4>Laboratory Test Reports</h4>${labHtml}</div>
-          ${(ots||[]).length?`<div class="pad-section"><h4>OT / Surgery Records</h4>${(ots||[]).map(o=>`<div>• <b>${esc(o.procedure_name)}</b> (${esc(o.status)}) — ${esc(o.surgery_date||'')}</div>`).join('')}</div>`:''}
-          ${(adms||[]).length?`<div class="pad-section"><h4>Admissions</h4>${(adms||[]).map(a=>`<div>• Admitted: <b>${esc(a.admission_date||'—')}</b> | Discharged: <b>${esc(a.discharge_date||'—')}</b> (${esc(a.status)})</div>`).join('')}</div>`:''}
-          <div class="pad-section"><h4>Paid Invoices &amp; Billing Summary</h4>${invHtml}</div>
-        </div>
-        <div class="pad-footer-wrap" style="margin-top:26px">
-          <div class="pad-sign">
-            <span>Issued by: ${esc(profile.full_name)}</span>
-            <span class="sig-line">Authorized Signature</span>
-          </div>
-          <div style="text-align:center;font-size:10px;color:#64748b;margin-top:12px;padding-top:6px;border-top:1px dashed #cbd5e1">Yeasin HMS — Hospital Management</div>
-        </div>
+      <div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:10px 12px;margin-bottom:12px;border-radius:12px;background:var(--surface2);border:1px solid var(--line)">
+        <b style="font-size:12.5px">Select Pages to Print:</b>
+        ${pages.map(pg=>`<label style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;cursor:pointer"><input type="checkbox" class="rep-sec-chk" value="${pg.key}" checked> ${esc(pg.label)}</label>`).join('')}
+      </div>
+      <div id="printArea" class="multi-pages">
+        ${pages.map(pg=>pg.html).join('')}
       </div>`,
     buttons:[
-      {label:'Print All Reports', variant:'', onClick:()=>{window.print();return false;}},
+      {label:'Print Selected Pages', variant:'', onClick:()=>{window.print();return false;}},
       {label:'Close', variant:'ghost', value:true}
     ]
   });
-  setTimeout(()=>renderBarcodeInto('padAllRepQr', 'YHMS:' + p.id), 50);
+
+  document.querySelectorAll('.rep-sec-chk').forEach(chk => {
+    chk.onchange = () => {
+      const sec = document.querySelector(`[data-rep-sec="${chk.value}"]`);
+      if(sec) sec.style.display = chk.checked ? '' : 'none';
+    };
+  });
+  setTimeout(()=>{
+    pages.forEach(pg => renderBarcodeInto(pg.qrId, pg.code));
+  }, 60);
 }
 
 async function printOfficialPad(type, row){
@@ -1565,18 +1632,13 @@ async function printOfficialPad(type, row){
         <div class="pad-body">
           <div class="print-pad-head">
             <div style="max-width:65%">
-              <div style="display:flex;align-items:center;gap:10px">
-                <span style="display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#0284c7;color:#fff;font:900 22px/1 Manrope,sans-serif;flex-shrink:0">+</span>
-                <div>
-                  <h2>${esc(hospital?.name || 'Yeasin HMS')}</h2>
-                  <div style="font-size:12px;font-weight:700;color:#0284c7;text-transform:uppercase;letter-spacing:.06em;margin-top:2px">${esc(titleMap[type] || 'Official Document')}</div>
-                </div>
-              </div>
-              ${hospital?.address?`<p style="margin-top:8px;font-weight:600;color:#1e293b">📍 ${esc(hospital.address)}</p>`:''}
+              <h2 style="font-size:26px;color:#0f172a;margin:0">${esc(hospital?.name || 'Yeasin HMS')}</h2>
+              ${hospital?.address?`<p style="margin-top:6px;font-weight:600;color:#1e293b">📍 ${esc(hospital.address)}</p>`:''}
               <p style="margin-top:3px">${hospital?.phone?'📞 '+esc(hospital.phone):''}${hospital?.phone && hospital?.email?' &nbsp;•&nbsp; ':''}${hospital?.email?'✉ '+esc(hospital.email):''}</p>
             </div>
             <div style="text-align:center"><div id="padQrBox" class="barcode-box"></div><div style="font-size:9px;color:#64748b;margin-top:3px;font-weight:700">BARCODE VERIFICATION</div></div>
           </div>
+          <div class="pad-doc-title">${esc(titleMap[type] || 'Official Document')}</div>
           <div class="pad-grid">
             <div><span>Patient</span><b>${esc(p?.full_name || row.patient_id)}</b></div>
             <div><span>Patient ID</span><b>${esc(p?.patient_number || '—')}</b></div>
@@ -1585,7 +1647,7 @@ async function printOfficialPad(type, row){
           </div>
           ${bodySections}
         </div>
-        <div class="pad-footer-wrap" style="margin-top:26px">
+        <div class="pad-footer-wrap" style="margin-top:16px">
           <div class="pad-sign">
             <span>${type==='records' ? 'Doctor: Dr. ' + esc(docName.replace(/^Dr\.?\s*/i,'')) : 'Issued by: ' + esc(profile.full_name)}</span>
             <span class="sig-line">Authorized Signature</span>
@@ -1711,6 +1773,19 @@ async function lookupAndOpenPatientHub(code){
     fetched[k] = data || [];
     if(fErr) fetchErrors[k] = fErr.message || 'Permission denied';
   }));
+  let payBadgeHtml = '<span class="pill">No Invoice</span>';
+  try{
+    const {data:pInvs} = await sb.from('invoices').select('status,amount,paid_amount').eq('patient_id', p.id);
+    if(pInvs?.length){
+      const unpaid = pInvs.filter(i => i.status !== 'paid');
+      if(!unpaid.length){
+        payBadgeHtml = '<span class="pill" style="background:rgba(16,185,129,.18);color:#10b981;border:1px solid #10b981;font-weight:800">✓ PAID</span>';
+      } else {
+        const dueSum = unpaid.reduce((s,i)=>s + Math.max(0, Number(i.amount||0) - Number(i.paid_amount||0)), 0);
+        payBadgeHtml = `<span class="pill warn" style="font-weight:800">DUE: ৳${dueSum.toLocaleString()}</span>`;
+      }
+    }
+  }catch(e){}
   const canPharm = ['pharmacist','hospital_admin'].includes(profile.role);
   let hospMeds = [];
   if(canPharm){
@@ -1776,6 +1851,7 @@ async function lookupAndOpenPatientHub(code){
         <div><span>Patient ID</span><b>${esc(p.patient_number || p.id)}</b></div>
         <div><span>Phone</span><b>${esc(p.phone || '—')}</b></div>
         <div><span>Blood Group / Gender</span><b>${esc(p.blood_group || '—')} • ${esc(p.gender || '—')}</b></div>
+        <div><span>Payment Status</span><b>${payBadgeHtml}</b></div>
         ${(fetched.records?.[0]?.prescription)?`<div><span>Latest Rx / Medicines</span><b style="white-space:pre-wrap;text-align:right;max-width:65%">${esc(fetched.records[0].prescription)}</b></div>`:''}
       </div>
       ${quickLabHtml}
