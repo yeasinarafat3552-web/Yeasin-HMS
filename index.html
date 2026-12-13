@@ -1392,10 +1392,14 @@ async function printAllPatientReports(p){
     sb.from('ot_records').select('*').eq('patient_id', p.id).order('created_at',{ascending:false}).limit(10).then(r=>r).catch(()=>({data:[]})),
     sb.from('admissions').select('*').eq('patient_id', p.id).order('created_at',{ascending:false}).limit(10)
   ]);
+  if(!(invs||[]).length){
+    toast('Payment required! No paid invoice found for this patient yet.', true);
+    return;
+  }
   const unpaid = (invs||[]).filter(i => i.status !== 'paid');
   if(unpaid.length){
     const dueSum = unpaid.reduce((s,i)=>s + Math.max(0, Number(i.amount||0)-Number(i.paid_amount||0)), 0);
-    toast(`Please pay the pending invoice first (Due: ৳${dueSum.toLocaleString()}) before printing all reports.`, true);
+    toast(`Payment required! Please pay the pending invoice first (Due: ৳${dueSum.toLocaleString()}) before printing.`, true);
     return;
   }
   const docIds = [...new Set((recs||[]).map(r=>r.doctor_id).filter(Boolean))];
@@ -1528,6 +1532,19 @@ async function printAllPatientReports(p){
 }
 
 async function printOfficialPad(type, row){
+  if(['laboratory','records'].includes(type) && row.patient_id){
+    const {data:pInvs} = await sb.from('invoices').select('status,amount,paid_amount').eq('patient_id', row.patient_id);
+    if(!(pInvs||[]).length){
+      toast('Payment required! No paid invoice found for this patient yet.', true);
+      return;
+    }
+    const unpaid = pInvs.filter(i => i.status !== 'paid');
+    if(unpaid.length){
+      const dueSum = unpaid.reduce((s,i)=>s + Math.max(0, Number(i.amount||0)-Number(i.paid_amount||0)), 0);
+      toast(`Payment required! Due balance: ৳${dueSum.toLocaleString()} must be paid before printing.`, true);
+      return;
+    }
+  }
   let p = null, docProf = null;
   const fetches = [];
   if(row.patient_id){
